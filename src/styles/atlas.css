@@ -849,8 +849,15 @@ body {
   height: 5px;
   background: #d6c8ad;
   border-radius: 999px;
-  margin: 0.65rem 0 0.45rem;
+  margin: 0.45rem 0 0.45rem;
   overflow: hidden;
+}
+
+.playback-meta {
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
 .playback-fill {
