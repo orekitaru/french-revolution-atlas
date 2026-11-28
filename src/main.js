@@ -9,6 +9,15 @@ import {
 } from './data/atlasStore.js';
 import { createAtlasMap } from './map/atlasMap.js';
 import { mountBastille3D } from './components/bastille3d.js';
+import {
+  attachLightDismissFallback,
+  renderEvidenceBadge,
+  renderSourcesList,
+  renderArchivalPlate,
+  createEntityPill,
+  createPortraitGrid
+} from './ui/components.js';
+import { initSearchBar } from './ui/searchBar.js';
 
 const state = {
   mode: 'explore', // 'explore' | 'city' | 'journey'
@@ -31,6 +40,10 @@ const locById = new Map(LOCATIONS.map((l) => [l.id, l]));
 const figById = new Map(FIGURES.map((f) => [f.id, f]));
 const journeyById = new Map(JOURNEYS.map((j) => [j.id, j]));
 
+function getLocationZoom(loc, defaultZoom = 13.5) {
+  return loc?.zoomHint || defaultZoom;
+}
+
 // DOM references
 const tabButtons = [...document.querySelectorAll('.mode-tab')];
 const panels = {
@@ -52,78 +65,34 @@ const bastilleStage = document.getElementById('bastille-3d-stage');
 const bastilleInfoEl = document.getElementById('bastille-3d-info');
 const toggle3dRotateBtn = document.getElementById('toggle-3d-rotate');
 const reset3dViewBtn = document.getElementById('reset-3d-view');
-const searchInput = document.getElementById('atlas-search-input');
-const searchResultsEl = document.getElementById('atlas-search-results');
 
-// Search across all Figures, Locations, and 1789 Moments
-function runAtlasSearch(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) {
-    searchResultsEl.hidden = true;
-    searchResultsEl.innerHTML = '';
-    return;
+initSearchBar({
+  inputEl: document.getElementById('atlas-search-input'),
+  resultsEl: document.getElementById('atlas-search-results'),
+  figures: FIGURES,
+  locations: LOCATIONS,
+  moments: MOMENTS_1789,
+  onSelectFigure: (figId) => {
+    pausePlayback();
+    state.selectedFigureId = figId;
+    state.selectedLocationId = null;
+    setMode('explore');
+  },
+  onSelectLocation: (loc) => {
+    pausePlayback();
+    state.selectedLocationId = loc.id;
+    state.selectedFigureId = null;
+    setMode('explore');
+    atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
+  },
+  onSelectMoment: (idx) => {
+    setMode('explore');
+    setMoment(idx);
   }
-  const matches = [];
-  FIGURES.forEach((f) => {
-    if (`${f.name} ${f.role} ${f.faction1789}`.toLowerCase().includes(q)) {
-      matches.push({ kind: 'Figure', label: f.name, action: () => { pausePlayback(); state.selectedFigureId = f.id; state.selectedLocationId = null; setMode('explore'); } });
-    }
-  });
-  LOCATIONS.forEach((l) => {
-    if (`${l.name} ${l.category} ${l.district}`.toLowerCase().includes(q)) {
-      matches.push({ kind: 'Location', label: l.name, action: () => { pausePlayback(); state.selectedLocationId = l.id; state.selectedFigureId = null; setMode('explore'); atlasMap.focusLocation(l.coords, l.id === 'versailles' ? 11.4 : 13.6); } });
-    }
-  });
-  MOMENTS_1789.forEach((m, idx) => {
-    if (`${m.label} ${m.title} ${m.climate}`.toLowerCase().includes(q)) {
-      matches.push({ kind: '1789 Event', label: `${m.label}: ${m.title}`, action: () => { setMode('explore'); setMoment(idx); } });
-    }
-  });
-
-  searchResultsEl.innerHTML = '';
-  if (matches.length === 0) {
-    searchResultsEl.innerHTML = '<div class="search-result-item"><span>No matching records in 1789</span></div>';
-  } else {
-    matches.slice(0, 8).forEach((m) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'search-result-item';
-      btn.innerHTML = `<span>${m.label}</span><span class="search-result-kind">${m.kind}</span>`;
-      btn.addEventListener('click', () => {
-        searchInput.value = '';
-        searchResultsEl.hidden = true;
-        m.action();
-      });
-      searchResultsEl.appendChild(btn);
-    });
-  }
-  searchResultsEl.hidden = false;
-}
-
-if (searchInput) {
-  searchInput.addEventListener('input', () => runAtlasSearch(searchInput.value));
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.atlas-search')) searchResultsEl.hidden = true;
-  });
-}
+});
 
 let bastilleViewer = null;
 let autoRotate3D = true;
-
-function attachLightDismissFallback(dialog) {
-  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
-  const outside = (e) => {
-    const r = dialog.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  let pressedOutside = false;
-  dialog.addEventListener('pointerdown', (e) => {
-    pressedOutside = outside(e);
-  });
-  dialog.addEventListener('pointerup', (e) => {
-    if (pressedOutside && outside(e)) dialog.close();
-  });
-}
 
 attachLightDismissFallback(sourcesDialog);
 attachLightDismissFallback(bastilleDialog);
@@ -170,79 +139,10 @@ reset3dViewBtn.addEventListener('click', () => {
   if (bastilleViewer) bastilleViewer.resetView();
 });
 
-function renderEvidenceBadge(levelKey, customLabel = null) {
-  const info = EVIDENCE_LEVELS[levelKey] || EVIDENCE_LEVELS.documented;
-  return `<span class="badge ${info.badgeClass}" title="${info.description}">${info.symbol} ${customLabel || info.label}</span>`;
-}
-
-function renderSourcesList(sources) {
-  if (!sources || sources.length === 0) return '';
-  return `
-    <ul class="sources-list">
-      ${sources.map((s) => `<li><strong>[${s.type}]</strong> <cite>${s.title}</cite> — ${s.detail}</li>`).join('')}
-    </ul>
-  `;
-}
-
-function renderArchivalPlate(image, alt) {
-  if (!image?.url) return '';
-  return `
-    <figure class="archival-plate">
-      <img src="${image.url}" alt="${alt}" loading="lazy" onerror="this.closest('.archival-plate').classList.add('is-fallback')">
-      <figcaption>${image.caption}</figcaption>
-    </figure>
-  `;
-}
-
-function createEntityPill({ label, imageUrl, alt, onClick }) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'entity-pill';
-  if (imageUrl) {
-    const img = document.createElement('img');
-    img.className = 'pill-thumb';
-    img.src = imageUrl;
-    img.alt = alt || '';
-    img.loading = 'lazy';
-    img.addEventListener('error', () => {
-      img.style.display = 'none';
-    });
-    btn.appendChild(img);
-  }
-  const span = document.createElement('span');
-  span.textContent = label;
-  btn.appendChild(span);
-  btn.addEventListener('click', onClick);
-  return btn;
-}
-
-function createPortraitGrid(figureIds, roleOverrides = null) {
-  const grid = document.createElement('div');
-  grid.className = 'portrait-grid';
-
-  figureIds.forEach((id) => {
-    const fig = figById.get(id);
-    if (!fig) return;
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'portrait-card';
-    const note = roleOverrides?.[id] || '';
-    card.innerHTML = `
-      <img class="portrait-card-img" src="${fig.image?.url || ''}" alt="Portrait of ${fig.name}" loading="lazy" onerror="this.style.display='none'">
-      <div class="portrait-card-body">
-        <span class="portrait-card-name">${fig.name}</span>
-        <span class="portrait-card-role">${fig.role}</span>
-        ${note ? `<span class="portrait-card-note">${note}</span>` : ''}
-      </div>
-    `;
-    card.addEventListener('click', () => {
-      pausePlayback();
-      state.selectedFigureId = fig.id;
-      setMode('explore');
-    });
-    grid.appendChild(card);
-  });
-  return grid;
+function handlePortraitSelect(figId) {
+  pausePlayback();
+  state.selectedFigureId = figId;
+  setMode('explore');
 }
 
 // Initialize Map
@@ -259,7 +159,7 @@ const atlasMap = createAtlasMap({
       render();
     }
     const loc = locById.get(locId);
-    if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.5 : 13.6);
+    if (loc) atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
   },
   onUserMapInteract: () => {
     if (state.isPlaying && state.cameraFollow) {
@@ -380,8 +280,8 @@ function playbackTick(now) {
       atlasMap.setTravelerPosition(point);
       atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, partialLine));
       if (state.cameraFollow) {
-        const nextIsVersailles = journey.stops[state.journeyStopIndex + 1].locationId === 'versailles';
-        atlasMap.easeToPoint(point, nextIsVersailles ? 11.6 : 13.4);
+        const nextLoc = locById.get(journey.stops[state.journeyStopIndex + 1].locationId);
+        atlasMap.easeToPoint(point, getLocationZoom(nextLoc, 13.4));
       }
     }
     updatePlaybackProgressUI();
@@ -410,7 +310,7 @@ function startPlayback() {
   phaseElapsedMs = 0;
   lastFrameTime = 0;
   const loc = locById.get(journey.stops[state.journeyStopIndex].locationId);
-  if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.5);
+  if (loc) atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.5));
   render();
   rafId = requestAnimationFrame(playbackTick);
 }
@@ -475,7 +375,7 @@ function setMode(mode) {
     const journey = journeyById.get(state.journeyId);
     const stop = journey.stops[state.journeyStopIndex];
     const loc = locById.get(stop.locationId);
-    if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.5);
+    if (loc) atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.5));
   } else {
     atlasMap.setJourneySegments([]);
     atlasMap.setTravelerPosition(null);
@@ -545,7 +445,7 @@ function renderExplorePanel() {
           onClick: () => {
             state.selectedFigureId = null;
             state.selectedLocationId = loc.id;
-            atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+            atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
             render();
           }
         })
@@ -565,7 +465,7 @@ function renderExplorePanel() {
       <p class="dossier-subtitle">${loc.district}</p>
       <div class="badge-row">
         ${renderEvidenceBadge(loc.certaintyLevel)}
-        ${loc.has3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">Inspect 3D Bastille Fortress</button>` : ''}
+        ${loc.media3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">${loc.media3D.label}</button>` : ''}
       </div>
       ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
       <div class="scene-callout">${loc.atmosphere}</div>
@@ -593,7 +493,7 @@ function renderExplorePanel() {
     if (loc.figureIds.length === 0) {
       figSlot.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
     } else {
-      figSlot.appendChild(createPortraitGrid(loc.figureIds, loc.figureRoles));
+      figSlot.appendChild(createPortraitGrid(loc.figureIds, figById, loc.figureRoles, handlePortraitSelect));
     }
     return;
   }
@@ -636,14 +536,16 @@ function renderExplorePanel() {
         imageUrl: loc.image?.url,
         onClick: () => {
           state.selectedLocationId = loc.id;
-          atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+          atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
           render();
         }
       })
     );
   });
 
-  container.querySelector('#moment-figures-slot').appendChild(createPortraitGrid(moment.activeFigureIds));
+  container.querySelector('#moment-figures-slot').appendChild(
+    createPortraitGrid(moment.activeFigureIds, figById, null, handlePortraitSelect)
+  );
 }
 
 function renderCityPanel() {
@@ -656,6 +558,7 @@ function renderCityPanel() {
   ];
   const filteredLocs =
     state.cityTheme === 'all' ? LOCATIONS : LOCATIONS.filter((l) => l.theme === state.cityTheme);
+  const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
 
   container.innerHTML = `
     <p class="dossier-kicker">City Environment · 1789</p>
@@ -673,7 +576,7 @@ function renderCityPanel() {
         )
         .join('')}
     </div>
-    <p class="section-label">Explore Paris by Theme (${filteredLocs.length} sites)</p>
+    <p class="section-label">Explore Paris by Theme (${filteredLocs.length} ${siteNoun})</p>
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
       ${themes
         .map(
@@ -701,7 +604,7 @@ function renderCityPanel() {
         onClick: () => {
           state.selectedLocationId = loc.id;
           setMode('explore');
-          atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+          atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
         }
       })
     );
@@ -777,7 +680,6 @@ function renderJourneyPanel() {
 
   updatePlaybackProgressUI();
 
-  // Journey selector
   const selector = container.querySelector('#journey-selector');
   JOURNEYS.forEach((j) => {
     const btn = document.createElement('button');
@@ -790,13 +692,12 @@ function renderJourneyPanel() {
       state.journeyId = j.id;
       state.journeyStopIndex = 0;
       const firstLoc = locById.get(j.stops[0].locationId);
-      if (firstLoc) atlasMap.focusLocation(firstLoc.coords, 13.4);
+      if (firstLoc) atlasMap.focusLocation(firstLoc.coords, getLocationZoom(firstLoc, 13.4));
       render();
     });
     selector.appendChild(btn);
   });
 
-  // Play / Pause & Speed & Stop dots
   container.querySelector('#journey-play-toggle').addEventListener('click', () => {
     if (state.isPlaying) {
       pausePlayback();
@@ -808,7 +709,7 @@ function renderJourneyPanel() {
   container.querySelector('#journey-recenter').addEventListener('click', () => {
     state.cameraFollow = true;
     const target = locById.get(stop.locationId);
-    if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+    if (target) atlasMap.focusLocation(target.coords, getLocationZoom(target, 13.5));
     renderJourneyPanel();
   });
 
@@ -830,7 +731,7 @@ function renderJourneyPanel() {
       pausePlayback();
       state.journeyStopIndex = idx;
       const target = locById.get(s.locationId);
-      if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+      if (target) atlasMap.focusLocation(target.coords, getLocationZoom(target, 13.5));
       render();
     });
     stopsContainer.appendChild(dot);
@@ -849,18 +750,18 @@ function renderJourneyPanel() {
         }
       })
     );
-    if (loc.has3D) {
+    if (loc.media3D) {
       const btn3d = document.createElement('button');
       btn3d.type = 'button';
       btn3d.className = 'atlas-btn atlas-btn-primary';
-      btn3d.textContent = '3D Bastille Model';
+      btn3d.textContent = loc.media3D.label;
       btn3d.addEventListener('click', openBastille3D);
       actions.appendChild(btn3d);
     }
   }
 
   container.querySelector('#stop-figures-slot').appendChild(
-    createPortraitGrid(stop.figureIds, loc?.figureRoles)
+    createPortraitGrid(stop.figureIds, figById, loc?.figureRoles, handlePortraitSelect)
   );
 
   container.querySelector('#journey-prev').addEventListener('click', () => {
@@ -868,7 +769,7 @@ function renderJourneyPanel() {
       pausePlayback();
       state.journeyStopIndex -= 1;
       const target = locById.get(journey.stops[state.journeyStopIndex].locationId);
-      if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+      if (target) atlasMap.focusLocation(target.coords, getLocationZoom(target, 13.5));
       render();
     }
   });
@@ -878,7 +779,7 @@ function renderJourneyPanel() {
       pausePlayback();
       state.journeyStopIndex += 1;
       const target = locById.get(journey.stops[state.journeyStopIndex].locationId);
-      if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+      if (target) atlasMap.focusLocation(target.coords, getLocationZoom(target, 13.5));
       render();
     }
   });

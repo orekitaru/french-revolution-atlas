@@ -1,0 +1,62 @@
+export function initSearchBar({
+  inputEl,
+  resultsEl,
+  figures,
+  locations,
+  moments,
+  onSelectFigure,
+  onSelectLocation,
+  onSelectMoment
+}) {
+  if (!inputEl || !resultsEl) return;
+
+  function runSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      resultsEl.hidden = true;
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    const matches = [];
+    figures.forEach((f) => {
+      if (`${f.name} ${f.role} ${f.faction1789}`.toLowerCase().includes(q)) {
+        matches.push({ kind: 'Figure', label: f.name, action: () => onSelectFigure(f.id) });
+      }
+    });
+    locations.forEach((l) => {
+      if (`${l.name} ${l.category} ${l.district}`.toLowerCase().includes(q)) {
+        matches.push({ kind: 'Location', label: l.name, action: () => onSelectLocation(l) });
+      }
+    });
+    moments.forEach((m, idx) => {
+      if (`${m.label} ${m.title} ${m.climate}`.toLowerCase().includes(q)) {
+        matches.push({ kind: '1789 Event', label: `${m.label}: ${m.title}`, action: () => onSelectMoment(idx) });
+      }
+    });
+
+    resultsEl.innerHTML = '';
+    if (matches.length === 0) {
+      resultsEl.innerHTML = '<div class="search-result-item"><span>No matching records in 1789</span></div>';
+    } else {
+      matches.slice(0, 8).forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-result-item';
+        btn.innerHTML = `<span>${m.label}</span><span class="search-result-kind">${m.kind}</span>`;
+        btn.addEventListener('click', () => {
+          inputEl.value = '';
+          resultsEl.hidden = true;
+          m.action();
+        });
+        resultsEl.appendChild(btn);
+      });
+    }
+    resultsEl.hidden = false;
+  }
+
+  inputEl.addEventListener('input', () => runSearch(inputEl.value));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.atlas-search')) resultsEl.hidden = true;
+  });
+}
