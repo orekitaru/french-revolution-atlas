@@ -417,23 +417,202 @@ body {
   display: none;
 }
 
+/* Big Portrait Cards Grid (Location, Moment & Journey Cast) */
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.portrait-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: var(--parchment-card);
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portrait-card:hover {
+  border-color: var(--carmine);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 28, 22, 0.12);
+}
+
+.portrait-card-img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  border-bottom: 1px solid var(--parchment-border);
+  background: var(--parchment-bg);
+}
+
+.portrait-card-body {
+  padding: 0.45rem 0.55rem 0.55rem;
+}
+
+.portrait-card-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-bottom: 0.15rem;
+}
+
+.portrait-card-role {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--carmine);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.portrait-card-note {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  line-height: 1.3;
+  margin-top: 0.25rem;
+}
+
+.scene-callout {
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.85rem;
+  background: var(--parchment-card);
+  border-inline-start: 3px solid var(--carmine);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.perspectives-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.perspectives-list li {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed rgba(123, 109, 92, 0.3);
+}
+
+.perspectives-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.perspectives-list strong {
+  display: block;
+  color: var(--ink-primary);
+  margin-bottom: 0.1rem;
+}
+
 /* 3D Monument Viewer Modal */
 .dialog-frame-3d {
-  width: min(760px, 92vw);
+  width: min(940px, 95vw);
+}
+
+.layout-3d {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 0.9rem;
+  align-items: stretch;
 }
 
 .stage-3d {
+  position: relative;
   width: 100%;
-  height: 410px;
+  height: 430px;
   border: 1px solid var(--parchment-border);
   border-radius: var(--radius-sm);
-  background: #efe7d6;
+  background: #ece3cf;
   overflow: hidden;
   cursor: grab;
 }
 
 .stage-3d:active {
   cursor: grabbing;
+}
+
+.hotspot-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fbf7ee;
+  background: var(--prussian);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(34, 28, 22, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.hotspot-pin:hover,
+.hotspot-pin.is-active {
+  background: var(--carmine);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.info-3d {
+  padding: 0.85rem;
+  background: var(--parchment-card);
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.info-3d h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.info-3d p {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .layout-3d {
+    grid-template-columns: 1fr;
+  }
+  .stage-3d {
+    height: 310px;
+  }
 }
 
 .controls-3d {

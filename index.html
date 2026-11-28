@@ -104,9 +104,12 @@
           <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close 3D viewer">Close</button>
         </form>
       </div>
-      <div id="bastille-3d-stage" class="stage-3d" aria-label="Interactive 3D model of the Bastille fortress"></div>
+      <div class="layout-3d">
+        <div id="bastille-3d-stage" class="stage-3d" aria-label="Interactive 3D model of the Bastille fortress"></div>
+        <aside id="bastille-3d-info" class="info-3d" aria-live="polite"></aside>
+      </div>
       <div class="controls-3d">
-        <span class="controls-3d-hint">Drag to rotate · Scroll to zoom · 8 towers, ~24m walls, moat &amp; western drawbridge</span>
+        <span class="controls-3d-hint">Click numbered hotspots (1–5) · Drag to rotate · Scroll to zoom</span>
         <div class="header-actions">
           <button type="button" id="toggle-3d-rotate" class="atlas-btn atlas-btn-ghost" aria-pressed="true">Auto-Rotate</button>
           <button type="button" id="reset-3d-view" class="atlas-btn atlas-btn-outline">Reset View</button>

@@ -39,6 +39,7 @@ const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
 const bastilleDialog = document.getElementById('bastille-3d-dialog');
 const bastilleStage = document.getElementById('bastille-3d-stage');
+const bastilleInfoEl = document.getElementById('bastille-3d-info');
 const toggle3dRotateBtn = document.getElementById('toggle-3d-rotate');
 const reset3dViewBtn = document.getElementById('reset-3d-view');
 
@@ -67,10 +68,21 @@ openSourcesBtn.addEventListener('click', () => {
   sourcesDialog.showModal();
 });
 
+function renderHotspotInfo(hs) {
+  if (!bastilleInfoEl || !hs) return;
+  bastilleInfoEl.innerHTML = `
+    <span class="dossier-kicker">Hotspot ${hs.num} of 5</span>
+    <h2>${hs.title}</h2>
+    <p>${hs.detail}</p>
+    <hr class="divider">
+    <p><strong>Tip:</strong> Click any numbered pin on the fortress to fly the camera directly to that site.</p>
+  `;
+}
+
 function openBastille3D() {
   bastilleDialog.showModal();
   if (bastilleViewer) bastilleViewer.dispose();
-  bastilleViewer = mountBastille3D(bastilleStage);
+  bastilleViewer = mountBastille3D(bastilleStage, renderHotspotInfo);
   autoRotate3D = true;
   toggle3dRotateBtn.setAttribute('aria-pressed', 'true');
   bastilleViewer.setAutoRotate(true);
@@ -123,6 +135,34 @@ function createEntityPill({ label, imageUrl, alt, onClick }) {
   btn.appendChild(span);
   btn.addEventListener('click', onClick);
   return btn;
+}
+
+function createPortraitGrid(figureIds, roleOverrides = null) {
+  const grid = document.createElement('div');
+  grid.className = 'portrait-grid';
+
+  figureIds.forEach((id) => {
+    const fig = figById.get(id);
+    if (!fig) return;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'portrait-card';
+    const note = roleOverrides?.[id] || '';
+    card.innerHTML = `
+      <img class="portrait-card-img" src="${fig.image?.url || ''}" alt="Portrait of ${fig.name}" loading="lazy" onerror="this.style.display='none'">
+      <div class="portrait-card-body">
+        <span class="portrait-card-name">${fig.name}</span>
+        <span class="portrait-card-role">${fig.role}</span>
+        ${note ? `<span class="portrait-card-note">${note}</span>` : ''}
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      state.selectedFigureId = fig.id;
+      setMode('explore');
+    });
+    grid.appendChild(card);
+  });
+  return grid;
 }
 
 // Initialize Map
@@ -224,11 +264,14 @@ function renderExplorePanel() {
         <span class="badge badge-fact">${fig.certainty}</span>
       </div>
       <p class="dossier-body">${fig.bio}</p>
-      <p class="section-label">Key Ideas (1789)</p>
-      <p class="dossier-body">${fig.ideas}</p>
-      <p class="section-label">Key Writings</p>
-      <p class="dossier-body">${fig.writings}</p>
-      <p class="section-label">Documented Locations</p>
+      <div class="scene-callout">${fig.turningPoint1789}</div>
+      <details class="archival-details" open>
+        <summary>Ideas, Writings &amp; Alliances (1789)</summary>
+        <p><strong>Ideas:</strong> ${fig.ideas}</p>
+        <p><strong>Key Writings:</strong> ${fig.writings}</p>
+        <p><strong>Relationships:</strong> ${fig.relationships}</p>
+      </details>
+      <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
       <div class="pill-list" id="fig-locations"></div>
       <details class="archival-details">
         <summary>Primary Source &amp; Reference</summary>
@@ -272,17 +315,19 @@ function renderExplorePanel() {
         <span class="badge badge-fact">${loc.certainty}</span>
         ${loc.has3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">Inspect 3D Bastille Fortress</button>` : ''}
       </div>
+      <div class="scene-callout">${loc.atmosphere}</div>
       <p class="dossier-body">${loc.significance}</p>
       <p class="section-label">Events in 1789</p>
       <ul class="dossier-body">
         ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
       </ul>
-      <p class="section-label">Associated Figures</p>
-      <div class="pill-list" id="loc-figures"></div>
       <details class="archival-details">
-        <summary>Archival Source</summary>
-        <p>${loc.source}</p>
+        <summary>Deep Context &amp; Archival Source</summary>
+        <p>${loc.deepContext}</p>
+        <p><strong>Source:</strong> ${loc.source}</p>
       </details>
+      <p class="section-label" style="margin-top:0.9rem;">People Documented Here (${loc.figureIds.length})</p>
+      <div id="loc-figures-slot"></div>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', () => {
       state.selectedLocationId = null;
@@ -291,24 +336,11 @@ function renderExplorePanel() {
     const open3dBtn = container.querySelector('#open-3d-btn');
     if (open3dBtn) open3dBtn.addEventListener('click', openBastille3D);
 
-    const figList = container.querySelector('#loc-figures');
+    const figSlot = container.querySelector('#loc-figures-slot');
     if (loc.figureIds.length === 0) {
-      figList.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
+      figSlot.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
     } else {
-      loc.figureIds.forEach((id) => {
-        const fig = figById.get(id);
-        if (!fig) return;
-        figList.appendChild(
-          createEntityPill({
-            label: fig.name,
-            imageUrl: fig.image?.url,
-            onClick: () => {
-              state.selectedFigureId = fig.id;
-              render();
-            }
-          })
-        );
-      });
+      figSlot.appendChild(createPortraitGrid(loc.figureIds, loc.figureRoles));
     }
     return;
   }
@@ -321,15 +353,23 @@ function renderExplorePanel() {
     <div class="badge-row">
       <span class="badge badge-fact">${moment.certainty}</span>
     </div>
+    <div class="scene-callout">${moment.scene}</div>
     <p class="dossier-body">${moment.summary}</p>
-    <p class="section-label">Active Locations (Click to Inspect)</p>
-    <div class="pill-list" id="moment-locations"></div>
-    <p class="section-label">Key Figures in This Moment</p>
-    <div class="pill-list" id="moment-figures"></div>
     <details class="archival-details">
-      <summary>Primary Source</summary>
-      <p>${moment.source}</p>
+      <summary>Competing Perspectives &amp; Tensions</summary>
+      <ul class="perspectives-list">
+        ${moment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
+      </ul>
     </details>
+    <details class="archival-details">
+      <summary>Deep Context &amp; Primary Source</summary>
+      <p>${moment.deepContext}</p>
+      <p><strong>Source:</strong> ${moment.source}</p>
+    </details>
+    <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
+    <div class="pill-list" id="moment-locations"></div>
+    <p class="section-label">Key Figures Present (${moment.activeFigureIds.length})</p>
+    <div id="moment-figures-slot"></div>
   `;
 
   const locList = container.querySelector('#moment-locations');
@@ -349,21 +389,7 @@ function renderExplorePanel() {
     );
   });
 
-  const figList = container.querySelector('#moment-figures');
-  moment.activeFigureIds.forEach((id) => {
-    const fig = figById.get(id);
-    if (!fig) return;
-    figList.appendChild(
-      createEntityPill({
-        label: fig.name,
-        imageUrl: fig.image?.url,
-        onClick: () => {
-          state.selectedFigureId = fig.id;
-          render();
-        }
-      })
-    );
-  });
+  container.querySelector('#moment-figures-slot').appendChild(createPortraitGrid(moment.activeFigureIds));
 }
 
 function renderCityPanel() {
@@ -428,14 +454,22 @@ function renderJourneyPanel() {
       <span class="badge badge-fact">${stop.certainty}</span>
       <span class="badge badge-estimate">${stop.routeCertainty}</span>
     </div>
+    <div class="scene-callout">${stop.scene}</div>
     <p class="dossier-body">${stop.narrative}</p>
     <p class="section-label">Why It Mattered</p>
     <p class="dossier-body">${stop.whyItMattered}</p>
+    <details class="archival-details">
+      <summary>Competing Perspectives &amp; Deep Context</summary>
+      <p><strong>Competing Views:</strong> ${stop.competingViews}</p>
+      <p><strong>Context:</strong> ${stop.deepContext}</p>
+    </details>
     <figure class="source-figure">
       <blockquote>${stop.quote}</blockquote>
       <figcaption>Source: <cite>${stop.source}</cite></figcaption>
     </figure>
     <div class="pill-list" id="stop-actions"></div>
+    <p class="section-label">Figures at This Stop (${stop.figureIds.length})</p>
+    <div id="stop-figures-slot"></div>
     <div class="journey-controls">
       <button type="button" class="atlas-btn atlas-btn-outline" id="journey-prev" ${state.journeyStopIndex === 0 ? 'disabled' : ''}>← Previous</button>
       <span class="journey-progress">${state.journeyStopIndex + 1} / ${journey.stops.length}</span>
@@ -481,20 +515,10 @@ function renderJourneyPanel() {
       actions.appendChild(btn3d);
     }
   }
-  stop.figureIds.forEach((fid) => {
-    const fig = figById.get(fid);
-    if (!fig) return;
-    actions.appendChild(
-      createEntityPill({
-        label: `Inspect ${fig.name}`,
-        imageUrl: fig.image?.url,
-        onClick: () => {
-          state.selectedFigureId = fig.id;
-          setMode('explore');
-        }
-      })
-    );
-  });
+
+  container.querySelector('#stop-figures-slot').appendChild(
+    createPortraitGrid(stop.figureIds, loc?.figureRoles)
+  );
 
   container.querySelector('#journey-prev').addEventListener('click', () => {
     if (state.journeyStopIndex > 0) {
