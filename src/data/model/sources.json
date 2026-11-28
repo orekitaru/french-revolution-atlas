@@ -1,12 +1,39 @@
 [
   {
+    "id": "src-archives-parlementaires-v8",
+    "title": "Archives parlementaires de 1787 à 1860, Vol. VIII",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "May–October 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica / Parliamentary archives",
+    "notes": "Official parliamentary minutes and speeches from the Estates-General and National Assembly."
+  },
+  {
+    "id": "src-proces-verbal-an",
+    "title": "Procès-verbal de l’Assemblée nationale",
+    "authorOrRecord": "National Assembly",
+    "date": { "precision": "day", "start": "1789-06-20", "display": "20 June 1789" },
+    "type": "primary",
+    "repository": "Archives nationales, Paris",
+    "notes": "Session minutes and signed roll of the Tennis Court Oath."
+  },
+  {
+    "id": "src-declaration-rights-1789",
+    "title": "Déclaration des droits de l’homme et du citoyen",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "day", "start": "1789-08-26", "display": "26 August 1789" },
+    "type": "primary",
+    "repository": "Archives nationales, Paris",
+    "notes": "17 articles adopted 26 August 1789."
+  },
+  {
     "id": "src-desmoulins-france-libre",
     "title": "La France libre",
     "authorOrRecord": "Camille Desmoulins",
     "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
     "type": "primary",
     "repository": "BnF Gallica / Printed pamphlet",
-    "notes": "Published shortly after the July 14 uprising; includes Desmoulins's own account of events."
+    "notes": "Published shortly after the July 14 uprising."
   },
   {
     "id": "src-desmoulins-correspondance",
@@ -36,22 +63,58 @@
     "notes": "Official minutes of the Paris electors at Hôtel de Ville."
   },
   {
+    "id": "src-actes-commune",
+    "title": "Actes de la Commune de Paris pendant la Révolution",
+    "authorOrRecord": "Commune of Paris",
+    "date": { "precision": "range", "start": "1789-07", "end": "1789-10", "display": "July–October 1789" },
+    "type": "primary",
+    "repository": "Paris Municipal Archives",
+    "notes": "Municipal decrees, elections, and royal visit records."
+  },
+  {
     "id": "src-vainqueurs-bastille",
     "title": "Official Roll of the Vainqueurs de la Bastille",
     "authorOrRecord": "Commune of Paris",
     "date": { "precision": "range", "start": "1789-07", "end": "1790-06", "display": "1789–1790" },
     "type": "primary",
-    "repository": "Archives nationales",
+    "repository": "Archives nationales, Paris",
     "notes": "Official list of recognized participants in the Bastille siege."
+  },
+  {
+    "id": "src-revolutions-paris-1",
+    "title": "Révolutions de Paris, No. 1",
+    "authorOrRecord": "Louis-Marie Prudhomme",
+    "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Contemporary weekly newspaper report on July 12–17."
+  },
+  {
+    "id": "src-sombreuil-report",
+    "title": "Governor Sombreuil’s testimony on the Invalides raid",
+    "authorOrRecord": "Charles François de Virot de Sombreuil",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+    "type": "primary",
+    "repository": "Archives de la Guerre",
+    "notes": "Report on the morning seizure of muskets at Hôtel des Invalides."
   },
   {
     "id": "src-young-travels",
     "title": "Travels in France during the years 1787, 1788, and 1789",
     "authorOrRecord": "Arthur Young",
-    "date": { "precision": "day", "start": "1789-06-09", "display": "June–July 1789" },
+    "date": { "precision": "range", "start": "1789-05", "end": "1789-07", "display": "May–July 1789" },
     "type": "primary",
     "repository": "Published travelogue (1792)",
-    "notes": "Contemporary British observer describing the Palais-Royal pamphlet market."
+    "notes": "Contemporary British observer describing Versailles and the Palais-Royal."
+  },
+  {
+    "id": "src-bailly-memoires",
+    "title": "Mémoires d’un témoin de la Révolution",
+    "authorOrRecord": "Jean-Sylvain Bailly",
+    "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "1789 (published posthumously)" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Eyewitness memoirs of the first Mayor of Paris."
   },
   {
     "id": "src-chatelet-oct1789",
@@ -59,8 +122,107 @@
     "authorOrRecord": "Châtelet de Paris",
     "date": { "precision": "range", "start": "1789-10", "end": "1790-08", "display": "1789–1790" },
     "type": "primary",
-    "repository": "Archives nationales",
-    "notes": "Contains Stanislas Maillard's formal deposition on 1789 events."
+    "repository": "Archives nationales, Paris",
+    "notes": "Judicial inquiry testimonies on the October 5–6 Women's March, including Maillard's deposition."
+  },
+  {
+    "id": "src-moniteur-1789",
+    "title": "Gazette nationale, ou le Moniteur universel",
+    "authorOrRecord": "Charles-Joseph Panckoucke",
+    "date": { "precision": "month", "start": "1789-10", "display": "October 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Contemporary reporting on the October Days."
+  },
+  {
+    "id": "src-mercier-tableau",
+    "title": "Tableau de Paris",
+    "authorOrRecord": "Louis-Sébastien Mercier",
+    "date": { "precision": "range", "start": "1781", "end": "1788", "display": "1781–1788" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Vivid contemporary portrait of Parisian streets, markets, and Pont-Neuf."
+  },
+  {
+    "id": "src-hardy-loisirs",
+    "title": "Mes Loisirs, ou Journal d’événements",
+    "authorOrRecord": "Siméon-Prosper Hardy",
+    "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
+    "type": "primary",
+    "repository": "BnF Manuscrits",
+    "notes": "Parisian bookseller's daily diary of street rumors and Pont-Neuf events."
+  },
+  {
+    "id": "src-sieyes-tiers-etat",
+    "title": "Qu’est-ce que le Tiers-État?",
+    "authorOrRecord": "Emmanuel-Joseph Sieyès",
+    "date": { "precision": "month", "start": "1789-01", "display": "January 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Foundational pamphlet on national sovereignty."
+  },
+  {
+    "id": "src-marat-ami-peuple",
+    "title": "L’Ami du peuple & Œuvres politiques (1789–1793)",
+    "authorOrRecord": "Jean-Paul Marat",
+    "date": { "precision": "range", "start": "1789-09", "end": "1789-10", "display": "Sept–Oct 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Radical newspaper founded in September 1789."
+  },
+  {
+    "id": "src-gouges-remarques",
+    "title": "Remarques patriotiques",
+    "authorOrRecord": "Olympe de Gouges",
+    "date": { "precision": "year", "start": "1789", "display": "1789" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "1789 reformist pamphlet on public works and civic equality."
+  },
+  {
+    "id": "src-lafayette-memoires",
+    "title": "Mémoires, correspondance et manuscrits",
+    "authorOrRecord": "Marquis de Lafayette",
+    "date": { "precision": "range", "start": "1789-07", "end": "1789-10", "display": "1789 (published 1837)" },
+    "type": "primary",
+    "repository": "Published correspondence",
+    "notes": "Lafayette's drafts and accounts of National Guard command."
+  },
+  {
+    "id": "src-robespierre-oeuvres",
+    "title": "Œuvres de Maximilien Robespierre, Vol. VI",
+    "authorOrRecord": "Maximilien Robespierre",
+    "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "1789" },
+    "type": "primary",
+    "repository": "Société des études robespierristes",
+    "notes": "1789 parliamentary speeches."
+  },
+  {
+    "id": "src-cordeliers-minutes",
+    "title": "Resolutions of the Cordeliers District (1789)",
+    "authorOrRecord": "District des Cordeliers",
+    "date": { "precision": "year", "start": "1789", "display": "1789" },
+    "type": "primary",
+    "repository": "Paris Municipal Archives",
+    "notes": "Records of Danton's Left Bank district assembly."
+  },
+  {
+    "id": "src-louis-xvi-journal",
+    "title": "Journal de Louis XVI",
+    "authorOrRecord": "Louis XVI",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+    "type": "primary",
+    "repository": "Archives nationales, Paris",
+    "notes": "Royal hunting and court diary."
+  },
+  {
+    "id": "src-necker-admin",
+    "title": "Sur l’administration de M. Necker",
+    "authorOrRecord": "Jacques Necker",
+    "date": { "precision": "year", "start": "1791", "display": "1791" },
+    "type": "primary",
+    "repository": "BnF Gallica",
+    "notes": "Necker's account of his 1789 ministry and dismissal."
   },
   {
     "id": "src-leuwers-desmoulins",
@@ -70,6 +232,51 @@
     "type": "secondary",
     "repository": "Fayard",
     "notes": "Modern scholarly biography."
+  },
+  {
+    "id": "src-mcphee-robespierre",
+    "title": "Robespierre: A Revolutionary Life",
+    "authorOrRecord": "Peter McPhee",
+    "date": { "precision": "year", "start": "2012", "display": "2012" },
+    "type": "secondary",
+    "repository": "Yale University Press",
+    "notes": "Modern scholarly biography."
+  },
+  {
+    "id": "src-lawday-danton",
+    "title": "Danton",
+    "authorOrRecord": "David Lawday",
+    "date": { "precision": "year", "start": "2009", "display": "2009" },
+    "type": "secondary",
+    "repository": "Jonathan Cape",
+    "notes": "Biography of Georges Danton."
+  },
+  {
+    "id": "src-blanc-gouges",
+    "title": "Olympe de Gouges",
+    "authorOrRecord": "Olivier Blanc",
+    "date": { "precision": "year", "start": "1981", "display": "1981" },
+    "type": "secondary",
+    "repository": "Syros",
+    "notes": "Scholarly biography of Olympe de Gouges."
+  },
+  {
+    "id": "src-hardman-louis",
+    "title": "Louis XVI",
+    "authorOrRecord": "John Hardman",
+    "date": { "precision": "year", "start": "1993", "display": "1993" },
+    "type": "secondary",
+    "repository": "Yale University Press",
+    "notes": "Scholarly biography of Louis XVI."
+  },
+  {
+    "id": "src-roudinesco-theroigne",
+    "title": "Théroigne de Méricourt: A Melancholic Woman during the French Revolution",
+    "authorOrRecord": "Elisabeth Roudinesco",
+    "date": { "precision": "year", "start": "1989", "display": "1989" },
+    "type": "secondary",
+    "repository": "Seuil / Verso",
+    "notes": "Historical study separating fact from royalist pamphlet caricature."
   },
   {
     "id": "src-wikimedia-launay-presume",

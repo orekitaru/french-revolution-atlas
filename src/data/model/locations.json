@@ -11,13 +11,86 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Palais-Royal_Exterior.jpg",
       "caption": "Palais-Royal galleries and courtyard, Paris (Wikimedia Commons)."
     },
+    "atmosphere": "Packed arcades echoing with pamphlet hawkers, clinking coffee cups at Café de Foy, and impromptu debates on wooden chairs.",
+    "significance": "Owned by the Duc d’Orléans and barred to royal police, its arcades, cafés, and bookshops served as Paris’s unofficial open-air parliament in 1789.",
+    "events1789": [
+      "July 12: Camille Desmoulins leaps onto a table outside Café de Foy, warning of a royalist coup and urging citizens to wear green cockades.",
+      "Summer 1789: Hundreds of uncensored pamphlets and newspapers circulate daily under its galleries."
+    ],
+    "deepContext": "Because royal police could not enter the Duc d’Orléans’s private property without permission, writers, radical journalists, and off-duty soldiers treated the Palais-Royal as a free-speech sanctuary long before press freedom became law.",
     "claims": [
       {
         "id": "claim-pr-immunity",
-        "statement": "Owned by the Duc d'Orléans and barred to royal police, the Palais-Royal arcades and cafés served as Paris's de facto free-speech sanctuary in 1789.",
+        "statement": "Barred to royal police, the Palais-Royal arcades and cafés served as Paris's de facto free-speech sanctuary in 1789.",
         "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "Spring–Autumn 1789" },
         "certainty": "documented",
         "sourceIds": ["src-young-travels", "src-desmoulins-correspondance"]
+      }
+    ]
+  },
+  {
+    "id": "tuileries",
+    "name": "Tuileries Palace & Garden",
+    "district": "District of the Feuillants",
+    "coords": [2.3275, 48.8635],
+    "zoomHint": 13.6,
+    "category": "Royal & Confrontation Site",
+    "theme": "power",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Tuileries.jpg",
+      "caption": "Historical engraving of the Tuileries Palace and Garden (Wikimedia Commons)."
+    },
+    "atmosphere": "Chestnut-lined promenades that turned from aristocratic strolls into a cavalry battleground on July 12—and a guarded royal residence by October.",
+    "significance": "A royal garden turned flashpoint on July 12, and from October 6, 1789, the guarded Parisian residence of Louis XVI and the royal family.",
+    "events1789": [
+      "July 12: Prince de Lambesc’s Royal-Allemand cavalry charges into crowds near the western terrace.",
+      "October 6: Louis XVI and Marie-Antoinette are escorted from Versailles to take up residence here."
+    ],
+    "deepContext": "The Tuileries had not housed a reigning French monarch since Louis XV’s childhood. When Louis XVI arrived on October 6, servants scrambled to set up beds in damp rooms while National Guardsmen patrolled the gates.",
+    "claims": [
+      {
+        "id": "claim-tuileries-charge",
+        "statement": "Prince de Lambesc’s Royal-Allemand cavalry charged demonstrators in the Tuileries Garden on July 12, 1789.",
+        "date": { "precision": "day", "start": "1789-07-12", "display": "12 July 1789" },
+        "certainty": "corroborated",
+        "uncertaintyNote": "The cavalry entry is corroborated by witnesses; whether Lambesc intended lethal force is disputed.",
+        "sourceIds": ["src-chatelet-jul1789"]
+      },
+      {
+        "id": "claim-tuileries-oct6",
+        "statement": "Louis XVI and the royal family took up residence in the Tuileries on October 6, 1789.",
+        "date": { "precision": "day", "start": "1789-10-06", "display": "6 October 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-actes-commune"]
+      }
+    ]
+  },
+  {
+    "id": "invalides",
+    "name": "Hôtel des Invalides",
+    "district": "Gros-Caillou (Left Bank)",
+    "coords": [2.3127, 48.8566],
+    "zoomHint": 13.6,
+    "category": "Arsenal",
+    "theme": "power",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Invalides-paris.jpg",
+      "caption": "Hôtel des Invalides and its royal dome, Paris (Wikimedia Commons)."
+    },
+    "atmosphere": "A vast stone military hospital on the western Left Bank, suddenly swarmed at 7:00 AM on July 14 by thousands of citizens demanding weapons.",
+    "significance": "Veterans’ hospital and royal arms depot on the Left Bank whose seizure armed the Parisian insurrection.",
+    "events1789": [
+      "Morning of July 14: Thousands of Parisians storm the cellars and seize an estimated 28,000–32,000 muskets and several cannons, though gunpowder is scarce—sending the crowd east toward the Bastille."
+    ],
+    "deepContext": "Royal troops camped nearby on the Champ de Mars did not fire on the crowd—their commanders feared their own soldiers would refuse orders or defect. Without the Invalides muskets, the afternoon siege of the Bastille could not have happened.",
+    "claims": [
+      {
+        "id": "claim-invalides-muskets",
+        "statement": "Parisians seized an estimated 28,000–32,000 muskets and cannons from the Invalides cellars on the morning of July 14, 1789.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789 (Morning)" },
+        "certainty": "estimate",
+        "uncertaintyNote": "The raid is documented; exact musket counts vary across post-raid inventories.",
+        "sourceIds": ["src-sombreuil-report", "src-proces-verbal-electeurs"]
       }
     ]
   },
@@ -37,10 +110,16 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Prise_de_la_Bastille.jpg",
       "caption": "Storming of the Bastille, watercolor by Jean-Pierre Houël, 1789 (BnF)."
     },
+    "atmosphere": "Thick black-powder smoke, bells ringing across Saint-Antoine, and 24-meter limestone towers looming over crowded artisans’ workshops.",
+    "significance": "Symbol of royal arbitrary arrest (lettres de cachet) and a strategic powder depot dominating eastern Paris.",
+    "events1789": [
+      "July 14: Besieged by armed citizens and defected Gardes-Françaises; Governor de Launay surrenders in the late afternoon. Demolition begins almost immediately."
+    ],
+    "deepContext": "Inside, the garrison held 82 invalid soldiers and 32 Swiss guards, plus ~250 barrels of gunpowder. Contractor Pierre-François Palloy began dismantling the fortress on July 15, turning its stones into miniature Bastille souvenirs sold across France.",
     "claims": [
       {
         "id": "claim-bastille-garrison",
-        "statement": "On July 14, 1789, the Bastille held only 7 prisoners, defended by 82 invalid soldiers and 32 Swiss guards, alongside roughly 250 barrels of gunpowder.",
+        "statement": "On July 14, 1789, the Bastille held only 7 prisoners, defended by 82 invalid soldiers and 32 Swiss guards, alongside ~250 barrels of gunpowder.",
         "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
         "certainty": "documented",
         "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
@@ -51,6 +130,151 @@
         "date": { "precision": "day", "start": "1789-07-15", "display": "15 July 1789" },
         "certainty": "documented",
         "sourceIds": ["src-proces-verbal-electeurs"]
+      }
+    ]
+  },
+  {
+    "id": "hotel-de-ville",
+    "name": "Hôtel de Ville",
+    "district": "Place de Grève",
+    "coords": [2.3522, 48.8566],
+    "zoomHint": 13.6,
+    "category": "Municipal Power",
+    "theme": "power",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Nicolas-Jean-Baptiste_Raguenet%2C_Place_de_Gr%C3%A8ve.jpg",
+      "caption": "Place de Grève and the Hôtel de Ville, painting by N.-J.-B. Raguenet, 18th c."
+    },
+    "atmosphere": "Overflowing corridors lit by tallow candles, shouted motions from the Electors’ hall, and thousands packed onto the cobbled Place de Grève outside.",
+    "significance": "Headquarters of Paris’s municipal government and the newly formed Commune and National Guard.",
+    "events1789": [
+      "July 14: Provost Jacques de Flesselles is killed by the crowd; electors organize a permanent committee.",
+      "July 17: Louis XVI visits and accepts the red-and-blue Parisian cockade (soon combined with royal white).",
+      "October 5: Market women gather here demanding bread before setting off for Versailles."
+    ],
+    "deepContext": "In a single week in July, the Hôtel de Ville transformed from a royal-appointed city hall into the seat of an autonomous revolutionary Commune.",
+    "claims": [
+      {
+        "id": "claim-hdv-commune",
+        "statement": "Municipal elections, Louis XVI’s July 17 visit, and the October 5 gathering occurred at Hôtel de Ville.",
+        "date": { "precision": "range", "start": "1789-07-14", "end": "1789-10-05", "display": "July–October 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-actes-commune", "src-bailly-memoires"]
+      }
+    ]
+  },
+  {
+    "id": "pont-neuf",
+    "name": "Pont-Neuf",
+    "district": "Île de la Cité",
+    "coords": [2.3414, 48.857],
+    "zoomHint": 13.6,
+    "category": "Public Crossroads",
+    "theme": "press",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Nicolas-Jean-Baptiste_Raguenet_-_The_Pont_Neuf_and_the_Samaritaine_-_WGA18970.jpg",
+      "caption": "The Pont-Neuf and La Samaritaine, painting by N.-J.-B. Raguenet, 1755."
+    },
+    "atmosphere": "A bottleneck of carriages, ballad singers, pamphlet sellers, and crowds halting riders to check if they wore patriotic cockades.",
+    "significance": "Paris’s busiest bridge, linking Left and Right Banks—a constant stage for street criers, songs, and political confrontations.",
+    "events1789": [
+      "July 12–13: Crowds force passersby to salute the bronze statue of Henri IV and wear patriotic cockades."
+    ],
+    "deepContext": "Because every major rumor crossed the Seine over the Pont-Neuf, contemporary diarists like Siméon-Prosper Hardy used the bridge as a barometer of Parisian public opinion.",
+    "claims": [
+      {
+        "id": "claim-pontneuf-cockades",
+        "statement": "Demonstrators on July 12–13 forced passersby on Pont-Neuf to salute Henri IV's statue and wear patriotic cockades.",
+        "date": { "precision": "range", "start": "1789-07-12", "end": "1789-07-13", "display": "12–13 July 1789" },
+        "certainty": "corroborated",
+        "sourceIds": ["src-hardy-loisirs", "src-mercier-tableau"]
+      }
+    ]
+  },
+  {
+    "id": "place-louis-xv",
+    "name": "Place Louis XV",
+    "district": "Western Approach",
+    "coords": [2.3212, 48.8656],
+    "zoomHint": 13.6,
+    "category": "Civic Square",
+    "theme": "power",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Lambesc_entrant_aux_Tuileries.jpg",
+      "caption": "Prince de Lambesc’s cavalry entering the Tuileries from Place Louis XV, July 12, 1789."
+    },
+    "atmosphere": "Wide open gravel flanked by royal colonnades and the equestrian statue of Louis XV—the exact spot where royal troops stood between Paris and Versailles.",
+    "significance": "Monumental square between the Tuileries and Champs-Élysées where royal troops confronted Parisian crowds in July 1789.",
+    "events1789": [
+      "July 12: Cavalry skirmishes spill out of the Tuileries onto the square, fueling fears of a military siege of Paris."
+    ],
+    "deepContext": "Three years later, the square would be renamed Place de la Révolution and become the site of the guillotine.",
+    "claims": [
+      {
+        "id": "claim-placelouisxv-skirmish",
+        "statement": "Cavalry skirmishes spilled from the Tuileries onto Place Louis XV on July 12, 1789.",
+        "date": { "precision": "day", "start": "1789-07-12", "display": "12 July 1789" },
+        "certainty": "corroborated",
+        "sourceIds": ["src-chatelet-jul1789"]
+      }
+    ]
+  },
+  {
+    "id": "les-halles",
+    "name": "Les Halles",
+    "district": "Saint-Eustache",
+    "coords": [2.3469, 48.862],
+    "zoomHint": 13.6,
+    "category": "Markets & Bread Crisis",
+    "theme": "markets",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/A_VERSAILLE_A_VERSAILLE%2C_du_5_Octobre_1789.%2C_G.27955.jpg",
+      "caption": "“À Versailles!” — Market women marching from Paris, October 5, 1789 (BnF)."
+    },
+    "atmosphere": "Pre-dawn lines outside bakeries, angry arguments over flour sacks, and market women (Dames des Halles) policing grain prices.",
+    "significance": "Paris’s central food market, where skyrocketing bread prices in 1789 turned daily survival into political fury.",
+    "events1789": [
+      "October 5: Market women (Dames des Halles) lead the mobilization for bread that swells into the march on Versailles."
+    ],
+    "deepContext": "In 1789, bread made up roughly half of an urban worker’s diet. When a 4-pound loaf hit 14–15 sous, families faced starvation—making grain supply the single most explosive political issue in Paris.",
+    "claims": [
+      {
+        "id": "claim-leshalles-bread",
+        "statement": "Bread prices reached 14–15 sous for a 4-pound loaf in 1789, driving the October 5 market women's mobilization.",
+        "date": { "precision": "day", "start": "1789-10-05", "display": "5 October 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-chatelet-oct1789"]
+      }
+    ]
+  },
+  {
+    "id": "versailles",
+    "name": "Château de Versailles",
+    "district": "Royal Court (20 km SW of Paris)",
+    "coords": [2.1204, 48.8049],
+    "zoomHint": 11.4,
+    "category": "Seat of Monarchy & Assembly",
+    "theme": "power",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Versailles_Pierre-Denis_Martin.jpg",
+      "caption": "Château de Versailles, painting by Pierre-Denis Martin, 18th century."
+    },
+    "atmosphere": "Gilded royal salons insulated 20 km from Paris’s bread lines—until thousands of soaked Parisian women filled its marble courtyard on October 5.",
+    "significance": "Home to the royal court and the Estates-General / National Constituent Assembly until October 6, 1789.",
+    "events1789": [
+      "May 5: Estates-General opens.",
+      "June 20: Tennis Court Oath nearby.",
+      "August 26: Declaration of the Rights of Man adopted.",
+      "October 5–6: Crowd arrives from Paris; the King agrees to relocate to the Tuileries."
+    ],
+    "deepContext": "The physical distance between Versailles and Paris shaped the entire first year of the Revolution: deputies debated constitutional theory in Versailles while Parisian crowds fought royal troops and bread shortages.",
+    "claims": [
+      {
+        "id": "claim-versailles-seat",
+        "statement": "Versailles served as the seat of the royal court and National Assembly from May 5 until October 6, 1789.",
+        "date": { "precision": "range", "start": "1789-05-05", "end": "1789-10-06", "display": "5 May – 6 October 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-archives-parlementaires-v8"]
       }
     ]
   }
