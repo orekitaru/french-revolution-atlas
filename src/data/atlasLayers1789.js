@@ -80,6 +80,8 @@ export const PARIS_QUARTIERS_1789 = {
 };
 
 // Key customs tollgates (barrières) burned on July 12–13, 1789 along the Wall of the Farmers-General
+export const TOLLGATES_BURNED_DATE_RANGE = { start: '1789-07-12', end: null };
+
 export const TOLLGATES_BURNED_1789 = {
   type: 'FeatureCollection',
   features: [
@@ -93,6 +95,8 @@ export const TOLLGATES_BURNED_1789 = {
 };
 
 // Documented royal troop encampments around Paris during the June 20 – July 14, 1789 crisis
+export const ROYAL_TROOPS_DATE_RANGE = { start: '1789-06-20', end: '1789-07-14' };
+
 export const ROYAL_TROOP_CAMPS_1789 = {
   type: 'FeatureCollection',
   features: [

@@ -8,7 +8,6 @@ import {
   CITY_CONTEXT_1789
 } from './data/atlasStore.js';
 import { createAtlasMap } from './map/atlasMap.js';
-import { mountBastille3D } from './components/bastille3d.js';
 import {
   attachLightDismissFallback,
   renderEvidenceBadge,
@@ -18,6 +17,9 @@ import {
   createPortraitGrid
 } from './ui/components.js';
 import { initSearchBar } from './ui/searchBar.js';
+import { createModal3DController } from './ui/modal3d.js';
+import { renderExploreView } from './ui/exploreView.js';
+import { renderCityView } from './ui/cityView.js';
 
 const state = {
   mode: 'explore', // 'explore' | 'city' | 'journey'
@@ -60,11 +62,20 @@ const cassiniBtn = document.getElementById('toggle-cassini');
 const quartiersBtn = document.getElementById('toggle-quartiers');
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
-const bastilleDialog = document.getElementById('bastille-3d-dialog');
-const bastilleStage = document.getElementById('bastille-3d-stage');
-const bastilleInfoEl = document.getElementById('bastille-3d-info');
-const toggle3dRotateBtn = document.getElementById('toggle-3d-rotate');
-const reset3dViewBtn = document.getElementById('reset-3d-view');
+
+attachLightDismissFallback(sourcesDialog);
+openSourcesBtn.addEventListener('click', () => {
+  sourcesDialog.showModal();
+});
+
+const modal3d = createModal3DController({
+  dialogEl: document.getElementById('bastille-3d-dialog'),
+  stageEl: document.getElementById('bastille-3d-stage'),
+  infoEl: document.getElementById('bastille-3d-info'),
+  toggleRotateBtn: document.getElementById('toggle-3d-rotate'),
+  resetViewBtn: document.getElementById('reset-3d-view'),
+  onBeforeOpen: () => pausePlayback()
+});
 
 initSearchBar({
   inputEl: document.getElementById('atlas-search-input'),
@@ -91,58 +102,17 @@ initSearchBar({
   }
 });
 
-let bastilleViewer = null;
-let autoRotate3D = true;
-
-attachLightDismissFallback(sourcesDialog);
-attachLightDismissFallback(bastilleDialog);
-
-openSourcesBtn.addEventListener('click', () => {
-  sourcesDialog.showModal();
-});
-
-function renderHotspotInfo(hs) {
-  if (!bastilleInfoEl || !hs) return;
-  bastilleInfoEl.innerHTML = `
-    <span class="dossier-kicker">Hotspot ${hs.num} of 5</span>
-    <h2>${hs.title}</h2>
-    <p>${hs.detail}</p>
-    <hr class="divider">
-    <p><strong>Tip:</strong> Click any numbered pin on the fortress to fly the camera directly to that site.</p>
-  `;
-}
-
-function openBastille3D() {
-  pausePlayback();
-  bastilleDialog.showModal();
-  if (bastilleViewer) bastilleViewer.dispose();
-  bastilleViewer = mountBastille3D(bastilleStage, renderHotspotInfo);
-  autoRotate3D = true;
-  toggle3dRotateBtn.setAttribute('aria-pressed', 'true');
-  bastilleViewer.setAutoRotate(true);
-}
-
-bastilleDialog.addEventListener('close', () => {
-  if (bastilleViewer) {
-    bastilleViewer.dispose();
-    bastilleViewer = null;
-  }
-});
-
-toggle3dRotateBtn.addEventListener('click', () => {
-  autoRotate3D = !autoRotate3D;
-  toggle3dRotateBtn.setAttribute('aria-pressed', String(autoRotate3D));
-  if (bastilleViewer) bastilleViewer.setAutoRotate(autoRotate3D);
-});
-
-reset3dViewBtn.addEventListener('click', () => {
-  if (bastilleViewer) bastilleViewer.resetView();
-});
-
 function handlePortraitSelect(figId) {
   pausePlayback();
   state.selectedFigureId = figId;
   setMode('explore');
+}
+
+function handleLocationSelect(loc) {
+  state.selectedFigureId = null;
+  state.selectedLocationId = loc.id;
+  setMode('explore');
+  atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
 }
 
 // Initialize Map
@@ -356,7 +326,7 @@ function setMoment(idx) {
     .map((id) => locById.get(id)?.coords)
     .filter(Boolean);
   atlasMap.fitLocations(coordsList);
-  atlasMap.updateTemporalContext(idx);
+  atlasMap.updateTemporalContext(moment.date);
   render();
 }
 
@@ -398,218 +368,6 @@ quartiersBtn.addEventListener('click', () => {
   quartiersBtn.setAttribute('aria-pressed', String(state.quartiersVisible));
   atlasMap.toggleQuartiers(state.quartiersVisible);
 });
-
-function renderExplorePanel() {
-  const container = panels.explore;
-
-  if (state.selectedFigureId) {
-    const fig = figById.get(state.selectedFigureId);
-    container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${MOMENTS_1789[state.momentIndex].label} 1789</button>
-      <hr class="divider">
-      ${renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`)}
-      <p class="dossier-kicker">Historical Figure · ${fig.dates}</p>
-      <h2 class="dossier-title">${fig.name}</h2>
-      <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
-      <div class="badge-row">
-        ${renderEvidenceBadge(fig.certaintyLevel)}
-      </div>
-      ${fig.certaintyNote ? `<p class="certainty-note">${fig.certaintyNote}</p>` : ''}
-      <p class="dossier-body">${fig.bio}</p>
-      <div class="scene-callout">${fig.turningPoint1789}</div>
-      <details class="archival-details" open>
-        <summary>Ideas, Writings &amp; Alliances (1789)</summary>
-        <p><strong>Ideas:</strong> ${fig.ideas}</p>
-        <p><strong>Key Writings:</strong> ${fig.writings}</p>
-        <p><strong>Relationships:</strong> ${fig.relationships}</p>
-      </details>
-      <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
-      <div class="pill-list" id="fig-locations"></div>
-      <details class="archival-details">
-        <summary>Primary &amp; Historical Sources</summary>
-        ${renderSourcesList(fig.sources)}
-      </details>
-    `;
-    container.querySelector('#back-to-moment').addEventListener('click', () => {
-      state.selectedFigureId = null;
-      render();
-    });
-    const locList = container.querySelector('#fig-locations');
-    fig.keyLocationIds.forEach((id) => {
-      const loc = locById.get(id);
-      if (!loc) return;
-      locList.appendChild(
-        createEntityPill({
-          label: loc.name,
-          imageUrl: loc.image?.url,
-          onClick: () => {
-            state.selectedFigureId = null;
-            state.selectedLocationId = loc.id;
-            atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
-            render();
-          }
-        })
-      );
-    });
-    return;
-  }
-
-  if (state.selectedLocationId) {
-    const loc = locById.get(state.selectedLocationId);
-    container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${MOMENTS_1789[state.momentIndex].label} 1789</button>
-      <hr class="divider">
-      ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
-      <p class="dossier-kicker">${loc.category}</p>
-      <h2 class="dossier-title">${loc.name}</h2>
-      <p class="dossier-subtitle">${loc.district}</p>
-      <div class="badge-row">
-        ${renderEvidenceBadge(loc.certaintyLevel)}
-        ${loc.media3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">${loc.media3D.label}</button>` : ''}
-      </div>
-      ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
-      <div class="scene-callout">${loc.atmosphere}</div>
-      <p class="dossier-body">${loc.significance}</p>
-      <p class="section-label">Events in 1789</p>
-      <ul class="dossier-body">
-        ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
-      </ul>
-      <details class="archival-details">
-        <summary>Deep Context &amp; Archival Sources</summary>
-        <p>${loc.deepContext}</p>
-        ${renderSourcesList(loc.sources)}
-      </details>
-      <p class="section-label" style="margin-top:0.9rem;">People Documented Here (${loc.figureIds.length})</p>
-      <div id="loc-figures-slot"></div>
-    `;
-    container.querySelector('#back-to-moment').addEventListener('click', () => {
-      state.selectedLocationId = null;
-      render();
-    });
-    const open3dBtn = container.querySelector('#open-3d-btn');
-    if (open3dBtn) open3dBtn.addEventListener('click', openBastille3D);
-
-    const figSlot = container.querySelector('#loc-figures-slot');
-    if (loc.figureIds.length === 0) {
-      figSlot.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
-    } else {
-      figSlot.appendChild(createPortraitGrid(loc.figureIds, figById, loc.figureRoles, handlePortraitSelect));
-    }
-    return;
-  }
-
-  const moment = MOMENTS_1789[state.momentIndex];
-  container.innerHTML = `
-    <p class="dossier-kicker">${moment.label}, 1789 · Turning Point</p>
-    <h2 class="dossier-title">${moment.title}</h2>
-    <p class="dossier-subtitle">Political climate: ${moment.climate}</p>
-    <div class="badge-row">
-      ${renderEvidenceBadge(moment.certaintyLevel)}
-    </div>
-    ${moment.certaintyNote ? `<p class="certainty-note">${moment.certaintyNote}</p>` : ''}
-    <div class="scene-callout">${moment.scene}</div>
-    <p class="dossier-body">${moment.summary}</p>
-    <details class="archival-details">
-      <summary>Competing Perspectives &amp; Tensions</summary>
-      <ul class="perspectives-list">
-        ${moment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
-      </ul>
-    </details>
-    <details class="archival-details">
-      <summary>Deep Context &amp; Primary Sources</summary>
-      <p>${moment.deepContext}</p>
-      ${renderSourcesList(moment.sources)}
-    </details>
-    <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
-    <div class="pill-list" id="moment-locations"></div>
-    <p class="section-label">Key Figures Present (${moment.activeFigureIds.length})</p>
-    <div id="moment-figures-slot"></div>
-  `;
-
-  const locList = container.querySelector('#moment-locations');
-  moment.activeLocationIds.forEach((id) => {
-    const loc = locById.get(id);
-    if (!loc) return;
-    locList.appendChild(
-      createEntityPill({
-        label: loc.name,
-        imageUrl: loc.image?.url,
-        onClick: () => {
-          state.selectedLocationId = loc.id;
-          atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
-          render();
-        }
-      })
-    );
-  });
-
-  container.querySelector('#moment-figures-slot').appendChild(
-    createPortraitGrid(moment.activeFigureIds, figById, null, handlePortraitSelect)
-  );
-}
-
-function renderCityPanel() {
-  const container = panels.city;
-  const themes = [
-    { key: 'all', label: 'All Sites' },
-    { key: 'press', label: 'Press & Cafés' },
-    { key: 'markets', label: 'Bread & Markets' },
-    { key: 'power', label: 'Royal & Citizen Power' }
-  ];
-  const filteredLocs =
-    state.cityTheme === 'all' ? LOCATIONS : LOCATIONS.filter((l) => l.theme === state.cityTheme);
-  const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
-
-  container.innerHTML = `
-    <p class="dossier-kicker">City Environment · 1789</p>
-    <h2 class="dossier-title">${CITY_CONTEXT_1789.title}</h2>
-    <p class="dossier-body">${CITY_CONTEXT_1789.summary}</p>
-    <div class="city-grid">
-      ${CITY_CONTEXT_1789.pillars
-        .map(
-          (p) => `
-          <div class="city-card">
-            <h3>${p.label}</h3>
-            <p>${p.detail}</p>
-          </div>
-        `
-        )
-        .join('')}
-    </div>
-    <p class="section-label">Explore Paris by Theme (${filteredLocs.length} ${siteNoun})</p>
-    <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
-      ${themes
-        .map(
-          (t) =>
-            `<button type="button" class="filter-pill" data-theme="${t.key}" aria-pressed="${state.cityTheme === t.key}">${t.label}</button>`
-        )
-        .join('')}
-    </div>
-    <div class="pill-list" id="city-landmarks"></div>
-  `;
-
-  container.querySelectorAll('.filter-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.cityTheme = btn.dataset.theme;
-      renderCityPanel();
-    });
-  });
-
-  const list = container.querySelector('#city-landmarks');
-  filteredLocs.forEach((loc) => {
-    list.appendChild(
-      createEntityPill({
-        label: loc.name,
-        imageUrl: loc.image?.url,
-        onClick: () => {
-          state.selectedLocationId = loc.id;
-          setMode('explore');
-          atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
-        }
-      })
-    );
-  });
-}
 
 function renderJourneyPanel() {
   const container = panels.journey;
@@ -755,7 +513,7 @@ function renderJourneyPanel() {
       btn3d.type = 'button';
       btn3d.className = 'atlas-btn atlas-btn-primary';
       btn3d.textContent = loc.media3D.label;
-      btn3d.addEventListener('click', openBastille3D);
+      btn3d.addEventListener('click', () => modal3d.open(loc.media3D));
       actions.appendChild(btn3d);
     }
   }
@@ -810,8 +568,36 @@ function render() {
 
   atlasMap.updateHighlights({ activeLocationIds, selectedLocationId });
 
-  if (state.mode === 'explore') renderExplorePanel();
-  if (state.mode === 'city') renderCityPanel();
+  if (state.mode === 'explore') {
+    renderExploreView({
+      container: panels.explore,
+      state,
+      moments: MOMENTS_1789,
+      locById,
+      figById,
+      onClearSelection: () => {
+        state.selectedFigureId = null;
+        state.selectedLocationId = null;
+        render();
+      },
+      onSelectLocation: handleLocationSelect,
+      onSelectFigure: handlePortraitSelect,
+      onOpen3D: (media3D) => modal3d.open(media3D)
+    });
+  }
+  if (state.mode === 'city') {
+    renderCityView({
+      container: panels.city,
+      cityTheme: state.cityTheme,
+      cityContext: CITY_CONTEXT_1789,
+      locations: LOCATIONS,
+      onThemeChange: (theme) => {
+        state.cityTheme = theme;
+        render();
+      },
+      onSelectLocation: handleLocationSelect
+    });
+  }
   if (state.mode === 'journey') renderJourneyPanel();
   if (dossierPanelEl) dossierPanelEl.scrollTop = 0;
 }

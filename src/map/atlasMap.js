@@ -3,8 +3,17 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   PARIS_QUARTIERS_1789,
   TOLLGATES_BURNED_1789,
-  ROYAL_TROOP_CAMPS_1789
+  TOLLGATES_BURNED_DATE_RANGE,
+  ROYAL_TROOP_CAMPS_1789,
+  ROYAL_TROOPS_DATE_RANGE
 } from '../data/atlasLayers1789.js';
+
+function isIsoDateInRange(isoDate, range) {
+  if (!isoDate || !range || !range.start) return false;
+  if (isoDate < range.start) return false;
+  if (range.end && isoDate > range.end) return false;
+  return true;
+}
 
 // Approximate 1789 Seine River path through Paris & western bend toward Sèvres
 const SEINE_GEOJSON = {
@@ -116,7 +125,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
 
   const markers = new Map();
   let isLoaded = false;
-  let pendingTemporalIndex = 0;
+  let pendingIsoDate = '1789-05-05';
 
   map.on('load', () => {
     isLoaded = true;
@@ -311,7 +320,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       markers.set(loc.id, { marker, el });
     }
 
-    updateTemporalContext(pendingTemporalIndex);
+    updateTemporalContext(pendingIsoDate);
 
     // Clickable historical popups for Quartiers, Burned Tollgates, and Royal Troop Camps
     const infoPopup = new Popup({ closeButton: true, closeOnClick: true, maxWidth: '280px' });
@@ -389,12 +398,12 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     });
   }
 
-  function updateTemporalContext(momentIndex) {
-    pendingTemporalIndex = momentIndex;
+  function updateTemporalContext(isoDate) {
+    pendingIsoDate = isoDate;
     if (!isLoaded) return;
 
-    const tollgatesBurned = momentIndex >= 2; // July 12+ 1789
-    const troopsSurrounding = momentIndex >= 1 && momentIndex <= 3; // Jun 20 – Jul 14
+    const tollgatesBurned = isIsoDateInRange(isoDate, TOLLGATES_BURNED_DATE_RANGE);
+    const troopsSurrounding = isIsoDateInRange(isoDate, ROYAL_TROOPS_DATE_RANGE);
 
     if (map.getLayer('paris-wall-line')) {
       map.setPaintProperty('paris-wall-line', 'line-color', tollgatesBurned ? '#962b2b' : '#8b775b');

@@ -1,0 +1,152 @@
+import {
+  renderEvidenceBadge,
+  renderSourcesList,
+  renderArchivalPlate,
+  createEntityPill,
+  createPortraitGrid
+} from './components.js';
+
+export function renderExploreView({
+  container,
+  state,
+  moments,
+  locById,
+  figById,
+  onClearSelection,
+  onSelectLocation,
+  onSelectFigure,
+  onOpen3D
+}) {
+  const currentMoment = moments[state.momentIndex];
+
+  if (state.selectedFigureId) {
+    const fig = figById.get(state.selectedFigureId);
+    container.innerHTML = `
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label} 1789</button>
+      <hr class="divider">
+      ${renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`)}
+      <p class="dossier-kicker">Historical Figure · ${fig.dates}</p>
+      <h2 class="dossier-title">${fig.name}</h2>
+      <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
+      <div class="badge-row">
+        ${renderEvidenceBadge(fig.certaintyLevel)}
+      </div>
+      ${fig.certaintyNote ? `<p class="certainty-note">${fig.certaintyNote}</p>` : ''}
+      <p class="dossier-body">${fig.bio}</p>
+      <div class="scene-callout">${fig.turningPoint1789}</div>
+      <details class="archival-details" open>
+        <summary>Ideas, Writings &amp; Alliances (1789)</summary>
+        <p><strong>Ideas:</strong> ${fig.ideas}</p>
+        <p><strong>Key Writings:</strong> ${fig.writings}</p>
+        <p><strong>Relationships:</strong> ${fig.relationships}</p>
+      </details>
+      <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
+      <div class="pill-list" id="fig-locations"></div>
+      <details class="archival-details">
+        <summary>Primary &amp; Historical Sources</summary>
+        ${renderSourcesList(fig.sources)}
+      </details>
+    `;
+    container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    const locList = container.querySelector('#fig-locations');
+    fig.keyLocationIds.forEach((id) => {
+      const loc = locById.get(id);
+      if (!loc) return;
+      locList.appendChild(
+        createEntityPill({
+          label: loc.name,
+          imageUrl: loc.image?.url,
+          onClick: () => onSelectLocation(loc)
+        })
+      );
+    });
+    return;
+  }
+
+  if (state.selectedLocationId) {
+    const loc = locById.get(state.selectedLocationId);
+    container.innerHTML = `
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label} 1789</button>
+      <hr class="divider">
+      ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
+      <p class="dossier-kicker">${loc.category}</p>
+      <h2 class="dossier-title">${loc.name}</h2>
+      <p class="dossier-subtitle">${loc.district}</p>
+      <div class="badge-row">
+        ${renderEvidenceBadge(loc.certaintyLevel)}
+        ${loc.media3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">${loc.media3D.label}</button>` : ''}
+      </div>
+      ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
+      <div class="scene-callout">${loc.atmosphere}</div>
+      <p class="dossier-body">${loc.significance}</p>
+      <p class="section-label">Events in 1789</p>
+      <ul class="dossier-body">
+        ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
+      </ul>
+      <details class="archival-details">
+        <summary>Deep Context &amp; Archival Sources</summary>
+        <p>${loc.deepContext}</p>
+        ${renderSourcesList(loc.sources)}
+      </details>
+      <p class="section-label" style="margin-top:0.9rem;">People Documented Here (${loc.figureIds.length})</p>
+      <div id="loc-figures-slot"></div>
+    `;
+    container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    const open3dBtn = container.querySelector('#open-3d-btn');
+    if (open3dBtn && loc.media3D) {
+      open3dBtn.addEventListener('click', () => onOpen3D(loc.media3D));
+    }
+
+    const figSlot = container.querySelector('#loc-figures-slot');
+    if (loc.figureIds.length === 0) {
+      figSlot.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
+    } else {
+      figSlot.appendChild(createPortraitGrid(loc.figureIds, figById, loc.figureRoles, onSelectFigure));
+    }
+    return;
+  }
+
+  container.innerHTML = `
+    <p class="dossier-kicker">${currentMoment.label}, 1789 · Turning Point</p>
+    <h2 class="dossier-title">${currentMoment.title}</h2>
+    <p class="dossier-subtitle">Political climate: ${currentMoment.climate}</p>
+    <div class="badge-row">
+      ${renderEvidenceBadge(currentMoment.certaintyLevel)}
+    </div>
+    ${currentMoment.certaintyNote ? `<p class="certainty-note">${currentMoment.certaintyNote}</p>` : ''}
+    <div class="scene-callout">${currentMoment.scene}</div>
+    <p class="dossier-body">${currentMoment.summary}</p>
+    <details class="archival-details">
+      <summary>Competing Perspectives &amp; Tensions</summary>
+      <ul class="perspectives-list">
+        ${currentMoment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
+      </ul>
+    </details>
+    <details class="archival-details">
+      <summary>Deep Context &amp; Primary Sources</summary>
+      <p>${currentMoment.deepContext}</p>
+      ${renderSourcesList(currentMoment.sources)}
+    </details>
+    <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
+    <div class="pill-list" id="moment-locations"></div>
+    <p class="section-label">Key Figures Present (${currentMoment.activeFigureIds.length})</p>
+    <div id="moment-figures-slot"></div>
+  `;
+
+  const locList = container.querySelector('#moment-locations');
+  currentMoment.activeLocationIds.forEach((id) => {
+    const loc = locById.get(id);
+    if (!loc) return;
+    locList.appendChild(
+      createEntityPill({
+        label: loc.name,
+        imageUrl: loc.image?.url,
+        onClick: () => onSelectLocation(loc)
+      })
+    );
+  });
+
+  container.querySelector('#moment-figures-slot').appendChild(
+    createPortraitGrid(currentMoment.activeFigureIds, figById, null, onSelectFigure)
+  );
+}
