@@ -157,12 +157,17 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
       }
     });
 
-    // Create interactive engraved markers
+    // Create interactive engraved markers (with archival thumbnail medallions)
     for (const loc of locations) {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'atlas-marker';
       el.setAttribute('aria-label', `${loc.name} (${loc.category})`);
+      if (loc.image?.url) {
+        el.style.backgroundImage = `url("${loc.image.url}")`;
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+      }
 
       const label = document.createElement('span');
       label.className = 'atlas-marker-label';

@@ -7,6 +7,7 @@ import {
   CITY_CONTEXT_1789
 } from './data/paris1789.js';
 import { createAtlasMap } from './map/atlasMap.js';
+import { mountBastille3D } from './components/bastille3d.js';
 
 const state = {
   mode: 'explore', // 'explore' | 'city' | 'journey'
@@ -36,25 +37,93 @@ const ticksEl = document.getElementById('timeline-ticks');
 const cassiniBtn = document.getElementById('toggle-cassini');
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
+const bastilleDialog = document.getElementById('bastille-3d-dialog');
+const bastilleStage = document.getElementById('bastille-3d-stage');
+const toggle3dRotateBtn = document.getElementById('toggle-3d-rotate');
+const reset3dViewBtn = document.getElementById('reset-3d-view');
 
-// Light-dismiss fallback for browsers without <dialog closedby="any">
-if (sourcesDialog && !('closedBy' in HTMLDialogElement.prototype)) {
-  const outside = (e, dialog) => {
+let bastilleViewer = null;
+let autoRotate3D = true;
+
+function attachLightDismissFallback(dialog) {
+  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+  const outside = (e) => {
     const r = dialog.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
   let pressedOutside = false;
-  sourcesDialog.addEventListener('pointerdown', (e) => {
-    pressedOutside = outside(e, sourcesDialog);
+  dialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = outside(e);
   });
-  sourcesDialog.addEventListener('pointerup', (e) => {
-    if (pressedOutside && outside(e, sourcesDialog)) sourcesDialog.close();
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && outside(e)) dialog.close();
   });
 }
+
+attachLightDismissFallback(sourcesDialog);
+attachLightDismissFallback(bastilleDialog);
 
 openSourcesBtn.addEventListener('click', () => {
   sourcesDialog.showModal();
 });
+
+function openBastille3D() {
+  bastilleDialog.showModal();
+  if (bastilleViewer) bastilleViewer.dispose();
+  bastilleViewer = mountBastille3D(bastilleStage);
+  autoRotate3D = true;
+  toggle3dRotateBtn.setAttribute('aria-pressed', 'true');
+  bastilleViewer.setAutoRotate(true);
+}
+
+bastilleDialog.addEventListener('close', () => {
+  if (bastilleViewer) {
+    bastilleViewer.dispose();
+    bastilleViewer = null;
+  }
+});
+
+toggle3dRotateBtn.addEventListener('click', () => {
+  autoRotate3D = !autoRotate3D;
+  toggle3dRotateBtn.setAttribute('aria-pressed', String(autoRotate3D));
+  if (bastilleViewer) bastilleViewer.setAutoRotate(autoRotate3D);
+});
+
+reset3dViewBtn.addEventListener('click', () => {
+  if (bastilleViewer) bastilleViewer.resetView();
+});
+
+function renderArchivalPlate(image, alt) {
+  if (!image?.url) return '';
+  return `
+    <figure class="archival-plate">
+      <img src="${image.url}" alt="${alt}" loading="lazy" onerror="this.closest('.archival-plate').classList.add('is-fallback')">
+      <figcaption>${image.caption}</figcaption>
+    </figure>
+  `;
+}
+
+function createEntityPill({ label, imageUrl, alt, onClick }) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'entity-pill';
+  if (imageUrl) {
+    const img = document.createElement('img');
+    img.className = 'pill-thumb';
+    img.src = imageUrl;
+    img.alt = alt || '';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+    });
+    btn.appendChild(img);
+  }
+  const span = document.createElement('span');
+  span.textContent = label;
+  btn.appendChild(span);
+  btn.addEventListener('click', onClick);
+  return btn;
+}
 
 // Initialize Map
 const atlasMap = createAtlasMap({
@@ -64,7 +133,6 @@ const atlasMap = createAtlasMap({
     state.selectedLocationId = locId;
     state.selectedFigureId = null;
     if (state.mode === 'journey') {
-      // Allow "Pause & Inspect": switch to explore dossier while preserving journey state
       setMode('explore');
     } else {
       render();
@@ -148,6 +216,7 @@ function renderExplorePanel() {
     container.innerHTML = `
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${MOMENTS_1789[state.momentIndex].label} 1789</button>
       <hr class="divider">
+      ${renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`)}
       <p class="dossier-kicker">Historical Figure · ${fig.dates}</p>
       <h2 class="dossier-title">${fig.name}</h2>
       <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
@@ -174,17 +243,18 @@ function renderExplorePanel() {
     fig.keyLocationIds.forEach((id) => {
       const loc = locById.get(id);
       if (!loc) return;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'entity-pill';
-      b.textContent = loc.name;
-      b.addEventListener('click', () => {
-        state.selectedFigureId = null;
-        state.selectedLocationId = loc.id;
-        atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
-        render();
-      });
-      locList.appendChild(b);
+      locList.appendChild(
+        createEntityPill({
+          label: loc.name,
+          imageUrl: loc.image?.url,
+          onClick: () => {
+            state.selectedFigureId = null;
+            state.selectedLocationId = loc.id;
+            atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+            render();
+          }
+        })
+      );
     });
     return;
   }
@@ -194,11 +264,13 @@ function renderExplorePanel() {
     container.innerHTML = `
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${MOMENTS_1789[state.momentIndex].label} 1789</button>
       <hr class="divider">
+      ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
       <p class="dossier-kicker">${loc.category}</p>
       <h2 class="dossier-title">${loc.name}</h2>
       <p class="dossier-subtitle">${loc.district}</p>
       <div class="badge-row">
         <span class="badge badge-fact">${loc.certainty}</span>
+        ${loc.has3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">Inspect 3D Bastille Fortress</button>` : ''}
       </div>
       <p class="dossier-body">${loc.significance}</p>
       <p class="section-label">Events in 1789</p>
@@ -216,6 +288,9 @@ function renderExplorePanel() {
       state.selectedLocationId = null;
       render();
     });
+    const open3dBtn = container.querySelector('#open-3d-btn');
+    if (open3dBtn) open3dBtn.addEventListener('click', openBastille3D);
+
     const figList = container.querySelector('#loc-figures');
     if (loc.figureIds.length === 0) {
       figList.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
@@ -223,15 +298,16 @@ function renderExplorePanel() {
       loc.figureIds.forEach((id) => {
         const fig = figById.get(id);
         if (!fig) return;
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'entity-pill';
-        b.textContent = fig.name;
-        b.addEventListener('click', () => {
-          state.selectedFigureId = fig.id;
-          render();
-        });
-        figList.appendChild(b);
+        figList.appendChild(
+          createEntityPill({
+            label: fig.name,
+            imageUrl: fig.image?.url,
+            onClick: () => {
+              state.selectedFigureId = fig.id;
+              render();
+            }
+          })
+        );
       });
     }
     return;
@@ -260,31 +336,33 @@ function renderExplorePanel() {
   moment.activeLocationIds.forEach((id) => {
     const loc = locById.get(id);
     if (!loc) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'entity-pill';
-    b.textContent = loc.name;
-    b.addEventListener('click', () => {
-      state.selectedLocationId = loc.id;
-      atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
-      render();
-    });
-    locList.appendChild(b);
+    locList.appendChild(
+      createEntityPill({
+        label: loc.name,
+        imageUrl: loc.image?.url,
+        onClick: () => {
+          state.selectedLocationId = loc.id;
+          atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+          render();
+        }
+      })
+    );
   });
 
   const figList = container.querySelector('#moment-figures');
   moment.activeFigureIds.forEach((id) => {
     const fig = figById.get(id);
     if (!fig) return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'entity-pill';
-    b.textContent = fig.name;
-    b.addEventListener('click', () => {
-      state.selectedFigureId = fig.id;
-      render();
-    });
-    figList.appendChild(b);
+    figList.appendChild(
+      createEntityPill({
+        label: fig.name,
+        imageUrl: fig.image?.url,
+        onClick: () => {
+          state.selectedFigureId = fig.id;
+          render();
+        }
+      })
+    );
   });
 }
 
@@ -312,16 +390,17 @@ function renderCityPanel() {
 
   const list = container.querySelector('#city-landmarks');
   LOCATIONS.forEach((loc) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'entity-pill';
-    b.textContent = loc.name;
-    b.addEventListener('click', () => {
-      state.selectedLocationId = loc.id;
-      setMode('explore');
-      atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
-    });
-    list.appendChild(b);
+    list.appendChild(
+      createEntityPill({
+        label: loc.name,
+        imageUrl: loc.image?.url,
+        onClick: () => {
+          state.selectedLocationId = loc.id;
+          setMode('explore');
+          atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.6);
+        }
+      })
+    );
   });
 }
 
@@ -331,7 +410,6 @@ function renderJourneyPanel() {
   const stop = journey.stops[state.journeyStopIndex];
   const loc = locById.get(stop.locationId);
 
-  // Draw route up to current stop
   const routeCoords = journey.stops
     .slice(0, state.journeyStopIndex + 1)
     .map((s) => locById.get(s.locationId)?.coords)
@@ -345,6 +423,7 @@ function renderJourneyPanel() {
     <p class="dossier-kicker">Stop ${stop.step} of ${journey.stops.length} · ${stop.date}</p>
     <h2 class="dossier-title">${stop.headline}</h2>
     <p class="dossier-subtitle">Location: <strong>${loc ? loc.name : ''}</strong></p>
+    ${loc ? renderArchivalPlate(loc.image, `Historical view of ${loc.name}`) : ''}
     <div class="badge-row">
       <span class="badge badge-fact">${stop.certainty}</span>
       <span class="badge badge-estimate">${stop.routeCertainty}</span>
@@ -383,28 +462,38 @@ function renderJourneyPanel() {
 
   const actions = container.querySelector('#stop-actions');
   if (loc) {
-    const inspectBtn = document.createElement('button');
-    inspectBtn.type = 'button';
-    inspectBtn.className = 'entity-pill';
-    inspectBtn.textContent = `Pause & Inspect ${loc.name}`;
-    inspectBtn.addEventListener('click', () => {
-      state.selectedLocationId = loc.id;
-      setMode('explore');
-    });
-    actions.appendChild(inspectBtn);
+    actions.appendChild(
+      createEntityPill({
+        label: `Pause & Inspect ${loc.name}`,
+        imageUrl: loc.image?.url,
+        onClick: () => {
+          state.selectedLocationId = loc.id;
+          setMode('explore');
+        }
+      })
+    );
+    if (loc.has3D) {
+      const btn3d = document.createElement('button');
+      btn3d.type = 'button';
+      btn3d.className = 'atlas-btn atlas-btn-primary';
+      btn3d.textContent = '3D Bastille Model';
+      btn3d.addEventListener('click', openBastille3D);
+      actions.appendChild(btn3d);
+    }
   }
   stop.figureIds.forEach((fid) => {
     const fig = figById.get(fid);
     if (!fig) return;
-    const fBtn = document.createElement('button');
-    fBtn.type = 'button';
-    fBtn.className = 'entity-pill';
-    fBtn.textContent = `Inspect ${fig.name}`;
-    fBtn.addEventListener('click', () => {
-      state.selectedFigureId = fig.id;
-      setMode('explore');
-    });
-    actions.appendChild(fBtn);
+    actions.appendChild(
+      createEntityPill({
+        label: `Inspect ${fig.name}`,
+        imageUrl: fig.image?.url,
+        onClick: () => {
+          state.selectedFigureId = fig.id;
+          setMode('explore');
+        }
+      })
+    );
   });
 
   container.querySelector('#journey-prev').addEventListener('click', () => {

@@ -194,6 +194,13 @@ body {
   min-height: 0;
 }
 
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
 .atlas-map {
   width: 100%;
   height: 100%;
@@ -353,10 +360,13 @@ body {
 
 .entity-pill {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   background: var(--parchment-card);
   border: 1px solid var(--parchment-border);
   border-radius: var(--radius-sm);
-  padding: 0.32rem 0.6rem;
+  padding: 0.28rem 0.58rem 0.28rem 0.35rem;
   font-size: 0.8rem;
   color: var(--ink-primary);
   cursor: pointer;
@@ -365,6 +375,79 @@ body {
 .entity-pill:hover {
   border-color: var(--carmine);
   color: var(--carmine);
+}
+
+.pill-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--parchment-border);
+  background: var(--parchment-bg);
+  flex-shrink: 0;
+}
+
+/* Archival Image Plate (Original Colors + Double Frame) */
+.archival-plate {
+  margin: 0 0 0.85rem;
+  padding: 0.4rem;
+  background: var(--parchment-card);
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(34, 28, 22, 0.08);
+}
+
+.archival-plate img {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 1px solid rgba(92, 75, 55, 0.28);
+}
+
+.archival-plate figcaption {
+  padding: 0.38rem 0.25rem 0.1rem;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.archival-plate.is-fallback {
+  display: none;
+}
+
+/* 3D Monument Viewer Modal */
+.dialog-frame-3d {
+  width: min(760px, 92vw);
+}
+
+.stage-3d {
+  width: 100%;
+  height: 410px;
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  background: #efe7d6;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.stage-3d:active {
+  cursor: grabbing;
+}
+
+.controls-3d {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.controls-3d-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
 }
 
 .source-figure {
@@ -470,12 +553,15 @@ body {
 }
 
 .journey-controls {
+  position: sticky;
+  bottom: -1.15rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-top: 0.75rem;
+  padding: 0.75rem 0 0.85rem;
   margin-top: 0.85rem;
+  background: var(--parchment-surface);
   border-top: 1px solid var(--parchment-border);
 }
 
@@ -678,25 +764,26 @@ dialog::backdrop {
 
 /* Maplibre Engraved Marker */
 .atlas-marker {
-  width: 18px;
-  height: 18px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--prussian);
+  background-color: var(--prussian);
   border: 2.5px solid #fbf7ee;
-  box-shadow: 0 2px 6px rgba(34, 28, 22, 0.35);
+  box-shadow: 0 2px 6px rgba(34, 28, 22, 0.38);
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .atlas-marker.is-active {
-  background: var(--carmine);
-  width: 22px;
-  height: 22px;
+  border-color: var(--carmine);
+  width: 32px;
+  height: 32px;
 }
 
 .atlas-marker.is-selected {
-  transform: scale(1.25);
-  box-shadow: 0 0 0 4px rgba(150, 43, 43, 0.28), 0 2px 8px rgba(34, 28, 22, 0.4);
+  transform: scale(1.22);
+  border-color: var(--carmine);
+  box-shadow: 0 0 0 4px rgba(150, 43, 43, 0.3), 0 2px 10px rgba(34, 28, 22, 0.45);
 }
 
 .atlas-marker-label {

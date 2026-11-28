@@ -98,6 +98,10 @@ export const LOCATIONS = [
     district: 'District of Saint-Roch / Palais-Royal',
     coords: [2.3376, 48.8649],
     category: 'Political Forum',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Palais-Royal_Exterior.jpg',
+      caption: 'Palais-Royal galleries and courtyard, Paris (Wikimedia Commons).'
+    },
     significance:
       'Owned by the Duc d’Orléans and barred to royal police, its arcades, cafés, and bookshops served as Paris’s unofficial open-air parliament in 1789.',
     events1789: [
@@ -115,6 +119,10 @@ export const LOCATIONS = [
     district: 'District of the Feuillants',
     coords: [2.3275, 48.8635],
     category: 'Royal & Confrontation Site',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/9/98/Tuileries.jpg',
+      caption: 'Historical engraving of the Tuileries Palace and Garden (Wikimedia Commons).'
+    },
     significance:
       'A royal garden turned flashpoint on July 12, and from October 6, 1789, the guarded Parisian residence of Louis XVI and the royal family.',
     events1789: [
@@ -132,6 +140,10 @@ export const LOCATIONS = [
     district: 'Gros-Caillou (Left Bank)',
     coords: [2.3127, 48.8566],
     category: 'Arsenal',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Invalides-paris.jpg',
+      caption: 'Hôtel des Invalides and its royal dome, Paris (Wikimedia Commons).'
+    },
     significance:
       'Veterans’ hospital and royal arms depot on the Left Bank whose seizure armed the Parisian insurrection.',
     events1789: [
@@ -148,6 +160,11 @@ export const LOCATIONS = [
     district: 'Faubourg Saint-Antoine',
     coords: [2.3691, 48.8532],
     category: 'Fortress-Prison',
+    has3D: true,
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Prise_de_la_Bastille.jpg',
+      caption: 'Storming of the Bastille, watercolor by Jean-Pierre Houël, 1789 (BnF).'
+    },
     significance:
       'Symbol of royal arbitrary arrest (lettres de cachet) and a strategic powder depot dominating eastern Paris.',
     events1789: [
@@ -164,6 +181,10 @@ export const LOCATIONS = [
     district: 'Place de Grève',
     coords: [2.3522, 48.8566],
     category: 'Municipal Power',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Nicolas-Jean-Baptiste_Raguenet%2C_Place_de_Gr%C3%A8ve.jpg',
+      caption: 'Place de Grève and the Hôtel de Ville, painting by N.-J.-B. Raguenet, 18th c.'
+    },
     significance:
       'Headquarters of Paris’s municipal government and the newly formed Commune and National Guard.',
     events1789: [
@@ -182,6 +203,10 @@ export const LOCATIONS = [
     district: 'Île de la Cité',
     coords: [2.3414, 48.8570],
     category: 'Public Crossroads',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Nicolas-Jean-Baptiste_Raguenet_-_The_Pont_Neuf_and_the_Samaritaine_-_WGA18970.jpg',
+      caption: 'The Pont-Neuf and La Samaritaine, painting by N.-J.-B. Raguenet, 1755.'
+    },
     significance:
       'Paris’s busiest bridge, linking Left and Right Banks—a constant stage for street criers, songs, and political confrontations.',
     events1789: [
@@ -198,6 +223,10 @@ export const LOCATIONS = [
     district: 'Western Approach',
     coords: [2.3212, 48.8656],
     category: 'Civic Square',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Lambesc_entrant_aux_Tuileries.jpg',
+      caption: 'Prince de Lambesc’s cavalry entering the Tuileries from Place Louis XV, July 12, 1789.'
+    },
     significance:
       'Monumental square between the Tuileries and Champs-Élysées where royal troops confronted Parisian crowds in July 1789.',
     events1789: [
@@ -214,6 +243,10 @@ export const LOCATIONS = [
     district: 'Saint-Eustache',
     coords: [2.3469, 48.8620],
     category: 'Markets & Bread Crisis',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/f/f8/A_VERSAILLE_A_VERSAILLE%2C_du_5_Octobre_1789.%2C_G.27955.jpg',
+      caption: '“À Versailles!” — Market women marching from Paris, October 5, 1789 (BnF).'
+    },
     significance:
       'Paris’s central food market, where skyrocketing bread prices in 1789 turned daily survival into political fury.',
     events1789: [
@@ -230,6 +263,10 @@ export const LOCATIONS = [
     coords: [2.1204, 48.8049],
     district: 'Royal Court (20 km SW of Paris)',
     category: 'Seat of Monarchy & Assembly',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Versailles_Pierre-Denis_Martin.jpg',
+      caption: 'Château de Versailles, painting by Pierre-Denis Martin, 18th century.'
+    },
     significance:
       'Home to the royal court and the Estates-General / National Constituent Assembly until October 6, 1789.',
     events1789: [
@@ -251,6 +288,10 @@ export const FIGURES = [
     dates: '1760–1794',
     role: 'Journalist & Revolutionary Orator',
     faction1789: 'Patriot / Radical Publicist',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Camille_Desmoulins.jpg',
+      caption: 'Portrait of Camille Desmoulins (Musée Carnavalet / Wikimedia Commons).'
+    },
     bio: 'A brilliant, sharp-tongued lawyer and writer who helped ignite the July 1789 uprising at the Palais-Royal and became one of the Revolution’s most influential journalists.',
     ideas: 'Radical freedom of the press, popular vigilance against royalist plots, republican sympathy.',
     writings: 'La France libre (July 1789); Révolutions de France et de Brabant (late 1789).',
@@ -264,6 +305,10 @@ export const FIGURES = [
     dates: '1757–1834',
     role: 'Commander of the National Guard',
     faction1789: 'Constitutional Monarchist',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Gilbert_du_Motier_Marquis_de_Lafayette.jpg',
+      caption: 'Portrait of Gilbert du Motier, Marquis de Lafayette (1790s).'
+    },
     bio: 'Hero of the American Revolution who sought a constitutional monarchy in France, balancing order in Paris with revolutionary reform.',
     ideas: 'Constitutional liberty, separation of powers, citizen militia under lawful command.',
     writings: 'Early draft of the Declaration of the Rights of Man (July 1789).',
@@ -277,6 +322,10 @@ export const FIGURES = [
     dates: '1758–1794',
     role: 'Deputy of the Third Estate (Artois)',
     faction1789: 'Egalitarian Constitutionalist',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Robespierre.jpg',
+      caption: 'Portrait of Maximilien Robespierre, c. 1790 (Musée Carnavalet).'
+    },
     bio: 'In 1789, Robespierre was a relatively obscure provincial lawyer from Arras, speaking persistently at Versailles for universal male suffrage and press freedom.',
     ideas: 'Popular sovereignty, opposition to property qualifications for voting, defense of the poor.',
     writings: 'Addresses to the National Assembly (1789), recorded in Archives parlementaires.',
@@ -290,6 +339,10 @@ export const FIGURES = [
     dates: '1759–1794',
     role: 'President of the Cordeliers District',
     faction1789: 'Parisian District Democrat',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Anonyme_-_Portrait_de_Georges_Danton_%281759-1794%29%2C_orateur_et_homme_politique_-_P712_-_mus%C3%A9e_Carnavalet.jpg',
+      caption: 'Portrait of Georges Danton, anonymous 18th c. (Musée Carnavalet).'
+    },
     bio: 'A forceful lawyer on the Left Bank who organized his local Parisian district into a model of direct neighborhood democracy in 1789.',
     ideas: 'District autonomy, popular mobilization, pragmatic revolutionary defense.',
     writings: 'Resolutions of the Cordeliers District (1789).',
@@ -303,6 +356,10 @@ export const FIGURES = [
     dates: '1743–1793',
     role: 'Physician & Radical Journalist',
     faction1789: 'Independent Radical',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Jean-Paul_Marat_-_portrait_peint_par_Joseph_Boze.jpg',
+      caption: 'Portrait of Jean-Paul Marat by Joseph Boze, 1793 (Musée Carnavalet).'
+    },
     bio: 'Scientist and physician turned fierce watchdog of the Revolution. In September 1789 he founded L’Ami du peuple, warning of counter-revolution.',
     ideas: 'Relentless suspicion of elites, direct popular action, defense of the urban poor.',
     writings: 'L’Ami du peuple (founded Sept 1789); Offrande à la patrie (1789).',
@@ -316,6 +373,10 @@ export const FIGURES = [
     dates: '1748–1793',
     role: 'Playwright & Political Pamphleteer',
     faction1789: 'Reformist Abolitionist & Feminist',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Olympe_de_Gouges.jpg',
+      caption: 'Pastel portrait of Olympe de Gouges by Alexander Kucharsky, c. 1790.'
+    },
     bio: 'Already an outspoken abolitionist and playwright in 1789, she published pamphlets urging civic equality and social reform as the Estates-General met.',
     ideas: 'Universal human rights, abolition of slavery, civic and legal equality for women.',
     writings: 'Lettre au Peuple (1788); Remarques patriotiques (1789).',
@@ -329,6 +390,10 @@ export const FIGURES = [
     dates: '1748–1836',
     role: 'Constitutional Theorist & Deputy',
     faction1789: 'National Sovereignty Theorist',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Emmanuel_Joseph_Siey%C3%A8s%2C_by_Jacques_Louis_David.jpg',
+      caption: 'Portrait of Emmanuel-Joseph Sieyès by Jacques-Louis David.'
+    },
     bio: 'His January 1789 pamphlet "What Is the Third Estate?" framed the ideological break with the Ancien Régime and guided the creation of the National Assembly.',
     ideas: 'The nation as the sole source of legitimacy, representative government, abolition of noble privilege.',
     writings: 'Qu’est-ce que le Tiers-État? (January 1789).',
@@ -342,6 +407,10 @@ export const FIGURES = [
     dates: '1754–1793',
     role: 'King of France',
     faction1789: 'Absolute Monarchy in Crisis',
+    image: {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Portrait-of-Louis-XVI.jpg',
+      caption: 'Portrait of Louis XVI, after Joseph-Siffred Duplessis.'
+    },
     bio: 'Caught between aristocratic resistance to tax reform and surging popular demands, Louis XVI lost initiative over the summer and autumn of 1789.',
     ideas: 'Paternalistic monarchy, reluctance to surrender executive and veto powers.',
     writings: 'Royal declarations of June 23, 1789; personal diary entries.',

@@ -39,12 +39,14 @@
     </header>
 
     <main class="atlas-main">
-      <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris and Versailles in 1789"></div>
+      <div class="map-stage">
+        <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris and Versailles in 1789"></div>
 
-      <div class="map-legend" aria-label="Map legend">
-        <span class="legend-item"><span class="swatch swatch-active"></span> Active in selected moment</span>
-        <span class="legend-item"><span class="swatch swatch-context"></span> 1789 landmark</span>
-        <span class="legend-item"><span class="swatch swatch-route"></span> Estimated route</span>
+        <div class="map-legend" aria-label="Map legend">
+          <span class="legend-item"><span class="swatch swatch-active"></span> Active in selected moment</span>
+          <span class="legend-item"><span class="swatch swatch-context"></span> 1789 landmark</span>
+          <span class="legend-item"><span class="swatch swatch-route"></span> Estimated route</span>
+        </div>
       </div>
 
       <aside class="dossier-panel" aria-label="Historical dossier and narrative">
@@ -87,6 +89,28 @@
           <li><strong>Archival Records:</strong> <em>Archives parlementaires</em> (Vol. VIII), <em>Procès-verbal des électeurs de Paris</em> (July 1789), Châtelet criminal inquiry depositions (Oct 1789).</li>
           <li><strong>Contemporary Writings:</strong> Camille Desmoulins (<em>La France libre</em>), Abbé Sieyès (<em>Qu’est-ce que le Tiers-État?</em>), Jean-Sylvain Bailly (<em>Mémoires</em>).</li>
         </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="bastille-3d-dialog" closedby="any" aria-labelledby="bastille-3d-title">
+    <div class="dialog-frame dialog-frame-3d">
+      <div class="dialog-header">
+        <div>
+          <span class="dossier-kicker">Interactive 3D Architectural Reconstruction</span>
+          <h1 id="bastille-3d-title">The Bastille Saint-Antoine (1789)</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close 3D viewer">Close</button>
+        </form>
+      </div>
+      <div id="bastille-3d-stage" class="stage-3d" aria-label="Interactive 3D model of the Bastille fortress"></div>
+      <div class="controls-3d">
+        <span class="controls-3d-hint">Drag to rotate · Scroll to zoom · 8 towers, ~24m walls, moat &amp; western drawbridge</span>
+        <div class="header-actions">
+          <button type="button" id="toggle-3d-rotate" class="atlas-btn atlas-btn-ghost" aria-pressed="true">Auto-Rotate</button>
+          <button type="button" id="reset-3d-view" class="atlas-btn atlas-btn-outline">Reset View</button>
+        </div>
       </div>
     </div>
   </dialog>
