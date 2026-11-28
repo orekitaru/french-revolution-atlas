@@ -1,17 +1,81 @@
 [
   {
+    "id": "estates-general",
+    "name": "Estates-General of 1789",
+    "activeRange": { "precision": "range", "start": "1789-05-05", "end": "1789-06-17", "display": "5 May – 17 June 1789" },
+    "headquartersLocationId": "versailles",
+    "description": "Consultative assembly of the three orders (Clergy, Nobility, Third Estate) convened by Louis XVI at Versailles for the first time since 1614.",
+    "claims": [
+      {
+        "id": "claim-eg-convocation",
+        "statement": "Convened at Versailles on May 5, 1789 with over 1,100 deputies across the three estates.",
+        "date": { "precision": "day", "start": "1789-05-05", "display": "5 May 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-archives-parlementaires-v8"]
+      }
+    ]
+  },
+  {
+    "id": "national-constituent-assembly",
+    "name": "National Constituent Assembly",
+    "activeRange": { "precision": "range", "start": "1789-06-17", "end": "1791-09-30", "display": "June 1789 – Sept 1791" },
+    "headquartersLocationId": "versailles",
+    "description": "Formed when the Third Estate and sympathetic clergy/nobles declared themselves the sole representative body of the French nation, relocating to Paris in October 1789.",
+    "claims": [
+      {
+        "id": "claim-nca-oath",
+        "statement": "Swore the Tennis Court Oath on June 20, 1789 and adopted the Declaration of the Rights of Man on August 26, 1789.",
+        "date": { "precision": "range", "start": "1789-06-20", "end": "1789-08-26", "display": "June–Aug 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-an", "src-declaration-rights-1789"]
+      }
+    ]
+  },
+  {
     "id": "paris-commune",
     "name": "Commune of Paris (Assembly of Electors)",
     "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1795", "display": "July 1789–1795" },
-    "headquartersLocationId": "palais-royal",
-    "description": "Revolutionary municipal government formed by Paris's electors during the July 1789 crisis.",
+    "headquartersLocationId": "hotel-de-ville",
+    "description": "Revolutionary municipal government formed by Paris's electors at Hôtel de Ville during the July 1789 crisis.",
     "claims": [
       {
         "id": "claim-commune-formation",
-        "statement": "Paris electors organized a permanent municipal committee in mid-July 1789 to govern the city and raise a citizen militia.",
+        "statement": "Paris electors organized a permanent municipal committee in mid-July 1789 and elected Jean-Sylvain Bailly as first Mayor of Paris.",
         "date": { "precision": "range", "start": "1789-07-13", "end": "1789-07-15", "display": "13–15 July 1789" },
         "certainty": "documented",
-        "sourceIds": ["src-proces-verbal-electeurs"]
+        "sourceIds": ["src-proces-verbal-electeurs", "src-actes-commune"]
+      }
+    ]
+  },
+  {
+    "id": "national-guard",
+    "name": "Parisian National Guard",
+    "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1871", "display": "Formed July 1789" },
+    "headquartersLocationId": "hotel-de-ville",
+    "description": "Citizen militia raised by Paris's districts and placed under the command of the Marquis de Lafayette on July 15, 1789.",
+    "claims": [
+      {
+        "id": "claim-ng-command",
+        "statement": "Lafayette was appointed commander of the Parisian National Guard on July 15, 1789.",
+        "date": { "precision": "day", "start": "1789-07-15", "display": "15 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-actes-commune", "src-lafayette-memoires"]
+      }
+    ]
+  },
+  {
+    "id": "cordeliers-district",
+    "name": "Cordeliers District",
+    "activeRange": { "precision": "range", "start": "1789-04", "end": "1790-05", "display": "April 1789 – May 1790" },
+    "headquartersLocationId": "pont-neuf",
+    "description": "One of Paris's 60 electoral districts, led by Georges Danton on the Left Bank as a model of direct neighborhood democracy.",
+    "claims": [
+      {
+        "id": "claim-cordeliers-autonomy",
+        "statement": "Asserted district autonomy and sheltered radical writers such as Jean-Paul Marat in 1789.",
+        "date": { "precision": "year", "start": "1789", "display": "1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-cordeliers-minutes"]
       }
     ]
   }

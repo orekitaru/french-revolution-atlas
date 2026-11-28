@@ -3,18 +3,45 @@
     "id": "popular-sovereignty",
     "name": "Popular Sovereignty",
     "summary": "The principle that ultimate political legitimacy resides in the nation and its citizens rather than the monarch.",
-    "proponentIds": ["camille-desmoulins", "stanislas-maillard"],
-    "opponentIds": [],
-    "eventIds": ["jul-12", "jul-14"],
-    "sourceIds": ["src-desmoulins-france-libre"]
+    "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "camille-desmoulins", "stanislas-maillard"],
+    "opponentIds": ["louis-xvi"],
+    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05"],
+    "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789"]
   },
   {
     "id": "press-freedom",
     "name": "Freedom of the Press",
     "summary": "The collapse of royal censorship in 1789, turning Parisian cafés, arcades, and print shops into engines of political mobilization.",
-    "proponentIds": ["camille-desmoulins"],
+    "proponentIds": ["camille-desmoulins", "jean-paul-marat", "maximilien-robespierre", "georges-danton"],
     "opponentIds": [],
-    "eventIds": ["jul-12"],
-    "sourceIds": ["src-desmoulins-france-libre", "src-young-travels"]
+    "eventIds": ["jul-12", "aug-26"],
+    "sourceIds": ["src-desmoulins-france-libre", "src-marat-ami-peuple", "src-young-travels"]
+  },
+  {
+    "id": "abolition-of-privilege",
+    "name": "Abolition of Feudal Privilege",
+    "summary": "Dismantling noble and clerical tax exemptions and feudal dues in favor of legal equality.",
+    "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "marquis-de-lafayette"],
+    "opponentIds": [],
+    "eventIds": ["may-05", "jun-20", "aug-26"],
+    "sourceIds": ["src-sieyes-tiers-etat", "src-archives-parlementaires-v8"]
+  },
+  {
+    "id": "womens-civic-equality",
+    "name": "Women's Civic Equality & Participation",
+    "summary": "Demands in 1789 for women's political voice, abolition of slavery, and economic survival rights.",
+    "proponentIds": ["olympe-de-gouges", "theroigne-de-mericourt"],
+    "opponentIds": [],
+    "eventIds": ["aug-26", "oct-05"],
+    "sourceIds": ["src-gouges-remarques", "src-chatelet-oct1789"]
+  },
+  {
+    "id": "constitutional-monarchy",
+    "name": "Constitutional Monarchy & Civic Order",
+    "summary": "The effort to bind the French Crown to a written constitution while restraining street insurrection.",
+    "proponentIds": ["marquis-de-lafayette", "jean-sylvain-bailly", "jacques-necker"],
+    "opponentIds": ["jean-paul-marat"],
+    "eventIds": ["jun-20", "jul-14", "aug-26", "oct-05"],
+    "sourceIds": ["src-lafayette-memoires", "src-bailly-memoires"]
   }
 ]
