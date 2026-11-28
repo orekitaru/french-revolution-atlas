@@ -36,6 +36,27 @@ const ideaIds = new Set(ideas.map((i) => i.id));
 
 const errors = [];
 
+function checkUniqueIds(items, label) {
+  const seen = new Set();
+  for (const item of items) {
+    if (!item.id) {
+      errors.push(`${label}: item missing id`);
+    } else if (seen.has(item.id)) {
+      errors.push(`${label}: duplicate id "${item.id}"`);
+    }
+    seen.add(item.id);
+  }
+}
+
+checkUniqueIds(sources, 'sources');
+checkUniqueIds(locations, 'locations');
+checkUniqueIds(figures, 'figures');
+checkUniqueIds(events, 'events');
+checkUniqueIds(institutions, 'institutions');
+checkUniqueIds(ideas, 'ideas');
+checkUniqueIds(relationships, 'relationships');
+checkUniqueIds(journeys, 'journeys');
+
 function checkDate(date, ctx) {
   if (!date || typeof date !== 'object') {
     errors.push(`${ctx}: missing date object`);
@@ -85,6 +106,9 @@ for (const loc of locations) {
   if (!Array.isArray(loc.coords) || loc.coords.length !== 2) {
     errors.push(`location:${loc.id}: invalid coords`);
   }
+  if (loc.image?.url && !loc.image?.caption) {
+    errors.push(`location:${loc.id}: image.url requires image.caption attribution`);
+  }
   for (const c of loc.claims || []) {
     checkClaim(c, `location:${loc.id}:${c.id}`);
   }
@@ -93,6 +117,9 @@ for (const loc of locations) {
 // 3. Figures & presences
 for (const fig of figures) {
   checkDate(fig.dates, `figure:${fig.id}:dates`);
+  if (fig.image?.url && !fig.image?.caption) {
+    errors.push(`figure:${fig.id}: image.url requires image.caption attribution`);
+  }
   for (const p of fig.presences || []) {
     if (!locationIds.has(p.locationId)) {
       errors.push(`figure:${fig.id}: unknown presence locationId "${p.locationId}"`);
@@ -171,6 +198,12 @@ for (const j of journeys) {
     checkDate(stop.date, `journey:${j.id}:stop:${stop.step}`);
     if (!VALID_CERTAINTIES.has(stop.certainty)) {
       errors.push(`journey:${j.id}:stop:${stop.step}: invalid certainty "${stop.certainty}"`);
+    }
+    if (typeof stop.readingTimeSec !== 'number' || stop.readingTimeSec <= 0) {
+      errors.push(`journey:${j.id}:stop:${stop.step}: missing positive readingTimeSec`);
+    }
+    if (!stop.route || !Array.isArray(stop.route.waypoints) || !VALID_CERTAINTIES.has(stop.route.certainty)) {
+      errors.push(`journey:${j.id}:stop:${stop.step}: invalid route object or route.certainty`);
     }
     checkSources(stop.sourceIds, stop.certainty, `journey:${j.id}:stop:${stop.step}`);
   }
