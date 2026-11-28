@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The French Revolution — Historical Atlas (Paris, 1789)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="atlas-shell">
+    <header class="atlas-header">
+      <div class="brand">
+        <span class="brand-kicker">Interactive Historical Atlas</span>
+        <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789</span></h1>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Atlas modes">
+        <button type="button" role="tab" id="tab-explore" class="mode-tab" aria-selected="true" data-mode="explore">
+          Explore
+        </button>
+        <button type="button" role="tab" id="tab-city" class="mode-tab" aria-selected="false" data-mode="city">
+          City: Paris 1789
+        </button>
+        <button type="button" role="tab" id="tab-journey" class="mode-tab" aria-selected="false" data-mode="journey">
+          Journey
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="toggle-cassini" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+          Cassini 1750s Map
+        </button>
+        <button type="button" id="open-sources-modal" class="atlas-btn atlas-btn-outline">
+          Sources &amp; Accuracy
+        </button>
+      </div>
+    </header>
+
+    <main class="atlas-main">
+      <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris and Versailles in 1789"></div>
+
+      <div class="map-legend" aria-label="Map legend">
+        <span class="legend-item"><span class="swatch swatch-active"></span> Active in selected moment</span>
+        <span class="legend-item"><span class="swatch swatch-context"></span> 1789 landmark</span>
+        <span class="legend-item"><span class="swatch swatch-route"></span> Estimated route</span>
+      </div>
+
+      <aside class="dossier-panel" aria-label="Historical dossier and narrative">
+        <div id="panel-explore" class="panel-view" role="tabpanel" aria-labelledby="tab-explore"></div>
+        <div id="panel-city" class="panel-view" role="tabpanel" aria-labelledby="tab-city" hidden></div>
+        <div id="panel-journey" class="panel-view" role="tabpanel" aria-labelledby="tab-journey" hidden></div>
+      </aside>
+    </main>
+
+    <footer class="timeline-bar" aria-label="1789 Chronology">
+      <div class="timeline-meta">
+        <span id="timeline-date" class="timeline-date">May 5, 1789</span>
+        <span id="timeline-climate" class="timeline-climate">Expectation &amp; Fiscal Crisis</span>
+      </div>
+
+      <div class="timeline-control">
+        <label for="moment-slider" class="sr-only">Select 1789 turning point</label>
+        <input type="range" id="moment-slider" min="0" max="5" step="1" value="0" aria-valuetext="May 5, 1789">
+        <div id="timeline-ticks" class="timeline-ticks" role="group" aria-label="1789 key dates"></div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="sources-dialog" closedby="any" aria-labelledby="sources-dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-header">
+        <h1 id="sources-dialog-title">Historical Sources &amp; Epistemic Standards</h1>
+        <form method="dialog">
+          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close dialog">Close</button>
+        </form>
+      </div>
+      <div class="dialog-body">
+        <p>
+          This atlas distinguishes <strong>Documented Facts</strong> (verified by primary archival records) from
+          <strong>Historical Estimates</strong> (such as exact street-level paths taken by crowds between two documented locations).
+        </p>
+        <h2>Primary &amp; Cartographic Sources (1789)</h2>
+        <ul>
+          <li><strong>Cartography:</strong> Carte de Cassini (18th c., IGN Géoplateforme WMTS), Edme Verniquet’s <em>Plan de la ville de Paris</em> (1789–1799), and the 1789 Wall of the Farmers-General.</li>
+          <li><strong>Archival Records:</strong> <em>Archives parlementaires</em> (Vol. VIII), <em>Procès-verbal des électeurs de Paris</em> (July 1789), Châtelet criminal inquiry depositions (Oct 1789).</li>
+          <li><strong>Contemporary Writings:</strong> Camille Desmoulins (<em>La France libre</em>), Abbé Sieyès (<em>Qu’est-ce que le Tiers-État?</em>), Jean-Sylvain Bailly (<em>Mémoires</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
