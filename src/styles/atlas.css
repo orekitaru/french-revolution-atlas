@@ -1,23 +1,26 @@
 :root {
-  --parchment-bg: #f5efe2;
-  --parchment-surface: #fbf7ee;
-  --parchment-card: #f1e8d4;
-  --parchment-border: #c9b99a;
-  --ink-primary: #221c16;
-  --ink-secondary: #594c3e;
-  --ink-muted: #7b6d5c;
+  --parchment-bg: #f6f0e4;
+  --parchment-surface: #fcf8ef;
+  --parchment-card: #f2ead8;
+  --parchment-border: rgba(148, 122, 86, 0.34);
+  --ink-primary: #261f18;
+  --ink-secondary: #5a4c3e;
+  --ink-muted: #7c6e5d;
   --carmine: #962b2b;
-  --carmine-soft: rgba(150, 43, 43, 0.12);
+  --carmine-soft: rgba(150, 43, 43, 0.11);
   --prussian: #214563;
-  --prussian-soft: rgba(33, 69, 99, 0.12);
+  --prussian-soft: rgba(33, 69, 99, 0.11);
   --gold: #9a7330;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-  --shadow-atlas: 0 10px 30px rgba(34, 28, 22, 0.12);
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --shadow-atlas: 0 12px 32px rgba(46, 35, 22, 0.1);
+  --shadow-soft: 0 4px 14px rgba(46, 35, 22, 0.06);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
 }
 
 *,
@@ -33,8 +36,9 @@ body {
   height: 100%;
   background: var(--parchment-bg);
   color: var(--ink-primary);
-  font-family: var(--font-sans);
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .sr-only {
@@ -143,10 +147,10 @@ body {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
-  padding: 0.42rem 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .atlas-btn-outline {
@@ -349,10 +353,11 @@ body {
 .badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-sm);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
 }
 
 .badge-documented {
@@ -423,14 +428,16 @@ body {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.45rem;
   background: var(--parchment-card);
   border: 1px solid var(--parchment-border);
-  border-radius: var(--radius-sm);
-  padding: 0.28rem 0.58rem 0.28rem 0.35rem;
-  font-size: 0.8rem;
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.72rem 0.28rem 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
   color: var(--ink-primary);
   cursor: pointer;
+  box-shadow: var(--shadow-soft);
 }
 
 .entity-pill:hover {
@@ -1123,6 +1130,142 @@ dialog::backdrop {
   color: var(--ink-primary);
   text-shadow: 0 1px 0 #fbf7ee, 0 -1px 0 #fbf7ee, 1px 0 0 #fbf7ee, -1px 0 0 #fbf7ee;
   pointer-events: none;
+}
+
+/* Search, City Filters & Map Popups */
+.atlas-search {
+  position: relative;
+  margin-bottom: 0.9rem;
+}
+
+.atlas-search input[type="search"] {
+  width: 100%;
+  padding: 0.52rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--parchment-border);
+  background: var(--parchment-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  box-shadow: inset 0 1px 3px rgba(38, 31, 24, 0.05);
+}
+
+.atlas-search input[type="search"]:focus-visible {
+  outline: 2px solid var(--prussian);
+  outline-offset: 2px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--parchment-surface);
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-atlas);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 30;
+  padding: 0.35rem;
+}
+
+.search-result-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.search-result-item:hover {
+  background: var(--parchment-card);
+}
+
+.search-result-kind {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.city-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.9rem;
+}
+
+.filter-pill {
+  appearance: none;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--parchment-border);
+  background: var(--parchment-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--carmine);
+  border-color: var(--carmine);
+  color: #fff;
+}
+
+/* Warm Parchment MapLibre Popups */
+.maplibregl-popup-content {
+  background: var(--parchment-surface) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--parchment-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-atlas) !important;
+  padding: 0.75rem 0.9rem !important;
+  font-family: var(--font-serif);
+}
+
+.atlas-popup-kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--carmine);
+  margin-bottom: 0.2rem;
+}
+
+.atlas-popup h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0 0 0.25rem;
+  line-height: 1.15;
+}
+
+.atlas-popup p {
+  font-size: 0.9rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.atlas-popup-note {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 900px) {

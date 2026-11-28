@@ -8,7 +8,13 @@ export const PARIS_QUARTIERS_1789 = {
   features: [
     {
       type: 'Feature',
-      properties: { name: 'Palais-Royal & Saint-Roch', role: 'Free-speech sanctuary & cafés', tint: '#d8c5a0' },
+      properties: {
+        name: 'Palais-Royal & Saint-Roch',
+        role: 'Free-speech sanctuary & cafés',
+        description: 'Barred to royal police, the Duc d’Orléans’s Palais-Royal arcades and cafés functioned as Paris’s unofficial open-air parliament in 1789.',
+        certainty: '≈ Historical Estimate (approximate quartier zone)',
+        tint: '#d8c5a0'
+      },
       geometry: {
         type: 'Polygon',
         coordinates: [[[2.329, 48.869], [2.342, 48.869], [2.342, 48.861], [2.329, 48.861], [2.329, 48.869]]]
@@ -16,7 +22,13 @@ export const PARIS_QUARTIERS_1789 = {
     },
     {
       type: 'Feature',
-      properties: { name: 'Les Halles & Grève', role: 'Markets & Municipal Commune', tint: '#cbb792' },
+      properties: {
+        name: 'Les Halles & Grève',
+        role: 'Markets & Municipal Commune',
+        description: 'Heart of Paris’s food markets and municipal government; bread-price fury at Les Halles repeatedly spilled directly onto Place de Grève.',
+        certainty: '≈ Historical Estimate (approximate quartier zone)',
+        tint: '#cbb792'
+      },
       geometry: {
         type: 'Polygon',
         coordinates: [[[2.342, 48.867], [2.357, 48.867], [2.357, 48.854], [2.342, 48.854], [2.342, 48.867]]]
@@ -24,7 +36,13 @@ export const PARIS_QUARTIERS_1789 = {
     },
     {
       type: 'Feature',
-      properties: { name: 'Faubourg Saint-Antoine', role: 'Artisans & Bastille East', tint: '#c9a68b' },
+      properties: {
+        name: 'Faubourg Saint-Antoine',
+        role: 'Artisans & Bastille East',
+        description: 'Dense working-class eastern suburb of furniture makers and craftsmen living in the shadow of the Bastille’s 24-meter towers.',
+        certainty: '≈ Historical Estimate (approximate quartier zone)',
+        tint: '#c9a68b'
+      },
       geometry: {
         type: 'Polygon',
         coordinates: [[[2.362, 48.860], [2.386, 48.860], [2.386, 48.846], [2.362, 48.846], [2.362, 48.860]]]
@@ -32,7 +50,13 @@ export const PARIS_QUARTIERS_1789 = {
     },
     {
       type: 'Feature',
-      properties: { name: 'Cordeliers & Left Bank', role: 'District democracy & radical presses', tint: '#b8c3cc' },
+      properties: {
+        name: 'Cordeliers & Left Bank',
+        role: 'District democracy & radical presses',
+        description: 'Home to Danton’s Cordeliers District, printers, and Marat’s neighborhood—famous for defending radical journalists and neighborhood autonomy.',
+        certainty: '≈ Historical Estimate (approximate quartier zone)',
+        tint: '#b8c3cc'
+      },
       geometry: {
         type: 'Polygon',
         coordinates: [[[2.328, 48.856], [2.348, 48.856], [2.348, 48.843], [2.328, 48.843], [2.328, 48.856]]]
@@ -40,7 +64,13 @@ export const PARIS_QUARTIERS_1789 = {
     },
     {
       type: 'Feature',
-      properties: { name: 'Tuileries & Gros-Caillou', role: 'Royal gardens & Invalides arsenal', tint: '#d4c39e' },
+      properties: {
+        name: 'Tuileries & Gros-Caillou',
+        role: 'Royal gardens & Invalides arsenal',
+        description: 'Western riverfront linking the Tuileries Palace, Place Louis XV, and the Hôtel des Invalides arms depot.',
+        certainty: '≈ Historical Estimate (approximate quartier zone)',
+        tint: '#d4c39e'
+      },
       geometry: {
         type: 'Polygon',
         coordinates: [[[2.304, 48.868], [2.329, 48.868], [2.329, 48.852], [2.304, 48.852], [2.304, 48.868]]]
@@ -53,12 +83,12 @@ export const PARIS_QUARTIERS_1789 = {
 export const TOLLGATES_BURNED_1789 = {
   type: 'FeatureCollection',
   features: [
-    { type: 'Feature', properties: { name: 'Barrière de la Conférence' }, geometry: { type: 'Point', coordinates: [2.299, 48.864] } },
-    { type: 'Feature', properties: { name: 'Barrière Blanche' }, geometry: { type: 'Point', coordinates: [2.332, 48.883] } },
-    { type: 'Feature', properties: { name: 'Barrière Saint-Martin' }, geometry: { type: 'Point', coordinates: [2.369, 48.884] } },
-    { type: 'Feature', properties: { name: 'Barrière du Trône' }, geometry: { type: 'Point', coordinates: [2.398, 48.848] } },
-    { type: 'Feature', properties: { name: 'Barrière d’Enfer' }, geometry: { type: 'Point', coordinates: [2.332, 48.834] } },
-    { type: 'Feature', properties: { name: 'Barrière de Vaugirard' }, geometry: { type: 'Point', coordinates: [2.304, 48.843] } }
+    { type: 'Feature', properties: { name: 'Barrière de la Conférence', description: 'Western riverfront customs gate; attacked during the night of July 12–13 as crowds protested food & wine duties.' }, geometry: { type: 'Point', coordinates: [2.299, 48.864] } },
+    { type: 'Feature', properties: { name: 'Barrière Blanche', description: 'Northern customs gate along the Farmers-General wall; burned July 12–13, 1789.' }, geometry: { type: 'Point', coordinates: [2.332, 48.883] } },
+    { type: 'Feature', properties: { name: 'Barrière Saint-Martin', description: 'Northeastern tollgate; one of ~40 barrières burned before the Bastille assault.' }, geometry: { type: 'Point', coordinates: [2.369, 48.884] } },
+    { type: 'Feature', properties: { name: 'Barrière du Trône', description: 'Eastern entrance to Paris; customs registers destroyed July 12–13, 1789.' }, geometry: { type: 'Point', coordinates: [2.398, 48.848] } },
+    { type: 'Feature', properties: { name: 'Barrière d’Enfer', description: 'Southern gate on the Orléans road; burned during the July 12–13 tax-wall uprising.' }, geometry: { type: 'Point', coordinates: [2.332, 48.834] } },
+    { type: 'Feature', properties: { name: 'Barrière de Vaugirard', description: 'Southwestern gate near the Left Bank; attacked July 12–13, 1789.' }, geometry: { type: 'Point', coordinates: [2.304, 48.843] } }
   ]
 };
 
@@ -66,8 +96,8 @@ export const TOLLGATES_BURNED_1789 = {
 export const ROYAL_TROOP_CAMPS_1789 = {
   type: 'FeatureCollection',
   features: [
-    { type: 'Feature', properties: { name: 'Champ de Mars Camp (Besenval)' }, geometry: { type: 'Point', coordinates: [2.298, 48.855] } },
-    { type: 'Feature', properties: { name: 'Sèvres Bridge Guard' }, geometry: { type: 'Point', coordinates: [2.221, 48.824] } },
-    { type: 'Feature', properties: { name: 'Saint-Denis Road Camp' }, geometry: { type: 'Point', coordinates: [2.360, 48.898] } }
+    { type: 'Feature', properties: { name: 'Champ de Mars Camp (Besenval)', description: 'Royal regiments—including Swiss and German mercenaries—camped here under Baron de Besenval; stood down on July 14 fearing mutiny.' }, geometry: { type: 'Point', coordinates: [2.298, 48.855] } },
+    { type: 'Feature', properties: { name: 'Sèvres Bridge Guard', description: 'Controlled the main river crossing between Paris and Versailles during late June – July 14, 1789.' }, geometry: { type: 'Point', coordinates: [2.221, 48.824] } },
+    { type: 'Feature', properties: { name: 'Saint-Denis Road Camp', description: 'Northern military staging ground monitoring grain and traveler routes into Paris.' }, geometry: { type: 'Point', coordinates: [2.360, 48.898] } }
   ]
 };

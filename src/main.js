@@ -15,6 +15,7 @@ const state = {
   momentIndex: 0,
   selectedLocationId: null,
   selectedFigureId: null,
+  cityTheme: 'all', // 'all' | 'press' | 'markets' | 'power'
   journeyId: JOURNEYS[0].id,
   journeyStopIndex: 0,
   cassiniVisible: false,
@@ -51,6 +52,60 @@ const bastilleStage = document.getElementById('bastille-3d-stage');
 const bastilleInfoEl = document.getElementById('bastille-3d-info');
 const toggle3dRotateBtn = document.getElementById('toggle-3d-rotate');
 const reset3dViewBtn = document.getElementById('reset-3d-view');
+const searchInput = document.getElementById('atlas-search-input');
+const searchResultsEl = document.getElementById('atlas-search-results');
+
+// Search across all Figures, Locations, and 1789 Moments
+function runAtlasSearch(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    searchResultsEl.hidden = true;
+    searchResultsEl.innerHTML = '';
+    return;
+  }
+  const matches = [];
+  FIGURES.forEach((f) => {
+    if (`${f.name} ${f.role} ${f.faction1789}`.toLowerCase().includes(q)) {
+      matches.push({ kind: 'Figure', label: f.name, action: () => { pausePlayback(); state.selectedFigureId = f.id; state.selectedLocationId = null; setMode('explore'); } });
+    }
+  });
+  LOCATIONS.forEach((l) => {
+    if (`${l.name} ${l.category} ${l.district}`.toLowerCase().includes(q)) {
+      matches.push({ kind: 'Location', label: l.name, action: () => { pausePlayback(); state.selectedLocationId = l.id; state.selectedFigureId = null; setMode('explore'); atlasMap.focusLocation(l.coords, l.id === 'versailles' ? 11.4 : 13.6); } });
+    }
+  });
+  MOMENTS_1789.forEach((m, idx) => {
+    if (`${m.label} ${m.title} ${m.climate}`.toLowerCase().includes(q)) {
+      matches.push({ kind: '1789 Event', label: `${m.label}: ${m.title}`, action: () => { setMode('explore'); setMoment(idx); } });
+    }
+  });
+
+  searchResultsEl.innerHTML = '';
+  if (matches.length === 0) {
+    searchResultsEl.innerHTML = '<div class="search-result-item"><span>No matching records in 1789</span></div>';
+  } else {
+    matches.slice(0, 8).forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'search-result-item';
+      btn.innerHTML = `<span>${m.label}</span><span class="search-result-kind">${m.kind}</span>`;
+      btn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchResultsEl.hidden = true;
+        m.action();
+      });
+      searchResultsEl.appendChild(btn);
+    });
+  }
+  searchResultsEl.hidden = false;
+}
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => runAtlasSearch(searchInput.value));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.atlas-search')) searchResultsEl.hidden = true;
+  });
+}
 
 let bastilleViewer = null;
 let autoRotate3D = true;
@@ -221,26 +276,64 @@ let lastFrameTime = 0;
 let playbackPhase = 'dwelling'; // 'dwelling' | 'traveling'
 let phaseElapsedMs = 0;
 
-function getJourneyRouteSegments(journey, upToIndex, partialNextCoords = null) {
+function getStopPathCoords(journey, toIndex) {
+  const stop = journey.stops[toIndex];
+  if (stop.waypoints && stop.waypoints.length >= 2) return stop.waypoints;
+  const from = locById.get(journey.stops[toIndex - 1]?.locationId)?.coords;
+  const to = locById.get(stop.locationId)?.coords;
+  return from && to ? [from, to] : [];
+}
+
+function interpolateAlongPolyline(coords, t) {
+  if (!coords || coords.length === 0) return { point: null, partialLine: [] };
+  if (coords.length === 1 || t <= 0) return { point: coords[0], partialLine: [coords[0]] };
+  if (t >= 1) return { point: coords[coords.length - 1], partialLine: coords };
+
+  const segLengths = [];
+  let total = 0;
+  for (let i = 0; i < coords.length - 1; i++) {
+    const dx = coords[i + 1][0] - coords[i][0];
+    const dy = coords[i + 1][1] - coords[i][1];
+    const len = Math.hypot(dx, dy);
+    segLengths.push(len);
+    total += len;
+  }
+  const targetDist = total * t;
+  let acc = 0;
+  const partialLine = [coords[0]];
+  for (let i = 0; i < segLengths.length; i++) {
+    const segLen = segLengths[i];
+    if (acc + segLen >= targetDist) {
+      const localT = segLen === 0 ? 0 : (targetDist - acc) / segLen;
+      const pt = [
+        coords[i][0] + (coords[i + 1][0] - coords[i][0]) * localT,
+        coords[i][1] + (coords[i + 1][1] - coords[i][1]) * localT
+      ];
+      partialLine.push(pt);
+      return { point: pt, partialLine };
+    }
+    acc += segLen;
+    partialLine.push(coords[i + 1]);
+  }
+  return { point: coords[coords.length - 1], partialLine: coords };
+}
+
+function getJourneyRouteSegments(journey, upToIndex, partialCoords = null) {
   const segments = [];
-  for (let i = 0; i < upToIndex; i++) {
-    const from = locById.get(journey.stops[i].locationId)?.coords;
-    const to = locById.get(journey.stops[i + 1].locationId)?.coords;
-    if (from && to) {
+  for (let i = 1; i <= upToIndex; i++) {
+    const path = getStopPathCoords(journey, i);
+    if (path.length >= 2) {
       segments.push({
-        coords: [from, to],
-        certaintyLevel: journey.stops[i + 1].routeCertaintyLevel || 'estimate'
+        coords: path,
+        certaintyLevel: journey.stops[i].routeCertaintyLevel || 'estimate'
       });
     }
   }
-  if (partialNextCoords && upToIndex < journey.stops.length - 1) {
-    const from = locById.get(journey.stops[upToIndex].locationId)?.coords;
-    if (from) {
-      segments.push({
-        coords: [from, partialNextCoords],
-        certaintyLevel: journey.stops[upToIndex + 1].routeCertaintyLevel || 'estimate'
-      });
-    }
+  if (partialCoords && partialCoords.length >= 2 && upToIndex < journey.stops.length - 1) {
+    segments.push({
+      coords: partialCoords,
+      certaintyLevel: journey.stops[upToIndex + 1].routeCertaintyLevel || 'estimate'
+    });
   }
   return segments;
 }
@@ -281,18 +374,14 @@ function playbackTick(now) {
     const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     state.legProgress = eased;
 
-    const from = locById.get(journey.stops[state.journeyStopIndex].locationId)?.coords;
-    const to = locById.get(journey.stops[state.journeyStopIndex + 1].locationId)?.coords;
-    if (from && to) {
-      const current = [
-        from[0] + (to[0] - from[0]) * eased,
-        from[1] + (to[1] - from[1]) * eased
-      ];
-      atlasMap.setTravelerPosition(current);
-      atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, current));
+    const path = getStopPathCoords(journey, state.journeyStopIndex + 1);
+    const { point, partialLine } = interpolateAlongPolyline(path, eased);
+    if (point) {
+      atlasMap.setTravelerPosition(point);
+      atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, partialLine));
       if (state.cameraFollow) {
         const nextIsVersailles = journey.stops[state.journeyStopIndex + 1].locationId === 'versailles';
-        atlasMap.easeToPoint(current, nextIsVersailles ? 11.6 : 13.4);
+        atlasMap.easeToPoint(point, nextIsVersailles ? 11.6 : 13.4);
       }
     }
     updatePlaybackProgressUI();
@@ -559,6 +648,15 @@ function renderExplorePanel() {
 
 function renderCityPanel() {
   const container = panels.city;
+  const themes = [
+    { key: 'all', label: 'All Sites' },
+    { key: 'press', label: 'Press & Cafés' },
+    { key: 'markets', label: 'Bread & Markets' },
+    { key: 'power', label: 'Royal & Citizen Power' }
+  ];
+  const filteredLocs =
+    state.cityTheme === 'all' ? LOCATIONS : LOCATIONS.filter((l) => l.theme === state.cityTheme);
+
   container.innerHTML = `
     <p class="dossier-kicker">City Environment · 1789</p>
     <h2 class="dossier-title">${CITY_CONTEXT_1789.title}</h2>
@@ -575,12 +673,27 @@ function renderCityPanel() {
         )
         .join('')}
     </div>
-    <p class="section-label">All 1789 Landmarks</p>
+    <p class="section-label">Explore Paris by Theme (${filteredLocs.length} sites)</p>
+    <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
+      ${themes
+        .map(
+          (t) =>
+            `<button type="button" class="filter-pill" data-theme="${t.key}" aria-pressed="${state.cityTheme === t.key}">${t.label}</button>`
+        )
+        .join('')}
+    </div>
     <div class="pill-list" id="city-landmarks"></div>
   `;
 
+  container.querySelectorAll('.filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cityTheme = btn.dataset.theme;
+      renderCityPanel();
+    });
+  });
+
   const list = container.querySelector('#city-landmarks');
-  LOCATIONS.forEach((loc) => {
+  filteredLocs.forEach((loc) => {
     list.appendChild(
       createEntityPill({
         label: loc.name,

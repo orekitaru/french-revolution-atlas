@@ -6,7 +6,7 @@
   <title>The French Revolution — Historical Atlas (Paris, 1789)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="atlas-shell">
@@ -63,6 +63,11 @@
       </div>
 
       <aside class="dossier-panel" aria-label="Historical dossier and narrative">
+        <search class="atlas-search" aria-label="Search figures, locations, and 1789 events">
+          <label for="atlas-search-input" class="sr-only">Search people, places, or events</label>
+          <input type="search" id="atlas-search-input" placeholder="Search people, places, events…" autocomplete="off">
+          <div id="atlas-search-results" class="search-results" hidden></div>
+        </search>
         <div id="panel-explore" class="panel-view" role="tabpanel" aria-labelledby="tab-explore"></div>
         <div id="panel-city" class="panel-view" role="tabpanel" aria-labelledby="tab-city" hidden></div>
         <div id="panel-journey" class="panel-view" role="tabpanel" aria-labelledby="tab-journey" hidden></div>

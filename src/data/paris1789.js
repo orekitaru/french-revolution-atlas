@@ -315,6 +315,7 @@ export const LOCATIONS = [
     district: 'District of Saint-Roch / Palais-Royal',
     coords: [2.3376, 48.8649],
     category: 'Political Forum',
+    theme: 'press',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Palais-Royal_Exterior.jpg',
       caption: 'Palais-Royal galleries and courtyard, Paris (Wikimedia Commons).'
@@ -358,6 +359,7 @@ export const LOCATIONS = [
     district: 'District of the Feuillants',
     coords: [2.3275, 48.8635],
     category: 'Royal & Confrontation Site',
+    theme: 'power',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/9/98/Tuileries.jpg',
       caption: 'Historical engraving of the Tuileries Palace and Garden (Wikimedia Commons).'
@@ -392,6 +394,7 @@ export const LOCATIONS = [
     district: 'Gros-Caillou (Left Bank)',
     coords: [2.3127, 48.8566],
     category: 'Arsenal',
+    theme: 'power',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Invalides-paris.jpg',
       caption: 'Hôtel des Invalides and its royal dome, Paris (Wikimedia Commons).'
@@ -424,6 +427,7 @@ export const LOCATIONS = [
     district: 'Faubourg Saint-Antoine',
     coords: [2.3691, 48.8532],
     category: 'Fortress-Prison',
+    theme: 'power',
     has3D: true,
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Prise_de_la_Bastille.jpg',
@@ -465,6 +469,7 @@ export const LOCATIONS = [
     district: 'Place de Grève',
     coords: [2.3522, 48.8566],
     category: 'Municipal Power',
+    theme: 'power',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Nicolas-Jean-Baptiste_Raguenet%2C_Place_de_Gr%C3%A8ve.jpg',
       caption: 'Place de Grève and the Hôtel de Ville, painting by N.-J.-B. Raguenet, 18th c.'
@@ -509,6 +514,7 @@ export const LOCATIONS = [
     district: 'Île de la Cité',
     coords: [2.3414, 48.8570],
     category: 'Public Crossroads',
+    theme: 'press',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Nicolas-Jean-Baptiste_Raguenet_-_The_Pont_Neuf_and_the_Samaritaine_-_WGA18970.jpg',
       caption: 'The Pont-Neuf and La Samaritaine, painting by N.-J.-B. Raguenet, 1755.'
@@ -541,6 +547,7 @@ export const LOCATIONS = [
     district: 'Western Approach',
     coords: [2.3212, 48.8656],
     category: 'Civic Square',
+    theme: 'power',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Lambesc_entrant_aux_Tuileries.jpg',
       caption: 'Prince de Lambesc’s cavalry entering the Tuileries from Place Louis XV, July 12, 1789.'
@@ -571,6 +578,7 @@ export const LOCATIONS = [
     district: 'Saint-Eustache',
     coords: [2.3469, 48.8620],
     category: 'Markets & Bread Crisis',
+    theme: 'markets',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/f/f8/A_VERSAILLE_A_VERSAILLE%2C_du_5_Octobre_1789.%2C_G.27955.jpg',
       caption: '“À Versailles!” — Market women marching from Paris, October 5, 1789 (BnF).'
@@ -602,6 +610,7 @@ export const LOCATIONS = [
     coords: [2.1204, 48.8049],
     district: 'Royal Court (20 km SW of Paris)',
     category: 'Seat of Monarchy & Assembly',
+    theme: 'power',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Versailles_Pierre-Denis_Martin.jpg',
       caption: 'Château de Versailles, painting by Pierre-Denis Martin, 18th century.'
@@ -999,6 +1008,7 @@ export const JOURNEYS = [
         step: 2,
         date: 'July 12, Evening',
         locationId: 'tuileries',
+        waypoints: [[2.3376, 48.8649], [2.3338, 48.8665], [2.3292, 48.8668], [2.3275, 48.8635]],
         figureIds: ['camille-desmoulins', 'louis-xvi'],
         headline: 'Cavalry charge in the Tuileries',
         scene:
@@ -1024,6 +1034,7 @@ export const JOURNEYS = [
         step: 3,
         date: 'July 14, Morning',
         locationId: 'invalides',
+        waypoints: [[2.3275, 48.8635], [2.3295, 48.8598], [2.3210, 48.8595], [2.3127, 48.8566]],
         figureIds: ['stanislas-maillard', 'jacques-de-flesselles'],
         headline: 'Seizing ~30,000 muskets at the Invalides',
         scene:
@@ -1049,6 +1060,7 @@ export const JOURNEYS = [
         step: 4,
         date: 'July 14, Afternoon',
         locationId: 'bastille',
+        waypoints: [[2.3127, 48.8566], [2.3245, 48.8592], [2.3414, 48.8570], [2.3522, 48.8566], [2.3610, 48.8552], [2.3691, 48.8532]],
         figureIds: ['marquis-de-launay', 'stanislas-maillard', 'camille-desmoulins', 'theroigne-de-mericourt'],
         headline: 'Fall of the Bastille',
         scene:
@@ -1074,6 +1086,7 @@ export const JOURNEYS = [
         step: 5,
         date: 'July 14–17, 1789',
         locationId: 'hotel-de-ville',
+        waypoints: [[2.3691, 48.8532], [2.3615, 48.8554], [2.3522, 48.8566]],
         figureIds: ['jacques-de-flesselles', 'jean-sylvain-bailly', 'marquis-de-lafayette', 'louis-xvi', 'georges-danton'],
         headline: 'A new municipal power at Hôtel de Ville',
         scene:
@@ -1132,6 +1145,7 @@ export const JOURNEYS = [
         step: 2,
         date: 'October 5, Midday',
         locationId: 'hotel-de-ville',
+        waypoints: [[2.3469, 48.8620], [2.3485, 48.8585], [2.3522, 48.8566]],
         figureIds: ['stanislas-maillard', 'marquis-de-lafayette', 'jean-sylvain-bailly'],
         headline: 'Confrontation at Hôtel de Ville',
         scene:
@@ -1157,6 +1171,7 @@ export const JOURNEYS = [
         step: 3,
         date: 'October 5–6',
         locationId: 'versailles',
+        waypoints: [[2.3522, 48.8566], [2.3370, 48.8585], [2.3212, 48.8656], [2.2990, 48.8620], [2.2650, 48.8420], [2.2210, 48.8240], [2.1750, 48.8140], [2.1204, 48.8049]],
         figureIds: ['louis-xvi', 'marquis-de-lafayette', 'stanislas-maillard', 'maximilien-robespierre', 'theroigne-de-mericourt'],
         headline: 'Siege of the Château de Versailles',
         scene:
@@ -1182,6 +1197,7 @@ export const JOURNEYS = [
         step: 4,
         date: 'October 6, Evening',
         locationId: 'tuileries',
+        waypoints: [[2.1204, 48.8049], [2.1750, 48.8140], [2.2210, 48.8240], [2.2650, 48.8420], [2.2990, 48.8620], [2.3212, 48.8656], [2.3275, 48.8635]],
         figureIds: ['louis-xvi', 'marquis-de-lafayette', 'jean-sylvain-bailly'],
         headline: 'The Royal Family enters the Tuileries',
         scene:

@@ -1,4 +1,4 @@
-import { Map as MapLibreMap, NavigationControl, ScaleControl, Marker, LngLatBounds } from 'maplibre-gl';
+import { Map as MapLibreMap, NavigationControl, ScaleControl, Marker, Popup, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   PARIS_QUARTIERS_1789,
@@ -312,6 +312,38 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
 
     updateTemporalContext(pendingTemporalIndex);
+
+    // Clickable historical popups for Quartiers, Burned Tollgates, and Royal Troop Camps
+    const infoPopup = new Popup({ closeButton: true, closeOnClick: true, maxWidth: '280px' });
+
+    function bindPopupLayer(layerId, badgeHtml) {
+      map.on('mouseenter', layerId, () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', layerId, () => {
+        map.getCanvas().style.cursor = '';
+      });
+      map.on('click', layerId, (e) => {
+        const feat = e.features?.[0];
+        if (!feat) return;
+        const { name, description, certainty } = feat.properties;
+        infoPopup
+          .setLngLat(e.lngLat)
+          .setHTML(`
+            <div class="atlas-popup">
+              ${badgeHtml}
+              <h3>${name}</h3>
+              <p>${description || ''}</p>
+              ${certainty ? `<span class="atlas-popup-note">${certainty}</span>` : ''}
+            </div>
+          `)
+          .addTo(map);
+      });
+    }
+
+    bindPopupLayer('paris-quartiers-fill', '<span class="atlas-popup-kicker">1789 Quartier</span>');
+    bindPopupLayer('tollgates-burned-pts', '<span class="atlas-popup-kicker">July 12–13 · Burned Tollgate</span>');
+    bindPopupLayer('royal-troops-pts', '<span class="atlas-popup-kicker">June–July 1789 · Royal Camp</span>');
   });
 
   function updateHighlights({ activeLocationIds = [], selectedLocationId = null }) {
