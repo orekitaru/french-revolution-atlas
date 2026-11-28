@@ -56,14 +56,13 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     style: {
       version: 8,
       sources: {
-        carto: {
+        osm: {
           type: 'raster',
           tiles: [
-            'https://a.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png',
-            'https://b.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png'
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
           ],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors · © CARTO · Cassini 1750s © IGN'
+          attribution: '© OpenStreetMap contributors · Cassini 1750s © IGN'
         },
         cassini: {
           type: 'raster',
@@ -80,14 +79,14 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
           paint: { 'background-color': '#ece3cf' }
         },
         {
-          id: 'carto-engraved',
+          id: 'osm-engraved',
           type: 'raster',
-          source: 'carto',
+          source: 'osm',
           paint: {
-            'raster-opacity': 0.55,
-            'raster-saturation': -0.9,
+            'raster-opacity': 0.52,
+            'raster-saturation': -0.92,
             'raster-contrast': 0.15,
-            'raster-brightness-min': 0.12
+            'raster-brightness-min': 0.18
           }
         },
         {
@@ -207,6 +206,23 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     map.flyTo({ center: coords, zoom, duration: 900, essential: true });
   }
 
+  function fitLocations(coordsList) {
+    if (!coordsList || coordsList.length === 0) return;
+    if (coordsList.length === 1) {
+      focusLocation(coordsList[0], 13.2);
+      return;
+    }
+    const bounds = coordsList.reduce(
+      (b, c) => b.extend(c),
+      new maplibregl.LngLatBounds(coordsList[0], coordsList[0])
+    );
+    map.fitBounds(bounds, {
+      padding: { top: 75, bottom: 65, left: 75, right: 75 },
+      maxZoom: 13.4,
+      duration: 900
+    });
+  }
+
   function toggleCassini(visible) {
     if (map.getLayer('cassini-1750s')) {
       map.setLayoutProperty('cassini-1750s', 'visibility', visible ? 'visible' : 'none');
@@ -218,6 +234,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     updateHighlights,
     setJourneyRoute,
     focusLocation,
+    fitLocations,
     toggleCassini
   };
 }

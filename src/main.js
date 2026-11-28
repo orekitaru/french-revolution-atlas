@@ -102,10 +102,10 @@ function setMoment(idx) {
   state.selectedLocationId = null;
   state.selectedFigureId = null;
   const moment = MOMENTS_1789[idx];
-  const focusLoc = locById.get(moment.focusLocationId);
-  if (focusLoc) {
-    atlasMap.focusLocation(focusLoc.coords, focusLoc.id === 'versailles' ? 11.4 : 13.0);
-  }
+  const coordsList = moment.activeLocationIds
+    .map((id) => locById.get(id)?.coords)
+    .filter(Boolean);
+  atlasMap.fitLocations(coordsList);
   render();
 }
 
