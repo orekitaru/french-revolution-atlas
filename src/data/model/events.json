@@ -2,254 +2,563 @@
   {
     "id": "may-05",
     "date": { "precision": "day", "start": "1789-05-05", "display": "May 5, 1789" },
-    "label": "May 5",
     "title": "Opening of the Estates-General",
-    "climate": "Expectation & Fiscal Crisis",
-    "scene": "In the Salle des Menus-Plaisirs at Versailles, more than 1,100 deputies sit under strict royal etiquette: clergy in purple robes, nobles in gold-embroidered cloaks and plumed hats, and 578 Third Estate deputies in plain black wool.",
-    "summary": "Facing state bankruptcy after the American War and catastrophic 1788 harvests, Louis XVI convenes the Estates-General for the first time since 1614. Yet the opening speeches by the King and Finance Minister Necker offer no answer to the burning question: will the three orders vote separately (guaranteeing noble-clerical vetoes) or together by head?",
-    "competingViews": [
-      {
-        "actor": "King Louis XVI & Court Advisors",
-        "stance": "Hoped the assembly would approve new taxes to save royal credit while preserving the traditional three-order hierarchy."
-      },
-      {
-        "actor": "Jacques Necker (Finance Minister)",
-        "stance": "Sympathetic to limited reform and double Third Estate representation, yet delivered a dry three-hour fiscal speech that disappointed reformers."
-      },
-      {
-        "actor": "Abbé Sieyès & Third Estate Deputies",
-        "stance": "Refused to verify credentials separately, arguing that 96% of the nation could not be outvoted by two privileged orders."
-      }
-    ],
-    "deepContext": "Across France, tens of thousands of parishes and towns had spent the spring drafting Cahiers de doléances (grievance books). Expectations were sky-high while a 4-pound loaf of bread in Paris climbed toward 14 sous—turning procedural deadlock at Versailles into a powder keg.",
-    "focusLocationId": "versailles",
-    "locationIds": ["versailles", "palais-royal", "les-halles", "hotel-de-ville"],
-    "figureIds": ["louis-xvi", "jacques-necker", "abbe-sieyes", "maximilien-robespierre", "jean-sylvain-bailly", "marquis-de-lafayette"],
+    "locationLabel": "Versailles",
+    "locationIds": ["versailles"],
+    "figureIds": ["louis-xvi", "jacques-necker", "abbe-sieyes", "maximilien-robespierre"],
+    "associatedFigureIds": [],
     "institutionIds": ["estates-general"],
     "ideaIds": ["popular-sovereignty", "abolition-of-privilege"],
+    "summary": "Louis XVI convenes the Estates-General at Versailles to resolve a royal debt crisis, inadvertently unleashing a constitutional revolution.",
+    "certainty": "documented",
     "claims": [
       {
-        "id": "claim-may05-convocation",
-        "statement": "Louis XVI opened the Estates-General at Versailles on May 5, 1789 without resolving whether voting would occur by order or by head.",
+        "id": "claim-may05-session",
+        "statement": "Louis XVI opened the Estates-General at Versailles on May 5, 1789 before deputies of the Clergy, Nobility, and Third Estate.",
         "date": { "precision": "day", "start": "1789-05-05", "display": "5 May 1789" },
         "certainty": "documented",
         "sourceIds": ["src-archives-parlementaires-v8", "src-young-travels"]
+      },
+      {
+        "id": "claim-may05-voting",
+        "statement": "Deadlock over whether to vote by order or by head drove the Third Estate to challenge the old constitutional structure.",
+        "date": { "precision": "range", "start": "1789-05-05", "end": "1789-06-17", "display": "May–June 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-sieyes-tiers-etat", "src-archives-parlementaires-v8"]
       }
-    ]
+    ],
+    "sourceIds": ["src-archives-parlementaires-v8", "src-sieyes-tiers-etat", "src-young-travels"]
   },
   {
     "id": "jun-20",
     "date": { "precision": "day", "start": "1789-06-20", "display": "June 20, 1789" },
-    "label": "Jun 20",
     "title": "The Tennis Court Oath",
-    "climate": "Constitutional Defiance",
-    "scene": "Driving rain falls over Versailles on a Saturday morning. Finding the Menus-Plaisirs hall locked and guarded by royal soldiers, hundreds of damp deputies march through the streets to an indoor royal tennis court—the Jeu de Paume.",
-    "summary": "Three days after declaring themselves the National Assembly, the deputies stand on wooden benches under bare walls. Astronomer Jean-Sylvain Bailly climbs onto a table and leads them in swearing never to separate until France has a written constitution.",
-    "competingViews": [
-      {
-        "actor": "Jean-Sylvain Bailly & Abbé Sieyès",
-        "stance": "Framed the oath as a calm, legal assertion of national sovereignty rather than rebellion."
-      },
-      {
-        "actor": "Maximilien Robespierre & Radical Deputies",
-        "stance": "Pressed to keep the assembly open to public spectators and reject any royal veto over constitutional laws."
-      },
-      {
-        "actor": "Louis XVI & Court Hardliners",
-        "stance": "Prepared the Séance Royale of June 23 to annul the National Assembly’s decrees—a move that failed when deputies refused to leave the hall."
-      }
-    ],
-    "deepContext": "Inside Paris, news of the Oath spread within hours to the Palais-Royal and Pont-Neuf. When Louis XVI surrounded Paris and Versailles with roughly 20,000 mostly foreign mercenary troops in late June, Parisians concluded the Crown intended to starve or crush the Assembly by force.",
-    "focusLocationId": "versailles",
-    "locationIds": ["versailles", "palais-royal", "pont-neuf", "tuileries"],
-    "figureIds": ["jean-sylvain-bailly", "abbe-sieyes", "maximilien-robespierre", "marquis-de-lafayette", "louis-xvi", "jacques-necker", "camille-desmoulins"],
+    "locationLabel": "Jeu de Paume, Versailles",
+    "locationIds": ["jeu-de-paume", "versailles"],
+    "figureIds": ["abbe-sieyes", "jean-sylvain-bailly", "maximilien-robespierre"],
+    "associatedFigureIds": [],
     "institutionIds": ["national-constituent-assembly"],
     "ideaIds": ["popular-sovereignty", "constitutional-monarchy", "abolition-of-privilege"],
+    "summary": "Locked out of their hall, deputies of the newly proclaimed National Assembly swear inside the royal tennis court never to separate until France has a constitution.",
+    "certainty": "documented",
     "claims": [
       {
         "id": "claim-jun20-oath",
-        "statement": "National Assembly deputies swore the Tennis Court Oath in the Jeu de Paume on June 20, 1789.",
+        "statement": "Deputies gathered in the Salle du Jeu de Paume at Versailles on June 20, 1789 and swore not to dissolve until a constitution was established.",
         "date": { "precision": "day", "start": "1789-06-20", "display": "20 June 1789" },
         "certainty": "documented",
         "sourceIds": ["src-proces-verbal-an", "src-bailly-memoires"]
-      },
-      {
-        "id": "claim-jun20-troops",
-        "statement": "Roughly 20,000 royal troops were concentrated around Paris and Versailles in late June 1789.",
-        "date": { "precision": "month", "start": "1789-06", "display": "Late June 1789" },
-        "certainty": "estimate",
-        "uncertaintyNote": "Exact troop totals varied as regiments arrived between late June and early July.",
-        "sourceIds": ["src-bailly-memoires"]
       }
-    ]
+    ],
+    "sourceIds": ["src-proces-verbal-an", "src-bailly-memoires"]
   },
   {
     "id": "jul-12",
     "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, 1789" },
-    "label": "Jul 12",
-    "title": "Call to Arms at the Palais-Royal",
-    "climate": "Street Mobilization",
-    "scene": "Sunday afternoon, scorching heat. Around 3:00–3:30 PM, a rider gallops into the Palais-Royal crying that Louis XVI has dismissed Jacques Necker and exiled him from France. Café tables empty into the garden.",
-    "summary": "Camille Desmoulins leaps onto a table outside Café de Foy, pistol in hand, warning of a royalist massacre and urging citizens to wear green cockades. Crowds close the theaters, parade wax busts of Necker and the Duc d’Orléans, and clash with Prince de Lambesc’s cavalry in the Tuileries.",
-    "competingViews": [
-      {
-        "actor": "Camille Desmoulins & Palais-Royal Orators",
-        "stance": "Saw Necker’s dismissal as the signal for an imminent military assault on Paris and called for immediate armed self-defense."
-      },
-      {
-        "actor": "Georges Danton & District Electors",
-        "stance": "Moved to channel street fury into organized district patrols and a permanent municipal committee at Hôtel de Ville."
-      },
-      {
-        "actor": "Royal Commanders (Besenval & Lambesc)",
-        "stance": "Tried to clear crowds from Place Louis XV and the Tuileries without sparking full-scale urban warfare—yet their cavalry charge inflamed the entire city."
-      }
-    ],
-    "deepContext": "That night, angry crowds burned roughly 40 of the 54 customs tollgates along the Wall of the Farmers-General, blaming the wall’s taxes for high bread and wine prices. Defected Gardes-Françaises—French royal soldiers who lived among Parisians—began firing on Lambesc’s German cavalry.",
-    "focusLocationId": "palais-royal",
-    "locationIds": ["palais-royal", "tuileries", "place-louis-xv", "pont-neuf", "hotel-de-ville"],
-    "figureIds": ["camille-desmoulins", "jacques-necker", "georges-danton", "stanislas-maillard", "theroigne-de-mericourt", "olympe-de-gouges"],
-    "institutionIds": ["paris-commune", "cordeliers-district"],
-    "ideaIds": ["press-freedom", "popular-sovereignty"],
+    "title": "Palais-Royal Call to Arms & Tuileries Clash",
+    "locationLabel": "Palais-Royal & Tuileries",
+    "locationIds": ["palais-royal", "tuileries", "place-louis-xv"],
+    "figureIds": ["camille-desmoulins"],
+    "associatedFigureIds": ["jacques-necker", "georges-danton", "theroigne-de-mericourt"],
+    "institutionIds": ["cordeliers-district"],
+    "ideaIds": ["press-freedom"],
+    "summary": "Following Necker's dismissal, Camille Desmoulins rallies crowds at Café de Foy before royal cavalry charge demonstrators in the Tuileries Garden.",
+    "certainty": "corroborated",
     "claims": [
       {
         "id": "claim-jul12-speech",
-        "statement": "News of Jacques Necker's dismissal sparked a mass rally at the Palais-Royal where Camille Desmoulins called citizens to arms.",
+        "statement": "Camille Desmoulins addressed the crowd outside Café de Foy around mid-afternoon on July 12, urging Parisians to take up arms and adopt green cockades.",
         "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
         "certainty": "corroborated",
-        "uncertaintyNote": "Exact afternoon timing (~3:30 PM) varies across eyewitness accounts.",
-        "sourceIds": ["src-desmoulins-correspondance", "src-chatelet-jul1789"]
+        "uncertaintyNote": "Corroborated by witnesses and Desmoulins's letters; exact minute (~3:30 PM) is approximate.",
+        "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-chatelet-jul1789"]
+      },
+      {
+        "id": "claim-jul12-tuileries",
+        "statement": "Prince de Lambesc led Royal-Allemand cavalry into the Tuileries Garden that evening to disperse protesters carrying busts of Necker and Orléans.",
+        "date": { "precision": "day", "start": "1789-07-12", "display": "12 July 1789 (evening)" },
+        "certainty": "corroborated",
+        "sourceIds": ["src-chatelet-jul1789"]
       }
-    ]
+    ],
+    "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-chatelet-jul1789"]
   },
   {
     "id": "jul-14",
     "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789" },
-    "label": "Jul 14",
     "title": "Storming of the Bastille",
-    "climate": "Armed Insurrection",
-    "scene": "Gunsmoke hangs over the Faubourg Saint-Antoine. At dawn, crowds seized roughly 30,000 muskets at the Invalides; by afternoon, artisans, shopkeepers, and Gardes-Françaises surround the 24-meter limestone towers of the Bastille.",
-    "summary": "After negotiations collapse and crossfire kills nearly 100 attackers, defected soldiers haul cannons into the outer courtyard and aim at the main drawbridge. Governor de Launay surrenders around 5:00 PM; both he and Provost de Flesselles are killed by the furious crowd before nightfall.",
-    "competingViews": [
-      {
-        "actor": "Marquis de Launay (Governor)",
-        "stance": "Outnumbered with ~114 defenders and no food/water, he threatened to blow up the powder magazine before his own garrison forced him to capitulate."
-      },
-      {
-        "actor": "Pierre-Augustin Hulin & Stanislas Maillard",
-        "stance": "Organized the final cannon assault on the drawbridge and tried—unsuccessfully—to escort de Launay safely to Hôtel de Ville."
-      },
-      {
-        "actor": "Jacques de Flesselles & Municipal Electors",
-        "stance": "Flesselles stalled crowd demands for arms while allegedly writing to de Launay; a note found in his pocket (disputed in exact wording) sealed his fate on the steps of Hôtel de Ville."
-      }
-    ],
-    "deepContext": "Only seven prisoners remained inside the Bastille, yet its fall shattered royal authority overnight. Within 48 hours, Louis XVI recalled Necker, withdrew his troops, and traveled to Hôtel de Ville to accept the Parisian cockade from new Mayor Bailly and National Guard commander Lafayette.",
-    "focusLocationId": "bastille",
-    "locationIds": ["invalides", "bastille", "hotel-de-ville", "palais-royal", "pont-neuf"],
-    "figureIds": ["marquis-de-launay", "stanislas-maillard", "jacques-de-flesselles", "camille-desmoulins", "jean-sylvain-bailly", "marquis-de-lafayette", "georges-danton", "theroigne-de-mericourt"],
+    "locationLabel": "Invalides → Bastille → Hôtel de Ville",
+    "locationIds": ["invalides", "bastille", "hotel-de-ville"],
+    "figureIds": ["stanislas-maillard", "marquis-de-launay", "jacques-de-flesselles"],
+    "associatedFigureIds": ["marquis-de-lafayette", "jean-sylvain-bailly", "louis-xvi"],
     "institutionIds": ["paris-commune", "national-guard"],
     "ideaIds": ["popular-sovereignty", "constitutional-monarchy"],
+    "summary": "Armed crowds seize ~30,000 muskets at the Invalides, besiege the Bastille fortress for gunpowder, and topple royal authority in Paris.",
+    "certainty": "documented",
     "claims": [
       {
-        "id": "claim-jul14-surrender",
-        "statement": "Following an afternoon siege with cannons brought by defected Gardes-Françaises, Governor de Launay surrendered the Bastille.",
-        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
-        "certainty": "documented",
-        "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille", "src-revolutions-paris-1"]
+        "id": "claim-jul14-invalides",
+        "statement": "Parisians raided the Hôtel des Invalides on the morning of July 14, seizing roughly 28,000–32,000 muskets and cannons.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789 (morning)" },
+        "certainty": "estimate",
+        "uncertaintyNote": "Raid is documented; exact musket count is an estimate from post-raid inventories.",
+        "sourceIds": ["src-sombreuil-report", "src-vainqueurs-bastille"]
       },
       {
-        "id": "claim-jul14-casualties",
-        "statement": "Between 83 and 98 attackers were killed during the assault on the Bastille.",
+        "id": "claim-jul14-bastille",
+        "statement": "Governor de Launay surrendered the Bastille in the afternoon; 98 attackers were killed or mortally wounded and 73 wounded, while de Launay and Flesselles were killed by the crowd.",
         "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
-        "certainty": "estimate",
-        "uncertaintyNote": "Total varies slightly across parish burial lists and Vainqueurs rolls.",
-        "sourceIds": ["src-vainqueurs-bastille"]
+        "certainty": "documented",
+        "sourceIds": ["src-vainqueurs-bastille", "src-proces-verbal-electeurs", "src-louis-xvi-journal"]
       }
-    ]
+    ],
+    "sourceIds": ["src-vainqueurs-bastille", "src-proces-verbal-electeurs", "src-louis-xvi-journal", "src-sombreuil-report"]
+  },
+  {
+    "id": "jul-20-great-fear",
+    "date": { "precision": "range", "start": "1789-07-20", "end": "1789-08-06", "display": "July 20 – Aug 6, 1789" },
+    "title": "The Great Fear (La Grande Peur)",
+    "locationLabel": "Rural France (Normandy, Burgundy, Dauphiné)",
+    "locationIds": ["lyon", "marseille", "bordeaux", "nantes"],
+    "figureIds": [],
+    "associatedFigureIds": ["abbe-sieyes", "marquis-de-lafayette"],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["abolition-of-privilege"],
+    "summary": "Rumors of an aristocratic plot and roaming 'brigands' trigger waves of peasant mobilization across provincial France, resulting in attacks on châteaux and feudal terriers.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-great-fear-spread",
+        "statement": "Between late July and early August 1789, panic currents swept through multiple rural regions—including Normandy, Franche-Comté, Burgundy, and Dauphiné—leading peasants to arm themselves and burn seigneurial charters.",
+        "date": { "precision": "range", "start": "1789-07-20", "end": "1789-08-06", "display": "20 July – 6 August 1789" },
+        "certainty": "documented",
+        "uncertaintyNote": "Regional panics occurred as overlapping waves rather than at a single urban coordinate.",
+        "sourceIds": ["src-lefebvre-grande-peur", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-lefebvre-grande-peur", "src-doyle-oxford"]
+  },
+  {
+    "id": "aug-04",
+    "date": { "precision": "day", "start": "1789-08-04", "display": "Night of August 4, 1789" },
+    "title": "Abolition of Feudal Privileges",
+    "locationLabel": "Versailles",
+    "locationIds": ["versailles"],
+    "figureIds": ["abbe-sieyes", "marquis-de-lafayette", "maximilien-robespierre"],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["abolition-of-privilege"],
+    "summary": "Responding to rural unrest during the Great Fear, liberal nobles and deputies renounce feudal dues, tithes, tax exemptions, and provincial privileges in an all-night session.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-aug04-decree",
+        "statement": "On the night of August 4–5, 1789, the National Constituent Assembly voted to abolish the feudal regime, subsequently codified in the decrees of August 4–11.",
+        "date": { "precision": "range", "start": "1789-08-04", "end": "1789-08-11", "display": "4–11 August 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-decret-aug4-1789", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-decret-aug4-1789", "src-doyle-oxford"]
   },
   {
     "id": "aug-26",
     "date": { "precision": "day", "start": "1789-08-26", "display": "August 26, 1789" },
-    "label": "Aug 26",
     "title": "Declaration of the Rights of Man",
-    "climate": "New Political Order",
-    "scene": "In Versailles, deputies debate every word of a universal charter of rights. In Paris, more than 150 new uncensored newspapers roll off presses near the Palais-Royal and Left Bank.",
-    "summary": "Following the abolition of feudalism on August 4, the National Constituent Assembly adopts 17 articles proclaiming that “men are born and remain free and equal in rights.” Yet fierce arguments erupt over whether rights apply to the poor, enslaved people, and women.",
-    "competingViews": [
-      {
-        "actor": "Marquis de Lafayette & Abbé Sieyès",
-        "stance": "Championed natural rights and freedom of speech, while Sieyès distinguished between “active” (tax-paying) and “passive” citizens."
-      },
-      {
-        "actor": "Maximilien Robespierre",
-        "stance": "Fought against property qualifications for voting and defended unconditional freedom of the press."
-      },
-      {
-        "actor": "Olympe de Gouges & Jean-Paul Marat",
-        "stance": "De Gouges pressed for abolition and women’s civic equality, while Marat warned in L’Ami du peuple that paper declarations meant nothing without bread and vigilance."
-      }
-    ],
-    "deepContext": "Louis XVI stalled on ratifying both the August 4 decrees and the Declaration of Rights. Meanwhile, bread remained scarce and expensive in Paris—setting the stage for the decisive confrontation of October.",
-    "focusLocationId": "palais-royal",
-    "locationIds": ["versailles", "palais-royal", "hotel-de-ville", "pont-neuf"],
-    "figureIds": ["marquis-de-lafayette", "abbe-sieyes", "maximilien-robespierre", "olympe-de-gouges", "jean-paul-marat", "camille-desmoulins", "louis-xvi"],
+    "locationLabel": "Versailles",
+    "locationIds": ["versailles"],
+    "figureIds": ["abbe-sieyes", "marquis-de-lafayette"],
+    "associatedFigureIds": ["olympe-de-gouges"],
     "institutionIds": ["national-constituent-assembly"],
-    "ideaIds": ["popular-sovereignty", "press-freedom", "abolition-of-privilege", "womens-civic-equality"],
+    "ideaIds": ["popular-sovereignty", "press-freedom", "abolition-of-privilege", "womens-civic-equality", "constitutional-monarchy"],
+    "summary": "The National Assembly proclaims universal natural rights, legal equality, and freedom of speech and the press.",
+    "certainty": "documented",
     "claims": [
       {
-        "id": "claim-aug26-declaration",
+        "id": "claim-aug26-text",
         "statement": "The National Constituent Assembly adopted the 17-article Declaration of the Rights of Man and of the Citizen on August 26, 1789.",
         "date": { "precision": "day", "start": "1789-08-26", "display": "26 August 1789" },
         "certainty": "documented",
-        "sourceIds": ["src-declaration-rights-1789", "src-marat-ami-peuple"]
+        "sourceIds": ["src-declaration-rights-1789", "src-proces-verbal-an"]
+      },
+      {
+        "id": "claim-aug26-exclusion",
+        "statement": "The 1789 text did not grant political rights to women or abolish colonial slavery, prompting Olympe de Gouges's later 1791 Declaration of the Rights of Woman.",
+        "date": { "precision": "range", "start": "1789-08-26", "end": "1791-09", "display": "1789–1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-declaration-rights-1789", "src-gouges-remarques", "src-blanc-gouges"]
       }
-    ]
+    ],
+    "sourceIds": ["src-declaration-rights-1789", "src-proces-verbal-an", "src-gouges-remarques"]
   },
   {
     "id": "oct-05",
-    "date": { "precision": "range", "start": "1789-10-05", "end": "1789-10-06", "display": "October 5–6, 1789" },
-    "label": "Oct 5–6",
-    "title": "The Women’s March to Versailles",
-    "climate": "Popular Sovereignty in Action",
-    "scene": "Cold autumn rain pours over Paris. Around 7:00 AM, market women from Les Halles and Faubourg Saint-Antoine beat drums, storm the Hôtel de Ville for pikes and cannons, and begin a 20-kilometer march toward Versailles.",
-    "summary": "Driven by severe bread shortages and outrage over a royalist banquet where officers allegedly trampled the tricolor cockade, an estimated 6,000–7,000 women—led by Stanislas Maillard—march to Versailles, followed by Lafayette’s ~15,000 National Guardsmen. After a deadly palace breach at dawn on October 6, Louis XVI agrees to move to the Tuileries.",
-    "competingViews": [
-      {
-        "actor": "Parisian Market Women & Stanislas Maillard",
-        "stance": "Demanded immediate grain deliveries for Paris, ratification of the Declaration of Rights, and the King’s return to the capital."
-      },
-      {
-        "actor": "Marquis de Lafayette",
-        "stance": "Tried for hours to hold his National Guard in Paris; when they threatened to march without him, he led them to Versailles to prevent bloodshed and protect the royal family."
-      },
-      {
-        "actor": "Louis XVI & National Assembly",
-        "stance": "Forced to abandon Versailles’s isolation; both King and Assembly relocated to Paris under direct popular scrutiny."
-      }
-    ],
-    "deepContext": "On the evening of October 6, the royal family entered the neglected Tuileries Palace amid crowds chanting that they had brought back “the baker, the baker’s wife, and the baker’s little boy.” From that day on, Paris—not Versailles—was the unmistakable center of Revolutionary power.",
-    "focusLocationId": "tuileries",
-    "locationIds": ["les-halles", "hotel-de-ville", "versailles", "tuileries"],
-    "figureIds": ["stanislas-maillard", "marquis-de-lafayette", "louis-xvi", "theroigne-de-mericourt", "jean-paul-marat", "jean-sylvain-bailly", "maximilien-robespierre"],
-    "institutionIds": ["national-constituent-assembly", "national-guard", "paris-commune"],
+    "date": { "precision": "day", "start": "1789-10-05", "display": "October 5, 1789" },
+    "title": "The Women's March on Versailles",
+    "locationLabel": "Hôtel de Ville → Versailles",
+    "locationIds": ["les-halles", "hotel-de-ville", "versailles"],
+    "figureIds": ["stanislas-maillard", "marquis-de-lafayette", "louis-xvi"],
+    "associatedFigureIds": ["theroigne-de-mericourt"],
+    "institutionIds": ["paris-commune", "national-guard"],
     "ideaIds": ["popular-sovereignty", "womens-civic-equality", "constitutional-monarchy"],
+    "summary": "Market women facing severe bread shortages march 12 miles in driving rain from Paris to Versailles, compelling the King to sanction the August decrees and supply grain.",
+    "certainty": "documented",
     "claims": [
       {
         "id": "claim-oct05-march",
-        "statement": "Thousands of Parisian women marched to Versailles on October 5, 1789, followed by Lafayette's National Guard, resulting in Louis XVI's relocation to Paris on October 6.",
-        "date": { "precision": "range", "start": "1789-10-05", "end": "1789-10-06", "display": "5–6 October 1789" },
-        "certainty": "documented",
-        "sourceIds": ["src-chatelet-oct1789", "src-moniteur-1789"]
-      },
-      {
-        "id": "claim-oct05-counts",
-        "statement": "Estimated 6,000–7,000 women and ~15,000 National Guardsmen marched to Versailles.",
+        "statement": "Thousands of Parisian women marched from Hôtel de Ville to Versailles on October 5, 1789, followed by Lafayette and the National Guard that evening.",
         "date": { "precision": "day", "start": "1789-10-05", "display": "5 October 1789" },
-        "certainty": "estimate",
-        "uncertaintyNote": "Crowd totals vary across Châtelet testimonies and newspapers.",
-        "sourceIds": ["src-chatelet-oct1789", "src-moniteur-1789"]
+        "certainty": "documented",
+        "sourceIds": ["src-chatelet-oct1789", "src-lafayette-memoires"]
       }
-    ]
+    ],
+    "sourceIds": ["src-chatelet-oct1789", "src-lafayette-memoires"]
+  },
+  {
+    "id": "oct-06",
+    "date": { "precision": "day", "start": "1789-10-06", "display": "October 6, 1789" },
+    "title": "Transfer of King and Assembly to Paris",
+    "locationLabel": "Versailles → Tuileries",
+    "locationIds": ["versailles", "tuileries"],
+    "figureIds": ["louis-xvi", "marquis-de-lafayette", "jean-sylvain-bailly"],
+    "associatedFigureIds": ["maximilien-robespierre"],
+    "institutionIds": ["national-constituent-assembly", "paris-commune"],
+    "ideaIds": ["popular-sovereignty", "constitutional-monarchy"],
+    "summary": "After crowds breach the palace courtyard at dawn, Louis XVI agrees to relocate to the Tuileries Palace in Paris, followed shortly by the National Assembly.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-oct06-transfer",
+        "statement": "On October 6, 1789, the royal family was escorted from Versailles to the Tuileries Palace in Paris under National Guard protection.",
+        "date": { "precision": "day", "start": "1789-10-06", "display": "6 October 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-chatelet-oct1789", "src-bailly-memoires", "src-hardman-louis"]
+      }
+    ],
+    "sourceIds": ["src-chatelet-oct1789", "src-bailly-memoires", "src-hardman-louis"]
+  },
+  {
+    "id": "1790-02-26-departements",
+    "date": { "precision": "range", "start": "1790-01-15", "end": "1790-03-04", "display": "Jan – March 1790" },
+    "title": "Creation of the 83 Départements",
+    "locationLabel": "Paris & Provincial France",
+    "locationIds": ["tuileries", "lyon", "marseille", "bordeaux", "nantes"],
+    "figureIds": ["abbe-sieyes"],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["abolition-of-privilege"],
+    "summary": "The Constituent Assembly abolishes France's historic provinces and reorganizes the kingdom into 83 roughly equal administrative départements.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-depts",
+        "statement": "Decrees of January–March 1790 replaced historic provinces, parlements, and internal customs jurisdictions with 83 départements.",
+        "date": { "precision": "range", "start": "1790-01-15", "end": "1790-03-04", "display": "15 Jan – 4 March 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-decret-departements-1790", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-decret-departements-1790", "src-doyle-oxford"]
+  },
+  {
+    "id": "1790-07-12-clergy",
+    "date": { "precision": "day", "start": "1790-07-12", "display": "July 12, 1790" },
+    "title": "Civil Constitution of the Clergy",
+    "locationLabel": "Tuileries (Salle du Manège)",
+    "locationIds": ["tuileries"],
+    "figureIds": ["louis-xvi", "maximilien-robespierre"],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["popular-sovereignty"],
+    "summary": "The Assembly restructures the French Catholic Church along departmental lines, making priests elected salaried state officials and triggering a deep religious schism.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-clergy",
+        "statement": "Adopted on July 12, 1790, the Civil Constitution of the Clergy aligned dioceses with départements and required clergy to be elected; a November 1790 decree later demanded a civic oath.",
+        "date": { "precision": "day", "start": "1790-07-12", "display": "12 July 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-constitution-civile-1790", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-constitution-civile-1790", "src-doyle-oxford"]
+  },
+  {
+    "id": "1790-07-14-federation",
+    "date": { "precision": "day", "start": "1790-07-14", "display": "July 14, 1790" },
+    "title": "Fête de la Fédération",
+    "locationLabel": "Champ de Mars, Paris",
+    "locationIds": ["champ-de-mars"],
+    "figureIds": ["marquis-de-lafayette", "louis-xvi", "jean-sylvain-bailly"],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly", "national-guard", "paris-commune"],
+    "ideaIds": ["constitutional-monarchy", "popular-sovereignty"],
+    "summary": "On the first anniversary of the Bastille's fall, National Guard delegates from across France gather on the Champ de Mars as Lafayette and Louis XVI swear loyalty to the nation and law.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-federation",
+        "statement": "National Guard federates from all 83 départements assembled at the Champ de Mars on July 14, 1790 for a civic oath ceremony.",
+        "date": { "precision": "day", "start": "1790-07-14", "display": "14 July 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires"]
+      }
+    ],
+    "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires"]
+  },
+  {
+    "id": "1790-08-31-nancy",
+    "date": { "precision": "day", "start": "1790-08-31", "display": "August 31, 1790" },
+    "title": "The Nancy Affair",
+    "locationLabel": "Nancy",
+    "locationIds": ["nancy"],
+    "figureIds": [],
+    "associatedFigureIds": ["marquis-de-lafayette", "jean-paul-marat"],
+    "institutionIds": ["national-constituent-assembly", "national-guard"],
+    "ideaIds": ["constitutional-monarchy"],
+    "summary": "A mutiny by unpaid garrison regiments in Nancy is violently suppressed by royalist commander Bouillé with Assembly backing, shattering revolutionary consensus over army discipline.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-nancy",
+        "statement": "On August 31, 1790, General Bouillé's forces crushed the Nancy garrison mutiny in bloody street fighting, followed by harsh courts-martial.",
+        "date": { "precision": "day", "start": "1790-08-31", "display": "31 August 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-doyle-oxford"]
+  },
+  {
+    "id": "1791-06-20-varennes",
+    "date": { "precision": "range", "start": "1791-06-20", "end": "1791-06-25", "display": "June 20–25, 1791" },
+    "title": "The Flight to Varennes",
+    "locationLabel": "Tuileries → Varennes-en-Argonne",
+    "locationIds": ["tuileries", "varennes-en-argonne"],
+    "figureIds": ["louis-xvi", "jean-baptiste-drouet"],
+    "associatedFigureIds": ["marquis-de-lafayette", "maximilien-robespierre", "georges-danton"],
+    "institutionIds": ["national-constituent-assembly", "jacobin-club"],
+    "ideaIds": ["constitutional-monarchy", "republicanism"],
+    "summary": "Louis XVI and the royal family flee Paris in disguise toward the eastern border, only to be recognized by postmaster Drouet and arrested at Varennes.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1791-varennes",
+        "statement": "The royal family escaped the Tuileries on the night of June 20–21, 1791, was stopped at Varennes-en-Argonne on June 21–22, and was escorted back to Paris by June 25.",
+        "date": { "precision": "range", "start": "1791-06-20", "end": "1791-06-25", "display": "20–25 June 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-varennes-1791", "src-tackett-varennes", "src-hardman-louis"]
+      }
+    ],
+    "sourceIds": ["src-varennes-1791", "src-tackett-varennes", "src-hardman-louis"]
+  },
+  {
+    "id": "1791-07-17-champ-de-mars",
+    "date": { "precision": "day", "start": "1791-07-17", "display": "July 17, 1791" },
+    "title": "Champ de Mars Massacre",
+    "locationLabel": "Champ de Mars, Paris",
+    "locationIds": ["champ-de-mars"],
+    "figureIds": ["marquis-de-lafayette", "jean-sylvain-bailly"],
+    "associatedFigureIds": ["georges-danton", "camille-desmoulins", "maximilien-robespierre"],
+    "institutionIds": ["paris-commune", "national-guard", "cordeliers-district"],
+    "ideaIds": ["popular-sovereignty", "republicanism", "constitutional-monarchy"],
+    "summary": "Crowds signing a republican petition demanding Louis XVI's deposition are fired upon by Bailly and Lafayette's National Guard under martial law, splitting moderates from radicals.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1791-champ-de-mars",
+        "statement": "Under martial law declared by Mayor Bailly on July 17, 1791, the National Guard opened fire on petitioners at the Champ de Mars, killing dozens.",
+        "date": { "precision": "day", "start": "1791-07-17", "display": "17 July 1791" },
+        "certainty": "estimate",
+        "uncertaintyNote": "The shooting under martial law is documented; contemporary death toll estimates range from ~12 to 50.",
+        "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+      }
+    ],
+    "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+  },
+  {
+    "id": "1791-09-03-constitution",
+    "date": { "precision": "range", "start": "1791-09-03", "end": "1791-10-01", "display": "Sept 3 – Oct 1, 1791" },
+    "title": "Constitution of 1791 & Legislative Assembly",
+    "locationLabel": "Tuileries (Salle du Manège)",
+    "locationIds": ["tuileries"],
+    "figureIds": ["louis-xvi", "abbe-sieyes", "jacques-pierre-brissot"],
+    "associatedFigureIds": ["maximilien-robespierre", "olympe-de-gouges"],
+    "institutionIds": ["national-constituent-assembly", "legislative-assembly"],
+    "ideaIds": ["constitutional-monarchy"],
+    "summary": "France's first written constitution establishes a limited constitutional monarchy; the Constituent Assembly dissolves and the newly elected Legislative Assembly convenes on October 1.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1791-constitution",
+        "statement": "Adopted on September 3, 1791 and accepted by Louis XVI on September 13–14, the Constitution created a unicameral Legislative Assembly elected by 'active' taxpaying citizens.",
+        "date": { "precision": "range", "start": "1791-09-03", "end": "1791-10-01", "display": "Sept–Oct 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-constitution-1791", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-constitution-1791", "src-doyle-oxford"]
+  },
+  {
+    "id": "1791-09-14-avignon",
+    "date": { "precision": "day", "start": "1791-09-14", "display": "September 14, 1791" },
+    "title": "Union of Avignon with France",
+    "locationLabel": "Avignon",
+    "locationIds": ["avignon"],
+    "figureIds": [],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["popular-sovereignty"],
+    "summary": "Following local revolutionary upheaval and a disputed plebiscite, the National Assembly annexes the former papal enclave of Avignon and the Comtat Venaissin.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1791-avignon",
+        "statement": "On September 14, 1791, the National Constituent Assembly decreed the incorporation of Avignon and the Comtat Venaissin into France on grounds of popular consent.",
+        "date": { "precision": "day", "start": "1791-09-14", "display": "14 September 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-doyle-oxford"]
+  },
+  {
+    "id": "1792-04-20-war",
+    "date": { "precision": "day", "start": "1792-04-20", "display": "April 20, 1792" },
+    "title": "Declaration of War Against Austria",
+    "locationLabel": "Tuileries (Salle du Manège)",
+    "locationIds": ["tuileries"],
+    "figureIds": ["louis-xvi", "jacques-pierre-brissot"],
+    "associatedFigureIds": ["maximilien-robespierre"],
+    "institutionIds": ["legislative-assembly", "jacobin-club"],
+    "ideaIds": ["revolutionary-war"],
+    "summary": "Over Robespierre's warning that war would endanger liberty, Brissotins and Louis XVI's ministry secure an overwhelming Legislative Assembly vote for war against Austria.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1792-war-vote",
+        "statement": "On April 20, 1792, Louis XVI proposed and the Legislative Assembly voted almost unanimously to declare war on the King of Bohemia and Hungary (Austria).",
+        "date": { "precision": "day", "start": "1792-04-20", "display": "20 April 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford", "src-mcphee-robespierre"]
+      }
+    ],
+    "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford", "src-mcphee-robespierre"]
+  },
+  {
+    "id": "1792-07-25-brunswick",
+    "date": { "precision": "day", "start": "1792-07-25", "display": "July 25, 1792" },
+    "title": "Brunswick Manifesto & Fédérés Mobilization",
+    "locationLabel": "Paris & Marseille",
+    "locationIds": ["tuileries", "marseille", "hotel-de-ville"],
+    "figureIds": ["georges-danton"],
+    "associatedFigureIds": ["louis-xvi", "maximilien-robespierre"],
+    "institutionIds": ["legislative-assembly", "paris-commune"],
+    "ideaIds": ["revolutionary-war", "republicanism"],
+    "summary": "An allied ultimatum threatening Paris with 'exemplary vengeance' if the royal family is harmed backfires, uniting Parisian sections and Marseille fédérés behind insurrection.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1792-brunswick",
+        "statement": "Issued on July 25, 1792 and published in Paris in early August, the Brunswick Manifesto convinced militants that Louis XVI was colluding with invading armies.",
+        "date": { "precision": "range", "start": "1792-07-25", "end": "1792-08-03", "display": "25 July – early Aug 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-brunswick-1792", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-brunswick-1792", "src-doyle-oxford"]
+  },
+  {
+    "id": "1792-08-10-insurrection",
+    "date": { "precision": "day", "start": "1792-08-10", "display": "August 10, 1792" },
+    "title": "Storming of the Tuileries & Fall of the Monarchy",
+    "locationLabel": "Tuileries & Hôtel de Ville",
+    "locationIds": ["tuileries", "hotel-de-ville"],
+    "figureIds": ["georges-danton", "louis-xvi"],
+    "associatedFigureIds": ["maximilien-robespierre", "camille-desmoulins"],
+    "institutionIds": ["paris-commune", "legislative-assembly"],
+    "ideaIds": ["popular-sovereignty", "republicanism"],
+    "summary": "Parisian sections and provincial fédérés storm the Tuileries Palace under a new Insurrectionary Commune; the Legislative Assembly suspends Louis XVI and calls a National Convention.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1792-aug10",
+        "statement": "On August 10, 1792, armed Parisians and fédérés stormed the Tuileries, killing ~600 Swiss Guards; Louis XVI took refuge in the Assembly and was suspended.",
+        "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-aug10-1792", "src-doyle-oxford", "src-lawday-danton"]
+      }
+    ],
+    "sourceIds": ["src-aug10-1792", "src-doyle-oxford", "src-lawday-danton"]
+  },
+  {
+    "id": "1792-09-02-september",
+    "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "Sept 2–6, 1792" },
+    "title": "The September Massacres",
+    "locationLabel": "Paris Prisons",
+    "locationIds": ["hotel-de-ville", "pont-neuf"],
+    "figureIds": ["georges-danton", "jean-paul-marat"],
+    "associatedFigureIds": [],
+    "institutionIds": ["paris-commune"],
+    "ideaIds": ["revolutionary-war"],
+    "summary": "As Prussian troops capture Verdun, panic over alleged prison plots leads armed crowds to hold summary trials across Parisian prisons, killing 1,100–1,400 inmates.",
+    "certainty": "estimate",
+    "claims": [
+      {
+        "id": "claim-1792-september",
+        "statement": "Between September 2 and 6, 1792, summary prison tribunals in Paris executed an estimated 1,100 to 1,400 prisoners (recalcitrant priests and common detainees).",
+        "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
+        "certainty": "estimate",
+        "uncertaintyNote": "The massacres are documented; total death toll is an accepted scholarly estimate.",
+        "sourceIds": ["src-doyle-oxford", "src-lawday-danton"]
+      }
+    ],
+    "sourceIds": ["src-doyle-oxford", "src-lawday-danton"]
+  },
+  {
+    "id": "1792-09-20-valmy",
+    "date": { "precision": "day", "start": "1792-09-20", "display": "September 20, 1792" },
+    "title": "Battle of Valmy",
+    "locationLabel": "Valmy (Champagne)",
+    "locationIds": ["valmy"],
+    "figureIds": [],
+    "associatedFigureIds": ["georges-danton"],
+    "institutionIds": ["legislative-assembly", "national-convention"],
+    "ideaIds": ["revolutionary-war"],
+    "summary": "French artillery and citizen-soldiers under Kellermann and Dumouriez halt the Prussian advance at Valmy, saving Paris and turning the tide of the 1792 campaign.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1792-valmy",
+        "statement": "On September 20, 1792, French forces held their ground under heavy cannonade at Valmy, prompting the Duke of Brunswick to withdraw.",
+        "date": { "precision": "day", "start": "1792-09-20", "display": "20 September 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-valmy-1792", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-valmy-1792", "src-doyle-oxford"]
+  },
+  {
+    "id": "1792-09-21-republic",
+    "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "Sept 21–22, 1792" },
+    "title": "Proclamation of the French Republic",
+    "locationLabel": "Tuileries (National Convention)",
+    "locationIds": ["tuileries"],
+    "figureIds": ["maximilien-robespierre", "georges-danton", "camille-desmoulins", "abbe-sieyes", "jacques-pierre-brissot"],
+    "associatedFigureIds": ["louis-xvi"],
+    "institutionIds": ["national-convention"],
+    "ideaIds": ["republicanism", "popular-sovereignty"],
+    "summary": "The newly convened National Convention unanimously abolishes the French monarchy and dates public acts from Year I of the French Republic.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1792-republic",
+        "statement": "On September 21, 1792, the National Convention decreed the abolition of royalty, and on September 22 ordered all public acts dated from Year I of the Republic.",
+        "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "21–22 September 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-republic-1792", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-republic-1792", "src-doyle-oxford"]
   }
 ]

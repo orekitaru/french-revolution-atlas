@@ -78,5 +78,53 @@
         "sourceIds": ["src-cordeliers-minutes"]
       }
     ]
+  },
+  {
+    "id": "jacobin-club",
+    "name": "Jacobin Club (Society of the Friends of the Constitution)",
+    "activeRange": { "precision": "range", "start": "1789-10", "end": "1794-11", "display": "Oct 1789 – Nov 1794" },
+    "headquartersLocationId": "tuileries",
+    "description": "Political club meeting at the former Jacobin convent on Rue Saint-Honoré, linked to a nationwide network of affiliated provincial societies.",
+    "claims": [
+      {
+        "id": "claim-jacobin-network",
+        "statement": "Expanded from a parliamentary caucus into a nationwide network of provincial clubs debating constitutional, clerical, and war policy (1790–1792).",
+        "date": { "precision": "range", "start": "1790", "end": "1792", "display": "1790–1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford", "src-robespierre-oeuvres"]
+      }
+    ]
+  },
+  {
+    "id": "legislative-assembly",
+    "name": "Legislative Assembly",
+    "activeRange": { "precision": "range", "start": "1791-10-01", "end": "1792-09-20", "display": "1 Oct 1791 – 20 Sept 1792" },
+    "headquartersLocationId": "tuileries",
+    "description": "France's legislature under the Constitution of 1791, seated at the Salle du Manège near the Tuileries; voted for war in April 1792 and suspended the King on August 10, 1792.",
+    "claims": [
+      {
+        "id": "claim-la-war-suspension",
+        "statement": "Declared war on Austria on April 20, 1792 and suspended Louis XVI following the August 10 insurrection.",
+        "date": { "precision": "range", "start": "1792-04-20", "end": "1792-08-10", "display": "April–August 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-war-declaration-1792", "src-aug10-1792"]
+      }
+    ]
+  },
+  {
+    "id": "national-convention",
+    "name": "National Convention",
+    "activeRange": { "precision": "range", "start": "1792-09-20", "end": "1795-10-26", "display": "20 Sept 1792 – Oct 1795" },
+    "headquartersLocationId": "tuileries",
+    "description": "Elected by universal male suffrage after August 10, 1792; abolished the monarchy and proclaimed the French Republic on September 21–22, 1792.",
+    "claims": [
+      {
+        "id": "claim-convention-republic",
+        "statement": "Abolished the French monarchy on September 21, 1792 and dated public acts from Year I of the Republic.",
+        "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "21–22 September 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-republic-1792"]
+      }
+    ]
   }
 ]

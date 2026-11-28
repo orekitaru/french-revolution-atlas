@@ -221,5 +221,164 @@
         "sourceIds": ["src-actes-commune"]
       }
     ]
+  },
+  {
+    "id": "versailles-to-republic",
+    "title": "From Versailles to the Republic, 1789–1792",
+    "subtitle": "How a constitutional crisis at Versailles became a nationwide revolution, a war, and a Republic.",
+    "durationLabel": "7 chapters · 1789–1792",
+    "stops": [
+      {
+        "step": 1,
+        "eventId": "jun-20",
+        "locationId": "jeu-de-paume",
+        "figureIds": ["abbe-sieyes", "jean-sylvain-bailly", "maximilien-robespierre"],
+        "date": { "precision": "day", "start": "1789-06-20", "display": "June 20, 1789" },
+        "headline": "I. Crisis of the Old Regime at Versailles",
+        "scene": "Rain outside the royal tennis court in Versailles. Locked out of their assembly hall, hundreds of deputies crowd onto wooden galleries.",
+        "narrative": "Led by Bailly and Sieyès, the deputies swear the Tennis Court Oath: never to separate until France has a written constitution. Sovereignty has shifted from the King's person to the nation's representatives.",
+        "whyItMattered": "The oath transformed a fiscal dispute into a constitutional revolution before a single shot was fired in Paris.",
+        "competingViews": "Royal ministers argued the Estates-General remained an advisory body subject to royal dissolution; deputies insisted national representation could not be prorogued.",
+        "deepContext": "Three weeks later, Louis XVI's dismissal of Necker and concentration of troops around Paris triggered the July uprising.",
+        "readingTimeSec": 22,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.1204, 48.8049], [2.1239, 48.8011]],
+          "certainty": "documented",
+          "note": "Short walk from the Hôtel des Menus-Plaisirs / Palace quarter to the Salle du Jeu de Paume."
+        },
+        "quote": "“We swear never to separate, and to reassemble wherever circumstances require, until the constitution of the kingdom is established.”",
+        "sourceIds": ["src-proces-verbal-an", "src-bailly-memoires"]
+      },
+      {
+        "step": 2,
+        "eventId": "jul-14",
+        "locationId": "bastille",
+        "figureIds": ["stanislas-maillard", "marquis-de-launay"],
+        "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789" },
+        "headline": "II. Popular Intervention Saves the Assembly",
+        "scene": "Gunpowder smoke over eastern Paris as artisans, Gardes-Françaises, and district militias surround the Bastille.",
+        "narrative": "By seizing muskets at the Invalides and forcing the Bastille's surrender, Parisians shattered the Crown's coercive power—compelling Louis XVI to recall Necker and recognize the Paris Commune.",
+        "whyItMattered": "Urban insurrection saved the National Assembly at Versailles and inspired municipal revolutions across French towns and the rural Great Fear.",
+        "competingViews": "Moderate deputies welcomed the rescue of the Assembly yet feared unchecked street violence.",
+        "deepContext": "Within weeks, rural panics (the Great Fear) forced the Assembly to abolish feudal privileges on the Night of August 4.",
+        "readingTimeSec": 22,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.1239, 48.8011], [2.3127, 48.8566], [2.3691, 48.8531]],
+          "certainty": "documented",
+          "note": "From Versailles to the Parisian insurrectionary arc (Invalides → Bastille)."
+        },
+        "quote": "“Is it a revolt?” — “No, Sire, it is a revolution.”",
+        "sourceIds": ["src-vainqueurs-bastille", "src-louis-xvi-journal"]
+      },
+      {
+        "step": 3,
+        "eventId": "1790-02-26-departements",
+        "locationId": "lyon",
+        "figureIds": ["abbe-sieyes"],
+        "date": { "precision": "range", "start": "1790-01-15", "end": "1790-03-04", "display": "Early 1790" },
+        "headline": "III. Reorganizing France into 83 Départements",
+        "scene": "Provincial capitals from Lyon to Bordeaux and Marseille dismantle old royal intendancies and parlements.",
+        "narrative": "In early 1790, the Constituent Assembly abolishes France's historic provinces, replacing them with 83 roughly equal départements—before passing the Civil Constitution of the Clergy in July 1790.",
+        "whyItMattered": "Administrative unification created a single national citizenry, while the clerical oath split rural parishes between 'constitutional' and 'refractory' priests.",
+        "competingViews": "Reformers saw rational equality; traditionalists and devout Catholics saw an assault on local identity and Church autonomy.",
+        "deepContext": "On July 14, 1790, delegates from all 83 départements gathered at the Champ de Mars in Paris for the Fête de la Fédération.",
+        "readingTimeSec": 24,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.3691, 48.8531], [4.8357, 45.764]],
+          "certainty": "estimate",
+          "note": "Illustrative national link between Paris and major provincial center Lyon."
+        },
+        "sourceIds": ["src-decret-departements-1790", "src-constitution-civile-1790", "src-doyle-oxford"]
+      },
+      {
+        "step": 4,
+        "eventId": "1791-06-20-varennes",
+        "locationId": "varennes-en-argonne",
+        "figureIds": ["louis-xvi", "jean-baptiste-drouet"],
+        "date": { "precision": "range", "start": "1791-06-20", "end": "1791-06-22", "display": "June 20–22, 1791" },
+        "headline": "IV. The Flight to Varennes Shatters Trust",
+        "scene": "Midnight in the Argonne town of Varennes. National Guardsmen and townspeople block the bridge as a heavy berline carriage is halted.",
+        "narrative": "Louis XVI's secret flight from the Tuileries toward royalist troops on the eastern frontier ends when postmaster Jean-Baptiste Drouet recognizes the King and alerts Varennes.",
+        "whyItMattered": "The King's written manifesto denouncing the Revolution destroyed the fiction of a willing constitutional monarch and put republicanism on the national agenda.",
+        "competingViews": "Barnave and Lafayette claimed the King had been 'abducted' to preserve the 1791 Constitution; Cordeliers and radicals demanded his deposition.",
+        "deepContext": "Escorted back to Paris in grim silence on June 25, Louis XVI became a suspect figurehead.",
+        "readingTimeSec": 25,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.3275, 48.8635], [4.0317, 49.2583], [5.0358, 49.2281]],
+          "certainty": "estimate",
+          "note": "Approximate eastern post-road corridor from the Tuileries toward Varennes-en-Argonne."
+        },
+        "sourceIds": ["src-varennes-1791", "src-tackett-varennes"]
+      },
+      {
+        "step": 5,
+        "eventId": "1791-07-17-champ-de-mars",
+        "locationId": "champ-de-mars",
+        "figureIds": ["marquis-de-lafayette", "jean-sylvain-bailly"],
+        "date": { "precision": "day", "start": "1791-07-17", "display": "July 17, 1791" },
+        "headline": "V. Crisis at the Champ de Mars",
+        "scene": "The Altar of the Fatherland on the Champ de Mars, where a year earlier thousands celebrated national unity—now surrounded by red martial-law banners.",
+        "narrative": "When crowds gather to sign a republican petition rejecting the restored King, Mayor Bailly declares martial law and Lafayette's National Guard opens fire.",
+        "whyItMattered": "The Champ de Mars Massacre permanently fractured the revolutionary coalition between constitutional monarchists and democratic militants.",
+        "competingViews": "Municipal authorities cited crowd violence earlier that morning; radical clubs denounced the shooting as a counter-revolutionary massacre.",
+        "deepContext": "In September 1791, the Constitution was enacted anyway, handing power to a new Legislative Assembly.",
+        "readingTimeSec": 22,
+        "certainty": "estimate",
+        "uncertaintyNote": "The shooting under martial law is documented; death toll estimates range from ~12 to 50.",
+        "route": {
+          "waypoints": [[5.0358, 49.2281], [2.2983, 48.8556]],
+          "certainty": "documented",
+          "note": "Return of political crisis from Varennes to the Champ de Mars in Paris."
+        },
+        "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+      },
+      {
+        "step": 6,
+        "eventId": "1792-08-10-insurrection",
+        "locationId": "tuileries",
+        "figureIds": ["georges-danton", "louis-xvi"],
+        "date": { "precision": "day", "start": "1792-08-10", "display": "August 10, 1792" },
+        "headline": "VI. War, Brunswick, and the Fall of the Throne",
+        "scene": "Cannon fire in the Place du Carrousel as Parisian sections and Marseille fédérés storm the Tuileries Palace.",
+        "narrative": "Following the April 1792 war against Austria and the threatening Brunswick Manifesto, an Insurrectionary Commune topples the monarchy on August 10. Louis XVI is suspended and imprisoned.",
+        "whyItMattered": "August 10 ended constitutional monarchy, ushered in universal male suffrage for the National Convention, and triggered the emergency of late summer 1792.",
+        "competingViews": "Insurgents saw treason at court; defenders of the 1791 Constitution saw an illegal coup by armed Paris sections.",
+        "deepContext": "Three weeks later, panic over Prussian advances sparked the September Massacres in Paris's prisons.",
+        "readingTimeSec": 24,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.2983, 48.8556], [2.3522, 48.8565], [2.3275, 48.8635]],
+          "certainty": "documented",
+          "note": "Mobilization from Hôtel de Ville across central Paris to the Tuileries."
+        },
+        "sourceIds": ["src-war-declaration-1792", "src-brunswick-1792", "src-aug10-1792"]
+      },
+      {
+        "step": 7,
+        "eventId": "1792-09-21-republic",
+        "locationId": "valmy",
+        "figureIds": ["maximilien-robespierre", "georges-danton", "jacques-pierre-brissot"],
+        "date": { "precision": "range", "start": "1792-09-20", "end": "1792-09-22", "display": "Sept 20–22, 1792" },
+        "headline": "VII. Valmy and the Birth of the Republic",
+        "scene": "Misty ridges above Valmy in Champagne on September 20, followed the next day by the opening of the National Convention in Paris.",
+        "narrative": "French artillery and citizen-volunteers halt the Prussian army at Valmy. On September 21–22, 1792, the newly elected National Convention abolishes the monarchy and proclaims the French Republic.",
+        "whyItMattered": "Survival on the battlefield and the birth of the Republic opened a new era of democratic, wartime, and ultimately Jacobin politics.",
+        "competingViews": "Girondins and Montagnards united to proclaim the Republic, yet immediately divided over the King's trial and Parisian authority.",
+        "deepContext": "From September 22, 1792, official decrees were dated Year I of the French Republic.",
+        "readingTimeSec": 24,
+        "certainty": "documented",
+        "route": {
+          "waypoints": [[2.3275, 48.8635], [4.7736, 49.08]],
+          "certainty": "estimate",
+          "note": "Strategic axis linking Paris (National Convention) to the Champagne front at Valmy."
+        },
+        "quote": "“From this place and this day forth commences a new era in the history of the world.” — Goethe (later recollection)",
+        "sourceIds": ["src-valmy-1792", "src-republic-1792", "src-doyle-oxford"]
+      }
+    ]
   }
 ]

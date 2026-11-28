@@ -5,6 +5,7 @@
     "authorOrRecord": "National Constituent Assembly",
     "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "May–October 1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "BnF Gallica / Parliamentary archives",
     "notes": "Official parliamentary minutes and speeches from the Estates-General and National Assembly."
   },
@@ -14,6 +15,7 @@
     "authorOrRecord": "National Assembly",
     "date": { "precision": "day", "start": "1789-06-20", "display": "20 June 1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Archives nationales, Paris",
     "notes": "Session minutes and signed roll of the Tennis Court Oath."
   },
@@ -23,6 +25,7 @@
     "authorOrRecord": "National Constituent Assembly",
     "date": { "precision": "day", "start": "1789-08-26", "display": "26 August 1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Archives nationales, Paris",
     "notes": "17 articles adopted 26 August 1789."
   },
@@ -32,6 +35,7 @@
     "authorOrRecord": "Camille Desmoulins",
     "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica / Printed pamphlet",
     "notes": "Published shortly after the July 14 uprising."
   },
@@ -41,6 +45,7 @@
     "authorOrRecord": "Camille Desmoulins",
     "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Archival letters",
     "notes": "Personal letter recounting the Palais-Royal speech."
   },
@@ -50,6 +55,7 @@
     "authorOrRecord": "Châtelet de Paris court records",
     "date": { "precision": "year", "start": "1789", "display": "1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Archives nationales, Paris",
     "notes": "Judicial testimonies collected after the July insurrection."
   },
@@ -59,6 +65,7 @@
     "authorOrRecord": "Assembly of Paris Electors",
     "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Paris Municipal Archives",
     "notes": "Official minutes of the Paris electors at Hôtel de Ville."
   },
@@ -68,6 +75,7 @@
     "authorOrRecord": "Commune of Paris",
     "date": { "precision": "range", "start": "1789-07", "end": "1789-10", "display": "July–October 1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Paris Municipal Archives",
     "notes": "Municipal decrees, elections, and royal visit records."
   },
@@ -77,6 +85,7 @@
     "authorOrRecord": "Commune of Paris",
     "date": { "precision": "range", "start": "1789-07", "end": "1790-06", "display": "1789–1790" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Archives nationales, Paris",
     "notes": "Official list of recognized participants in the Bastille siege."
   },
@@ -86,6 +95,7 @@
     "authorOrRecord": "Louis-Marie Prudhomme",
     "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
     "notes": "Contemporary weekly newspaper report on July 12–17."
   },
@@ -95,6 +105,7 @@
     "authorOrRecord": "Charles François de Virot de Sombreuil",
     "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Archives de la Guerre",
     "notes": "Report on the morning seizure of muskets at Hôtel des Invalides."
   },
@@ -102,8 +113,9 @@
     "id": "src-young-travels",
     "title": "Travels in France during the years 1787, 1788, and 1789",
     "authorOrRecord": "Arthur Young",
-    "date": { "precision": "range", "start": "1789-05", "end": "1789-07", "display": "May–July 1789" },
+    "date": { "precision": "year", "start": "1792", "display": "Published 1792 (entries May–July 1789)" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Published travelogue (1792)",
     "notes": "Contemporary British observer describing Versailles and the Palais-Royal."
   },
@@ -111,10 +123,11 @@
     "id": "src-bailly-memoires",
     "title": "Mémoires d’un témoin de la Révolution",
     "authorOrRecord": "Jean-Sylvain Bailly",
-    "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "1789 (published posthumously)" },
+    "date": { "precision": "year", "start": "1804", "display": "Published 1804 (covers 1789)" },
     "type": "primary",
+    "sourceCategory": "retrospective_memoir",
     "repository": "BnF Gallica",
-    "notes": "Eyewitness memoirs of the first Mayor of Paris."
+    "notes": "Posthumously published memoirs of the first Mayor of Paris; retrospective perspective."
   },
   {
     "id": "src-chatelet-oct1789",
@@ -122,6 +135,7 @@
     "authorOrRecord": "Châtelet de Paris",
     "date": { "precision": "range", "start": "1789-10", "end": "1790-08", "display": "1789–1790" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Archives nationales, Paris",
     "notes": "Judicial inquiry testimonies on the October 5–6 Women's March, including Maillard's deposition."
   },
@@ -129,10 +143,11 @@
     "id": "src-moniteur-1789",
     "title": "Gazette nationale, ou le Moniteur universel",
     "authorOrRecord": "Charles-Joseph Panckoucke",
-    "date": { "precision": "month", "start": "1789-10", "display": "October 1789" },
+    "date": { "precision": "range", "start": "1789-10", "end": "1792-09", "display": "1789–1792" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
-    "notes": "Contemporary reporting on the October Days."
+    "notes": "Contemporary newspaper reporting on Assembly debates and political events."
   },
   {
     "id": "src-mercier-tableau",
@@ -140,8 +155,9 @@
     "authorOrRecord": "Louis-Sébastien Mercier",
     "date": { "precision": "range", "start": "1781", "end": "1788", "display": "1781–1788" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "BnF Gallica",
-    "notes": "Vivid contemporary portrait of Parisian streets, markets, and Pont-Neuf."
+    "notes": "Pre-revolutionary contemporary portrait of Parisian streets, markets, and Pont-Neuf."
   },
   {
     "id": "src-hardy-loisirs",
@@ -149,6 +165,7 @@
     "authorOrRecord": "Siméon-Prosper Hardy",
     "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "BnF Manuscrits",
     "notes": "Parisian bookseller's daily diary of street rumors and Pont-Neuf events."
   },
@@ -158,17 +175,19 @@
     "authorOrRecord": "Emmanuel-Joseph Sieyès",
     "date": { "precision": "month", "start": "1789-01", "display": "January 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
     "notes": "Foundational pamphlet on national sovereignty."
   },
   {
     "id": "src-marat-ami-peuple",
-    "title": "L’Ami du peuple & Œuvres politiques (1789–1793)",
+    "title": "L’Ami du peuple (started Sept 12, 1789 as Le Publiciste parisien)",
     "authorOrRecord": "Jean-Paul Marat",
-    "date": { "precision": "range", "start": "1789-09", "end": "1789-10", "display": "Sept–Oct 1789" },
+    "date": { "precision": "range", "start": "1789-09", "end": "1792-09", "display": "Sept 1789–1792" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
-    "notes": "Radical newspaper founded in September 1789."
+    "notes": "Radical newspaper founded in September 1789; cannot be used as a source for events prior to Sept 1789."
   },
   {
     "id": "src-gouges-remarques",
@@ -176,6 +195,7 @@
     "authorOrRecord": "Olympe de Gouges",
     "date": { "precision": "year", "start": "1789", "display": "1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
     "notes": "1789 reformist pamphlet on public works and civic equality."
   },
@@ -183,19 +203,21 @@
     "id": "src-lafayette-memoires",
     "title": "Mémoires, correspondance et manuscrits",
     "authorOrRecord": "Marquis de Lafayette",
-    "date": { "precision": "range", "start": "1789-07", "end": "1789-10", "display": "1789 (published 1837)" },
+    "date": { "precision": "year", "start": "1837", "display": "Published 1837 (covers 1789–1792)" },
     "type": "primary",
+    "sourceCategory": "retrospective_memoir",
     "repository": "Published correspondence",
-    "notes": "Lafayette's drafts and accounts of National Guard command."
+    "notes": "Posthumous memoirs and letters; retrospective framing."
   },
   {
     "id": "src-robespierre-oeuvres",
     "title": "Œuvres de Maximilien Robespierre, Vol. VI",
     "authorOrRecord": "Maximilien Robespierre",
-    "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "1789" },
+    "date": { "precision": "range", "start": "1789-05", "end": "1792-09", "display": "1789–1792" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Société des études robespierristes",
-    "notes": "1789 parliamentary speeches."
+    "notes": "Collected parliamentary and club speeches."
   },
   {
     "id": "src-cordeliers-minutes",
@@ -203,6 +225,7 @@
     "authorOrRecord": "District des Cordeliers",
     "date": { "precision": "year", "start": "1789", "display": "1789" },
     "type": "primary",
+    "sourceCategory": "official_record",
     "repository": "Paris Municipal Archives",
     "notes": "Records of Danton's Left Bank district assembly."
   },
@@ -212,6 +235,7 @@
     "authorOrRecord": "Louis XVI",
     "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
     "type": "primary",
+    "sourceCategory": "contemporary_eyewitness",
     "repository": "Archives nationales, Paris",
     "notes": "Royal hunting and court diary."
   },
@@ -219,10 +243,11 @@
     "id": "src-necker-admin",
     "title": "Sur l’administration de M. Necker",
     "authorOrRecord": "Jacques Necker",
-    "date": { "precision": "year", "start": "1791", "display": "1791" },
+    "date": { "precision": "year", "start": "1791", "display": "Published 1791 (covers 1789)" },
     "type": "primary",
+    "sourceCategory": "retrospective_memoir",
     "repository": "BnF Gallica",
-    "notes": "Necker's account of his 1789 ministry and dismissal."
+    "notes": "Necker's retrospective defense of his 1789–1790 ministry."
   },
   {
     "id": "src-leuwers-desmoulins",
@@ -230,6 +255,7 @@
     "authorOrRecord": "Hervé Leuwers",
     "date": { "precision": "year", "start": "2018", "display": "2018" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Fayard",
     "notes": "Modern scholarly biography."
   },
@@ -239,6 +265,7 @@
     "authorOrRecord": "Peter McPhee",
     "date": { "precision": "year", "start": "2012", "display": "2012" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Yale University Press",
     "notes": "Modern scholarly biography."
   },
@@ -248,6 +275,7 @@
     "authorOrRecord": "David Lawday",
     "date": { "precision": "year", "start": "2009", "display": "2009" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Jonathan Cape",
     "notes": "Biography of Georges Danton."
   },
@@ -257,6 +285,7 @@
     "authorOrRecord": "Olivier Blanc",
     "date": { "precision": "year", "start": "1981", "display": "1981" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Syros",
     "notes": "Scholarly biography of Olympe de Gouges."
   },
@@ -266,6 +295,7 @@
     "authorOrRecord": "John Hardman",
     "date": { "precision": "year", "start": "1993", "display": "1993" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Yale University Press",
     "notes": "Scholarly biography of Louis XVI."
   },
@@ -275,6 +305,7 @@
     "authorOrRecord": "Elisabeth Roudinesco",
     "date": { "precision": "year", "start": "1989", "display": "1989" },
     "type": "secondary",
+    "sourceCategory": "later_scholarship",
     "repository": "Seuil / Verso",
     "notes": "Historical study separating fact from royalist pamphlet caricature."
   },
@@ -284,7 +315,148 @@
     "authorOrRecord": "Unattributed 18th-century painting",
     "date": { "precision": "uncertain", "display": "Late 18th century (date & sitter uncertain)" },
     "type": "primary",
+    "sourceCategory": "visual_object",
     "repository": "Wikimedia Commons / French collection",
     "notes": "Traditional attribution; sitter identity is not conclusively proven."
+  },
+  {
+    "id": "src-decret-aug4-1789",
+    "title": "Décret portant abolition du régime féodal (4–11 August 1789)",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "range", "start": "1789-08-04", "end": "1789-08-11", "display": "4–11 August 1789" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires / Archives nationales",
+    "notes": "Official decrees codifying the Night of August 4 renunciations."
+  },
+  {
+    "id": "src-lefebvre-grande-peur",
+    "title": "La Grande Peur de 1789",
+    "authorOrRecord": "Georges Lefebvre",
+    "date": { "precision": "year", "start": "1932", "display": "1932" },
+    "type": "secondary",
+    "sourceCategory": "later_scholarship",
+    "repository": "Armand Colin",
+    "notes": "Classic regional study of the summer 1789 rural panics."
+  },
+  {
+    "id": "src-decret-departements-1790",
+    "title": "Décret sur la division de la France en 83 départements",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "range", "start": "1790-01-15", "end": "1790-03-04", "display": "Jan–March 1790" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Replaced historic provinces with 83 departments."
+  },
+  {
+    "id": "src-constitution-civile-1790",
+    "title": "Décret sur la Constitution civile du clergé",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "day", "start": "1790-07-12", "display": "12 July 1790" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Reorganized Catholic dioceses and required clerical oaths."
+  },
+  {
+    "id": "src-fete-federation-1790",
+    "title": "Procès-verbal de la Fête de la Fédération",
+    "authorOrRecord": "Commune of Paris / National Assembly",
+    "date": { "precision": "day", "start": "1790-07-14", "display": "14 July 1790" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives nationales, Paris",
+    "notes": "Official record of the Champ de Mars celebration."
+  },
+  {
+    "id": "src-varennes-1791",
+    "title": "Procès-verbal de l’arrestation du Roi à Varennes",
+    "authorOrRecord": "Municipality of Varennes / National Assembly",
+    "date": { "precision": "range", "start": "1791-06-21", "end": "1791-06-25", "display": "21–25 June 1791" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires / Archives nationales",
+    "notes": "Official accounts of the royal flight and capture at Varennes."
+  },
+  {
+    "id": "src-tackett-varennes",
+    "title": "When the King Took Flight",
+    "authorOrRecord": "Timothy Tackett",
+    "date": { "precision": "year", "start": "2003", "display": "2003" },
+    "type": "secondary",
+    "sourceCategory": "later_scholarship",
+    "repository": "Harvard University Press",
+    "notes": "Modern historical study of the Varennes crisis."
+  },
+  {
+    "id": "src-constitution-1791",
+    "title": "Constitution française du 3 septembre 1791",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "day", "start": "1791-09-03", "display": "3 September 1791" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives nationales, Paris",
+    "notes": "France's first written constitution establishing a constitutional monarchy."
+  },
+  {
+    "id": "src-war-declaration-1792",
+    "title": "Déclaration de guerre au Roi de Bohême et de Hongrie",
+    "authorOrRecord": "Legislative Assembly",
+    "date": { "precision": "day", "start": "1792-04-20", "display": "20 April 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Declaration of war against Austria."
+  },
+  {
+    "id": "src-brunswick-1792",
+    "title": "Manifeste du Duc de Brunswick",
+    "authorOrRecord": "Charles William Ferdinand, Duke of Brunswick",
+    "date": { "precision": "day", "start": "1792-07-25", "display": "25 July 1792 (published in Paris Aug 1792)" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Moniteur universel",
+    "notes": "Allied proclamation threatening Paris if the royal family were harmed."
+  },
+  {
+    "id": "src-aug10-1792",
+    "title": "Procès-verbal de l’Assemblée législative (10 August 1792)",
+    "authorOrRecord": "Legislative Assembly & Insurrectionary Commune",
+    "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Records of the storming of the Tuileries and suspension of Louis XVI."
+  },
+  {
+    "id": "src-valmy-1792",
+    "title": "Rapport du général Kellermann sur la bataille de Valmy",
+    "authorOrRecord": "François-Christophe Kellermann",
+    "date": { "precision": "day", "start": "1792-09-20", "display": "20 September 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives de la Guerre",
+    "notes": "Military dispatch on the artillery stand at Valmy."
+  },
+  {
+    "id": "src-republic-1792",
+    "title": "Procès-verbal de la Convention nationale (21–22 Sept 1792)",
+    "authorOrRecord": "National Convention",
+    "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "21–22 September 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Abolition of the monarchy and proclamation of the French Republic."
+  },
+  {
+    "id": "src-doyle-oxford",
+    "title": "The Oxford History of the French Revolution",
+    "authorOrRecord": "William Doyle",
+    "date": { "precision": "year", "start": "2018", "display": "1989 / 3rd ed. 2018" },
+    "type": "secondary",
+    "sourceCategory": "later_scholarship",
+    "repository": "Oxford University Press",
+    "notes": "Standard synthesis covering 1789–1792 national, religious, and military developments."
   }
 ]

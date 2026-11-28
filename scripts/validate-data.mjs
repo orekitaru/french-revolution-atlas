@@ -2,6 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const MODEL_DIR = path.resolve('src/data/model');
+const VALID_SOURCE_CATEGORIES = new Set([
+  'official_record',
+  'contemporary_eyewitness',
+  'contemporary_journalism',
+  'retrospective_memoir',
+  'later_scholarship',
+  'visual_object'
+]);
 const VALID_CERTAINTIES = new Set(['documented', 'corroborated', 'estimate', 'disputed', 'unknown']);
 const VALID_DATE_PRECISIONS = new Set([
   'day',
@@ -99,6 +107,9 @@ function checkClaim(claim, ctx) {
 // 1. Sources
 for (const s of sources) {
   checkDate(s.date, `source:${s.id}`);
+  if (!VALID_SOURCE_CATEGORIES.has(s.sourceCategory)) {
+    errors.push(`source:${s.id}: invalid sourceCategory "${s.sourceCategory}"`);
+  }
 }
 
 // 2. Locations
@@ -143,6 +154,9 @@ for (const ev of events) {
   }
   for (const fid of ev.figureIds || []) {
     if (!figureIds.has(fid)) errors.push(`event:${ev.id}: unknown figureId "${fid}"`);
+  }
+  for (const fid of ev.associatedFigureIds || []) {
+    if (!figureIds.has(fid)) errors.push(`event:${ev.id}: unknown associatedFigureId "${fid}"`);
   }
   for (const iid of ev.institutionIds || []) {
     if (!institutionIds.has(iid)) errors.push(`event:${ev.id}: unknown institutionId "${iid}"`);

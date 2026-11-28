@@ -105,3 +105,48 @@ export const ROYAL_TROOP_CAMPS_1789 = {
     { type: 'Feature', properties: { name: 'Saint-Denis Road Camp', description: 'Northern military staging ground monitoring grain and traveler routes into Paris.' }, geometry: { type: 'Point', coordinates: [2.360, 48.898] } }
   ]
 };
+
+// Approximate regional zones of the Great Fear (La Grande Peur), July 20 – August 6, 1789
+export const GREAT_FEAR_DATE_RANGE = { start: '1789-07-20', end: '1789-08-06' };
+
+export const GREAT_FEAR_REGIONS_1789 = {
+  type: 'FeatureCollection',
+  features: [
+    {
+      type: 'Feature',
+      properties: {
+        name: 'Great Fear: Normandy & Maine Zone',
+        description: 'Rural panic waves in late July 1789 sparked by rumors of brigands; peasants armed themselves and burned feudal rent rolls.',
+        certainty: '≈ Regional Extent (approximate historical zone, Lefebvre 1932)'
+      },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[-0.8, 49.3], [0.9, 49.3], [0.9, 47.9], [-0.8, 47.9], [-0.8, 49.3]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: {
+        name: 'Great Fear: Franche-Comté, Burgundy & Champagne',
+        description: 'Eastern panic corridors radiating from Vesoul and Mâcon in late July 1789, triggering widespread attacks on seigneurial châteaux.',
+        certainty: '≈ Regional Extent (approximate historical zone, Lefebvre 1932)'
+      },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[4.2, 48.8], [6.4, 48.8], [6.4, 46.2], [4.2, 46.2], [4.2, 48.8]]]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: {
+        name: 'Great Fear: Dauphiné & Rhône Valley',
+        description: 'Southeastern rural uprisings around Lyon and Dauphiné in late July–early August 1789 that helped push deputies to the Night of August 4.',
+        certainty: '≈ Regional Extent (approximate historical zone, Lefebvre 1932)'
+      },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[4.4, 46.1], [6.0, 46.1], [6.0, 44.3], [4.4, 44.3], [4.4, 46.1]]]
+      }
+    }
+  ]
+};

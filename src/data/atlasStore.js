@@ -54,13 +54,22 @@ const institutionById = new Map(institutions.map((i) => [i.id, i]));
 const ideaById = new Map(ideas.map((i) => [i.id, i]));
 const journeyById = new Map(journeys.map((j) => [j.id, j]));
 
+const SOURCE_CATEGORY_LABELS = {
+  official_record: 'Official Record',
+  contemporary_eyewitness: 'Eyewitness Account',
+  contemporary_journalism: 'Contemporary Press',
+  retrospective_memoir: 'Retrospective Memoir',
+  later_scholarship: 'Later Scholarship',
+  visual_object: 'Visual Object'
+};
+
 function hydrateSources(sourceIds = []) {
   return sourceIds
     .map((id) => sourceById.get(id))
     .filter(Boolean)
     .map((s) => ({
       title: s.title,
-      type: s.type === 'primary' ? 'Primary' : 'Secondary',
+      type: SOURCE_CATEGORY_LABELS[s.sourceCategory] || (s.type === 'primary' ? 'Primary' : 'Secondary'),
       detail: `${s.authorOrRecord} (${s.date?.display || ''})`
     }));
 }

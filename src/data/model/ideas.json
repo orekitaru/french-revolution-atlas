@@ -5,14 +5,14 @@
     "summary": "The principle that ultimate political legitimacy resides in the nation and its citizens rather than the monarch.",
     "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "camille-desmoulins", "stanislas-maillard"],
     "opponentIds": ["louis-xvi"],
-    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05"],
-    "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789"]
+    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05", "1791-07-17-champ-de-mars", "1792-08-10-insurrection"],
+    "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789", "src-aug10-1792"]
   },
   {
     "id": "press-freedom",
     "name": "Freedom of the Press",
     "summary": "The collapse of royal censorship in 1789, turning Parisian cafés, arcades, and print shops into engines of political mobilization.",
-    "proponentIds": ["camille-desmoulins", "jean-paul-marat", "maximilien-robespierre", "georges-danton"],
+    "proponentIds": ["camille-desmoulins", "jean-paul-marat", "maximilien-robespierre", "georges-danton", "jacques-pierre-brissot"],
     "opponentIds": [],
     "eventIds": ["jul-12", "aug-26"],
     "sourceIds": ["src-desmoulins-france-libre", "src-marat-ami-peuple", "src-young-travels"]
@@ -20,16 +20,16 @@
   {
     "id": "abolition-of-privilege",
     "name": "Abolition of Feudal Privilege",
-    "summary": "Dismantling noble and clerical tax exemptions and feudal dues in favor of legal equality.",
+    "summary": "Dismantling noble and clerical tax exemptions, seigneurial dues, and provincial barriers in favor of national legal equality.",
     "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "marquis-de-lafayette"],
     "opponentIds": [],
-    "eventIds": ["may-05", "jun-20", "aug-26"],
-    "sourceIds": ["src-sieyes-tiers-etat", "src-archives-parlementaires-v8"]
+    "eventIds": ["may-05", "jun-20", "jul-20-great-fear", "aug-04", "aug-26", "1790-02-26-departements"],
+    "sourceIds": ["src-sieyes-tiers-etat", "src-decret-aug4-1789", "src-decret-departements-1790"]
   },
   {
     "id": "womens-civic-equality",
     "name": "Women's Civic Equality & Participation",
-    "summary": "Demands in 1789 for women's political voice, abolition of slavery, and economic survival rights.",
+    "summary": "Demands in 1789–1791 for women's political voice, abolition of slavery, and economic survival rights.",
     "proponentIds": ["olympe-de-gouges", "theroigne-de-mericourt"],
     "opponentIds": [],
     "eventIds": ["aug-26", "oct-05"],
@@ -38,10 +38,28 @@
   {
     "id": "constitutional-monarchy",
     "name": "Constitutional Monarchy & Civic Order",
-    "summary": "The effort to bind the French Crown to a written constitution while restraining street insurrection.",
+    "summary": "The effort from 1789 to 1791 to bind the French Crown to a written constitution while restraining street insurrection.",
     "proponentIds": ["marquis-de-lafayette", "jean-sylvain-bailly", "jacques-necker"],
     "opponentIds": ["jean-paul-marat"],
-    "eventIds": ["jun-20", "jul-14", "aug-26", "oct-05"],
-    "sourceIds": ["src-lafayette-memoires", "src-bailly-memoires"]
+    "eventIds": ["jun-20", "jul-14", "aug-26", "oct-05", "oct-06", "1790-07-14-federation", "1791-06-20-varennes", "1791-09-03-constitution"],
+    "sourceIds": ["src-lafayette-memoires", "src-bailly-memoires", "src-constitution-1791"]
+  },
+  {
+    "id": "revolutionary-war",
+    "name": "Revolutionary War & National Defense",
+    "summary": "The 1792 debate over declaring war on Austria, mobilizing citizen volunteers (fédérés), and defending the Revolution against foreign invasion.",
+    "proponentIds": ["jacques-pierre-brissot", "georges-danton"],
+    "opponentIds": ["maximilien-robespierre"],
+    "eventIds": ["1792-04-20-war", "1792-07-25-brunswick", "1792-09-20-valmy"],
+    "sourceIds": ["src-war-declaration-1792", "src-brunswick-1792", "src-valmy-1792"]
+  },
+  {
+    "id": "republicanism",
+    "name": "Republicanism & Abolition of Monarchy",
+    "summary": "The shift after the Flight to Varennes (1791) and the August 10 insurrection (1792) toward abolishing kingship and proclaiming a Republic.",
+    "proponentIds": ["georges-danton", "maximilien-robespierre", "camille-desmoulins", "jacques-pierre-brissot"],
+    "opponentIds": ["louis-xvi", "marquis-de-lafayette"],
+    "eventIds": ["1791-06-20-varennes", "1791-07-17-champ-de-mars", "1792-08-10-insurrection", "1792-09-21-republic"],
+    "sourceIds": ["src-varennes-1791", "src-aug10-1792", "src-republic-1792"]
   }
 ]

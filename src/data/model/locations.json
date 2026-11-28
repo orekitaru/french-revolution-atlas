@@ -3,6 +3,8 @@
     "id": "palais-royal",
     "name": "Palais-Royal",
     "district": "District of Saint-Roch / Palais-Royal",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3376, 48.8649],
     "zoomHint": 13.6,
     "category": "Political Forum",
@@ -14,7 +16,7 @@
     "atmosphere": "Packed arcades echoing with pamphlet hawkers, clinking coffee cups at Café de Foy, and impromptu debates on wooden chairs.",
     "significance": "Owned by the Duc d’Orléans and barred to royal police, its arcades, cafés, and bookshops served as Paris’s unofficial open-air parliament in 1789.",
     "events1789": [
-      "July 12: Camille Desmoulins leaps onto a table outside Café de Foy, warning of a royalist coup and urging citizens to wear green cockades.",
+      "July 12, 1789: Camille Desmoulins leaps onto a table outside Café de Foy, warning of a royalist coup and urging citizens to wear green cockades.",
       "Summer 1789: Hundreds of uncensored pamphlets and newspapers circulate daily under its galleries."
     ],
     "deepContext": "Because royal police could not enter the Duc d’Orléans’s private property without permission, writers, radical journalists, and off-duty soldiers treated the Palais-Royal as a free-speech sanctuary long before press freedom became law.",
@@ -32,6 +34,8 @@
     "id": "tuileries",
     "name": "Tuileries Palace & Garden",
     "district": "District of the Feuillants",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3275, 48.8635],
     "zoomHint": 13.6,
     "category": "Royal & Confrontation Site",
@@ -40,13 +44,15 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Tuileries.jpg",
       "caption": "Historical engraving of the Tuileries Palace and Garden (Wikimedia Commons)."
     },
-    "atmosphere": "Chestnut-lined promenades that turned from aristocratic strolls into a cavalry battleground on July 12—and a guarded royal residence by October.",
-    "significance": "A royal garden turned flashpoint on July 12, and from October 6, 1789, the guarded Parisian residence of Louis XVI and the royal family.",
+    "atmosphere": "Chestnut-lined promenades that turned from a cavalry flashpoint on July 12, 1789 into a guarded royal palace—and the battleground of August 10, 1792.",
+    "significance": "Guarded Parisian residence of Louis XVI from October 6, 1789 until its storming by Parisians and fédérés on August 10, 1792.",
     "events1789": [
-      "July 12: Prince de Lambesc’s Royal-Allemand cavalry charges into crowds near the western terrace.",
-      "October 6: Louis XVI and Marie-Antoinette are escorted from Versailles to take up residence here."
+      "July 12, 1789: Prince de Lambesc’s Royal-Allemand cavalry charges into crowds near the western terrace.",
+      "October 6, 1789: Louis XVI and Marie-Antoinette are escorted from Versailles to take up residence here.",
+      "June 20, 1791: The royal family slips out of the Tuileries at night on the Flight to Varennes.",
+      "August 10, 1792: Stormed by armed Parisians and Marseille fédérés, ending the monarchy."
     ],
-    "deepContext": "The Tuileries had not housed a reigning French monarch since Louis XV’s childhood. When Louis XVI arrived on October 6, servants scrambled to set up beds in damp rooms while National Guardsmen patrolled the gates.",
+    "deepContext": "The Tuileries became the physical center of constitutional tension: the royal family lived under guard inside the palace while the National Assembly met nearby in the Manège riding hall.",
     "claims": [
       {
         "id": "claim-tuileries-charge",
@@ -57,11 +63,11 @@
         "sourceIds": ["src-chatelet-jul1789"]
       },
       {
-        "id": "claim-tuileries-oct6",
-        "statement": "Louis XVI and the royal family took up residence in the Tuileries on October 6, 1789.",
-        "date": { "precision": "day", "start": "1789-10-06", "display": "6 October 1789" },
+        "id": "claim-tuileries-aug10",
+        "statement": "Insurrectionaries and fédérés stormed the Tuileries Palace on August 10, 1792, leading to the suspension of Louis XVI.",
+        "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
         "certainty": "documented",
-        "sourceIds": ["src-actes-commune"]
+        "sourceIds": ["src-aug10-1792", "src-doyle-oxford"]
       }
     ]
   },
@@ -69,6 +75,8 @@
     "id": "invalides",
     "name": "Hôtel des Invalides",
     "district": "Gros-Caillou (Left Bank)",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3127, 48.8566],
     "zoomHint": 13.6,
     "category": "Arsenal",
@@ -77,10 +85,10 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Invalides-paris.jpg",
       "caption": "Hôtel des Invalides and its royal dome, Paris (Wikimedia Commons)."
     },
-    "atmosphere": "A vast stone military hospital on the western Left Bank, suddenly swarmed at 7:00 AM on July 14 by thousands of citizens demanding weapons.",
+    "atmosphere": "A vast stone military hospital on the western Left Bank, suddenly swarmed on the morning of July 14, 1789 by thousands of citizens demanding weapons.",
     "significance": "Veterans’ hospital and royal arms depot on the Left Bank whose seizure armed the Parisian insurrection.",
     "events1789": [
-      "Morning of July 14: Thousands of Parisians storm the cellars and seize an estimated 28,000–32,000 muskets and several cannons, though gunpowder is scarce—sending the crowd east toward the Bastille."
+      "Morning of July 14, 1789: Thousands of Parisians storm the cellars and seize an estimated 28,000–32,000 muskets and several cannons, though gunpowder is scarce—sending the crowd east toward the Bastille."
     ],
     "deepContext": "Royal troops camped nearby on the Champ de Mars did not fire on the crowd—their commanders feared their own soldiers would refuse orders or defect. Without the Invalides muskets, the afternoon siege of the Bastille could not have happened.",
     "claims": [
@@ -98,6 +106,8 @@
     "id": "bastille",
     "name": "The Bastille",
     "district": "Faubourg Saint-Antoine",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3691, 48.8532],
     "zoomHint": 13.6,
     "category": "Fortress-Prison",
@@ -113,7 +123,7 @@
     "atmosphere": "Thick black-powder smoke, bells ringing across Saint-Antoine, and 24-meter limestone towers looming over crowded artisans’ workshops.",
     "significance": "Symbol of royal arbitrary arrest (lettres de cachet) and a strategic powder depot dominating eastern Paris.",
     "events1789": [
-      "July 14: Besieged by armed citizens and defected Gardes-Françaises; Governor de Launay surrenders in the late afternoon. Demolition begins almost immediately."
+      "July 14, 1789: Besieged by armed citizens and defected Gardes-Françaises; Governor de Launay surrenders in the late afternoon. Demolition begins almost immediately."
     ],
     "deepContext": "Inside, the garrison held 82 invalid soldiers and 32 Swiss guards, plus ~250 barrels of gunpowder. Contractor Pierre-François Palloy began dismantling the fortress on July 15, turning its stones into miniature Bastille souvenirs sold across France.",
     "claims": [
@@ -137,6 +147,8 @@
     "id": "hotel-de-ville",
     "name": "Hôtel de Ville",
     "district": "Place de Grève",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3522, 48.8566],
     "zoomHint": 13.6,
     "category": "Municipal Power",
@@ -146,13 +158,14 @@
       "caption": "Place de Grève and the Hôtel de Ville, painting by N.-J.-B. Raguenet, 18th c."
     },
     "atmosphere": "Overflowing corridors lit by tallow candles, shouted motions from the Electors’ hall, and thousands packed onto the cobbled Place de Grève outside.",
-    "significance": "Headquarters of Paris’s municipal government and the newly formed Commune and National Guard.",
+    "significance": "Headquarters of Paris’s municipal Commune from July 1789 and the insurrectionary Commune of August 10, 1792.",
     "events1789": [
-      "July 14: Provost Jacques de Flesselles is killed by the crowd; electors organize a permanent committee.",
-      "July 17: Louis XVI visits and accepts the red-and-blue Parisian cockade (soon combined with royal white).",
-      "October 5: Market women gather here demanding bread before setting off for Versailles."
+      "July 14, 1789: Provost Jacques de Flesselles is killed by the crowd; electors organize a permanent committee.",
+      "July 17, 1789: Louis XVI visits and accepts the red-and-blue Parisian cockade.",
+      "October 5, 1789: Market women gather here demanding bread before setting off for Versailles.",
+      "August 9–10, 1792: Section delegates form the Insurrectionary Commune here to direct the assault on the Tuileries."
     ],
-    "deepContext": "In a single week in July, the Hôtel de Ville transformed from a royal-appointed city hall into the seat of an autonomous revolutionary Commune.",
+    "deepContext": "Across 1789–1792, Hôtel de Ville repeatedly served as the counterweight to royal and legislative power at the Tuileries.",
     "claims": [
       {
         "id": "claim-hdv-commune",
@@ -167,6 +180,8 @@
     "id": "pont-neuf",
     "name": "Pont-Neuf",
     "district": "Île de la Cité",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3414, 48.857],
     "zoomHint": 13.6,
     "category": "Public Crossroads",
@@ -178,7 +193,7 @@
     "atmosphere": "A bottleneck of carriages, ballad singers, pamphlet sellers, and crowds halting riders to check if they wore patriotic cockades.",
     "significance": "Paris’s busiest bridge, linking Left and Right Banks—a constant stage for street criers, songs, and political confrontations.",
     "events1789": [
-      "July 12–13: Crowds force passersby to salute the bronze statue of Henri IV and wear patriotic cockades."
+      "July 12–13, 1789: Crowds force passersby to salute the bronze statue of Henri IV and wear patriotic cockades."
     ],
     "deepContext": "Because every major rumor crossed the Seine over the Pont-Neuf, contemporary diarists like Siméon-Prosper Hardy used the bridge as a barometer of Parisian public opinion.",
     "claims": [
@@ -195,6 +210,8 @@
     "id": "place-louis-xv",
     "name": "Place Louis XV",
     "district": "Western Approach",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3212, 48.8656],
     "zoomHint": 13.6,
     "category": "Civic Square",
@@ -204,11 +221,11 @@
       "caption": "Prince de Lambesc’s cavalry entering the Tuileries from Place Louis XV, July 12, 1789."
     },
     "atmosphere": "Wide open gravel flanked by royal colonnades and the equestrian statue of Louis XV—the exact spot where royal troops stood between Paris and Versailles.",
-    "significance": "Monumental square between the Tuileries and Champs-Élysées where royal troops confronted Parisian crowds in July 1789.",
+    "significance": "Monumental square between the Tuileries and Champs-Élysées where royal troops confronted Parisian crowds in July 1789; renamed Place de la Révolution in August 1792.",
     "events1789": [
-      "July 12: Cavalry skirmishes spill out of the Tuileries onto the square, fueling fears of a military siege of Paris."
+      "July 12, 1789: Cavalry skirmishes spill out of the Tuileries onto the square, fueling fears of a military siege of Paris."
     ],
-    "deepContext": "Three years later, the square would be renamed Place de la Révolution and become the site of the guillotine.",
+    "deepContext": "On August 11, 1792, following the fall of the monarchy, the equestrian statue of Louis XV was pulled down.",
     "claims": [
       {
         "id": "claim-placelouisxv-skirmish",
@@ -223,6 +240,8 @@
     "id": "les-halles",
     "name": "Les Halles",
     "district": "Saint-Eustache",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
     "coords": [2.3469, 48.862],
     "zoomHint": 13.6,
     "category": "Markets & Bread Crisis",
@@ -234,7 +253,7 @@
     "atmosphere": "Pre-dawn lines outside bakeries, angry arguments over flour sacks, and market women (Dames des Halles) policing grain prices.",
     "significance": "Paris’s central food market, where skyrocketing bread prices in 1789 turned daily survival into political fury.",
     "events1789": [
-      "October 5: Market women (Dames des Halles) lead the mobilization for bread that swells into the march on Versailles."
+      "October 5, 1789: Market women (Dames des Halles) lead the mobilization for bread that swells into the march on Versailles."
     ],
     "deepContext": "In 1789, bread made up roughly half of an urban worker’s diet. When a 4-pound loaf hit 14–15 sous, families faced starvation—making grain supply the single most explosive political issue in Paris.",
     "claims": [
@@ -248,9 +267,38 @@
     ]
   },
   {
+    "id": "champ-de-mars",
+    "name": "Champ de Mars",
+    "district": "Gros-Caillou (Left Bank)",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
+    "coords": [2.2986, 48.8556],
+    "zoomHint": 13.6,
+    "category": "Civic & Military Ground",
+    "theme": "power",
+    "atmosphere": "A vast military parade ground turned into a massive civic amphitheater for the Fête de la Fédération—and a year later, the site of deadly martial law.",
+    "significance": "Site of the Fête de la Fédération (July 14, 1790) and the Champ de Mars Massacre (July 17, 1791).",
+    "events1789": [
+      "July 14, 1790: Fête de la Fédération celebrates national unity one year after the Bastille.",
+      "July 17, 1791: National Guard fires on republican petitioners at the Altar of the Fatherland."
+    ],
+    "deepContext": "The contrast between July 14, 1790 (celebrating unity under a constitutional king) and July 17, 1791 (shooting republican petitioners after the Flight to Varennes) marks the fracture of the early Revolution.",
+    "claims": [
+      {
+        "id": "claim-champ-de-mars-events",
+        "statement": "Hosted both the Fête de la Fédération (July 14, 1790) and the Champ de Mars Massacre (July 17, 1791).",
+        "date": { "precision": "range", "start": "1790-07-14", "end": "1791-07-17", "display": "July 1790 – July 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-fete-federation-1790", "src-moniteur-1789"]
+      }
+    ]
+  },
+  {
     "id": "versailles",
     "name": "Château de Versailles",
     "district": "Royal Court (20 km SW of Paris)",
+    "scale": "versailles",
+    "geoPrecision": "exact_site",
     "coords": [2.1204, 48.8049],
     "zoomHint": 11.4,
     "category": "Seat of Monarchy & Assembly",
@@ -259,13 +307,13 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Versailles_Pierre-Denis_Martin.jpg",
       "caption": "Château de Versailles, painting by Pierre-Denis Martin, 18th century."
     },
-    "atmosphere": "Gilded royal salons insulated 20 km from Paris’s bread lines—until thousands of soaked Parisian women filled its marble courtyard on October 5.",
+    "atmosphere": "Gilded royal salons insulated 20 km from Paris’s bread lines—until thousands of soaked Parisian women filled its marble courtyard on October 5, 1789.",
     "significance": "Home to the royal court and the Estates-General / National Constituent Assembly until October 6, 1789.",
     "events1789": [
-      "May 5: Estates-General opens.",
-      "June 20: Tennis Court Oath nearby.",
-      "August 26: Declaration of the Rights of Man adopted.",
-      "October 5–6: Crowd arrives from Paris; the King agrees to relocate to the Tuileries."
+      "May 5, 1789: Estates-General opens.",
+      "August 4, 1789: Night of August 4 abolition of feudal privileges.",
+      "August 26, 1789: Declaration of the Rights of Man adopted.",
+      "October 5–6, 1789: Crowd arrives from Paris; the King agrees to relocate to the Tuileries."
     ],
     "deepContext": "The physical distance between Versailles and Paris shaped the entire first year of the Revolution: deputies debated constitutional theory in Versailles while Parisian crowds fought royal troops and bread shortages.",
     "claims": [
@@ -275,6 +323,240 @@
         "date": { "precision": "range", "start": "1789-05-05", "end": "1789-10-06", "display": "5 May – 6 October 1789" },
         "certainty": "documented",
         "sourceIds": ["src-archives-parlementaires-v8"]
+      }
+    ]
+  },
+  {
+    "id": "jeu-de-paume",
+    "name": "Salle du Jeu de Paume",
+    "district": "Versailles (Saint-Louis)",
+    "scale": "versailles",
+    "geoPrecision": "exact_site",
+    "coords": [2.1239, 48.8011],
+    "zoomHint": 13.5,
+    "category": "Assembly & Constitutional Site",
+    "theme": "power",
+    "atmosphere": "An unadorned indoor royal tennis court with tall galleries and bare wooden benches, crowded with damp deputies sheltering from rain on June 20, 1789.",
+    "significance": "Site of the Tennis Court Oath (June 20, 1789), where the National Assembly pledged not to dissolve until France had a constitution.",
+    "events1789": [
+      "June 20, 1789: Locked out of the Menus-Plaisirs hall, deputies gather here and swear the Tennis Court Oath."
+    ],
+    "deepContext": "Choosing a modest sports hall nearby turned a royal lockout into an enduring symbol of representative sovereignty.",
+    "claims": [
+      {
+        "id": "claim-jeudepaume-oath",
+        "statement": "Deputies swore the Tennis Court Oath inside the Jeu de Paume at Versailles on June 20, 1789.",
+        "date": { "precision": "day", "start": "1789-06-20", "display": "20 June 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-an"]
+      }
+    ]
+  },
+  {
+    "id": "varennes-en-argonne",
+    "name": "Varennes-en-Argonne",
+    "district": "Meuse (Eastern Border Route)",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [5.0353, 49.2275],
+    "zoomHint": 8.5,
+    "category": "Constitutional Crisis Site",
+    "theme": "power",
+    "atmosphere": "A small Argonne bridge town along the road toward royalist regiments at Montmédy, awakened around 11:00 PM on June 21, 1791 by church bells.",
+    "significance": "Where Louis XVI and the royal family were recognized, halted, and arrested on the night of June 21, 1791 during their flight from Paris.",
+    "events1789": [
+      "June 21, 1791: Postmaster Jean-Baptiste Drouet and local citizens block the bridge over the Aire and detain the royal carriage."
+    ],
+    "deepContext": "The capture at Varennes shattered the political fiction that Louis XVI was a willing constitutional monarch, igniting open republicanism in Paris.",
+    "claims": [
+      {
+        "id": "claim-varennes-capture",
+        "statement": "Louis XVI and the royal family were halted at Varennes-en-Argonne on the night of June 21, 1791.",
+        "date": { "precision": "day", "start": "1791-06-21", "display": "21 June 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-varennes-1791", "src-tackett-varennes"]
+      }
+    ]
+  },
+  {
+    "id": "nancy",
+    "name": "Nancy",
+    "district": "Meurthe (Lorraine)",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [6.1844, 48.6921],
+    "zoomHint": 8.0,
+    "category": "Military & Garrison Crisis",
+    "theme": "power",
+    "atmosphere": "An eastern frontier garrison city where soldiers' demands for withheld pay clashed with aristocratic officers in August 1790.",
+    "significance": "Site of the August 1790 Nancy Affair—a mutiny by three regiments suppressed with heavy bloodshed by General Bouillé under Assembly approval.",
+    "events1789": [
+      "August 31, 1790: Bouillé's forces crush the garrison mutiny; Swiss Châteauvieux soldiers are executed or sent to the galleys."
+    ],
+    "deepContext": "The Nancy Affair exposed the widening rift between moderate constitutionalists (including Lafayette, who praised Bouillé) and radical journalists like Marat.",
+    "claims": [
+      {
+        "id": "claim-nancy-affair",
+        "statement": "A military mutiny in Nancy was forcibly suppressed by General Bouillé on August 31, 1790.",
+        "date": { "precision": "day", "start": "1790-08-31", "display": "31 August 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-moniteur-1789", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "lyon",
+    "name": "Lyon",
+    "district": "Rhône-et-Loire (Departmental Capital)",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [4.8357, 45.764],
+    "zoomHint": 7.5,
+    "category": "Provincial & Economic Center",
+    "theme": "markets",
+    "atmosphere": "France's second-largest city and silk-weaving capital, strained by collapsing luxury demand, bread prices, and sharp municipal politics.",
+    "significance": "Major provincial metropolis reorganized into the Rhône-et-Loire department in 1790, experiencing intense conflicts between municipal moderates and radical clubs.",
+    "events1789": [
+      "1790: Integrated into the new departmental system (Rhône-et-Loire) replacing old provincial tax and judicial jurisdictions."
+    ],
+    "deepContext": "Lyon's economic dependence on luxury silk made it especially vulnerable to aristocratic emigration and wartime disruption by 1792.",
+    "claims": [
+      {
+        "id": "claim-lyon-dept",
+        "statement": "Lyon became the administrative center of the newly created Rhône-et-Loire department in early 1790.",
+        "date": { "precision": "month", "start": "1790-02", "display": "Early 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-decret-departements-1790", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "marseille",
+    "name": "Marseille",
+    "district": "Bouches-du-Rhône",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [5.3698, 43.2965],
+    "zoomHint": 7.5,
+    "category": "Provincial & Fédéré Hub",
+    "theme": "power",
+    "atmosphere": "A bustling Mediterranean port whose Jacobin club and municipal leaders dispatched armed citizen volunteers northward in the summer of 1792.",
+    "significance": "Stronghold of provincial radicalism; its 500 fédérés marched to Paris in July 1792 singing the Rhine army's war song—giving France 'La Marseillaise'—and fought at the Tuileries on August 10.",
+    "events1789": [
+      "July–August 1792: Marseille fédérés march to Paris and play a decisive role in the August 10 insurrection."
+    ],
+    "deepContext": "Provincial fédérés from Marseille and Brest proved that the August 10, 1792 revolution was not solely a Parisian affair.",
+    "claims": [
+      {
+        "id": "claim-marseille-federes",
+        "statement": "Armed fédérés from Marseille marched to Paris in July 1792 and participated in the August 10 assault on the Tuileries.",
+        "date": { "precision": "range", "start": "1792-07", "end": "1792-08-10", "display": "July–10 Aug 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-aug10-1792", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "bordeaux",
+    "name": "Bordeaux",
+    "district": "Gironde",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [-0.5792, 44.8378],
+    "zoomHint": 7.5,
+    "category": "Provincial & Commercial Port",
+    "theme": "markets",
+    "atmosphere": "Prosperous Atlantic port tied to colonial trade and wine exports, electing brilliant lawyers to the 1791 Legislative Assembly.",
+    "significance": "Capital of the Gironde department and political base of the Girondin deputies (Brissot's allies, Vergniaud, Guadet, Gensonné) who pushed for war in 1792.",
+    "events1789": [
+      "1791–1792: Deputies from Bordeaux and the Gironde lead the Legislative Assembly's push for war against Austria."
+    ],
+    "deepContext": "Bordeaux's deputies championed both commercial liberty and aggressive war against foreign courts—setting up their later clash with Parisian Montagnards.",
+    "claims": [
+      {
+        "id": "claim-bordeaux-girondins",
+        "statement": "Bordeaux and the Gironde department elected key spokesmen of the 1791–1792 Legislative Assembly.",
+        "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "1791–1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "nantes",
+    "name": "Nantes",
+    "district": "Loire-Inférieure",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [-1.5536, 47.2184],
+    "zoomHint": 7.5,
+    "category": "Provincial & Religious Tension",
+    "theme": "markets",
+    "atmosphere": "A patriotic Atlantic commercial city surrounded by rural Breton and Poitevin parishes increasingly alienated by the 1790 Civil Constitution of the Clergy.",
+    "significance": "Departmental center of Loire-Inférieure where urban revolutionary support collided with rural resistance to clerical oaths and conscription.",
+    "events1789": [
+      "1790–1791: High rates of clerical refusal of the Civil Constitution oath in western France deepen the divide between city and countryside."
+    ],
+    "deepContext": "This urban–rural religious split around Nantes laid the groundwork for the later Vendée uprising.",
+    "claims": [
+      {
+        "id": "claim-nantes-clergy",
+        "statement": "Western France around Loire-Inférieure experienced widespread clerical refusal of the 1790 Civil Constitution oath.",
+        "date": { "precision": "range", "start": "1790-11", "end": "1791", "display": "Late 1790–1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "avignon",
+    "name": "Avignon",
+    "district": "Comtat Venaissin (Annexed 1791)",
+    "scale": "national",
+    "geoPrecision": "city_center",
+    "coords": [4.8055, 43.9493],
+    "zoomHint": 7.5,
+    "category": "Territorial & Sovereignty Shift",
+    "theme": "power",
+    "atmosphere": "A historic papal enclave surrounded by French territory, torn by violent clashes between pro-French patriots and papal loyalists in 1790–1791.",
+    "significance": "Papal enclave incorporated into France on September 14, 1791 after local petitions and votes—an early test of national self-determination.",
+    "events1789": [
+      "September 14, 1791: National Constituent Assembly decrees the union of Avignon and Comtat Venaissin with France."
+    ],
+    "deepContext": "The annexation of Avignon alarmed European monarchs by asserting that popular consent could override dynastic and papal treaties.",
+    "claims": [
+      {
+        "id": "claim-avignon-union",
+        "statement": "The National Constituent Assembly decreed the annexation of Avignon and Comtat Venaissin on September 14, 1791.",
+        "date": { "precision": "day", "start": "1791-09-14", "display": "14 September 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "valmy",
+    "name": "Valmy",
+    "district": "Marne (Argonne Frontier)",
+    "scale": "national",
+    "geoPrecision": "exact_site",
+    "coords": [4.7731, 49.08],
+    "zoomHint": 8.5,
+    "category": "Military Turning Point",
+    "theme": "power",
+    "atmosphere": "Rain-soaked chalk ridges around a hilltop windmill in Champagne where French citizen-soldiers and line artillery stood firm under Prussian cannonade.",
+    "significance": "Site of the Battle of Valmy (September 20, 1792), where Generals Kellermann and Dumouriez halted the Prussian invasion—saving Paris and opening the way for the Republic's proclamation the next day.",
+    "events1789": [
+      "September 20, 1792: Artillery duel at Valmy forces the Duke of Brunswick to halt and withdraw."
+    ],
+    "deepContext": "Goethe, watching from the Prussian side, famously wrote later that a new era of world history had begun—though his memoir was published decades afterward.",
+    "claims": [
+      {
+        "id": "claim-valmy-battle",
+        "statement": "French forces under Kellermann and Dumouriez checked the Prussian advance at Valmy on September 20, 1792.",
+        "date": { "precision": "day", "start": "1792-09-20", "display": "20 September 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-valmy-1792", "src-doyle-oxford"]
       }
     ]
   }

@@ -663,5 +663,65 @@
         "sourceIds": ["src-chatelet-oct1789", "src-roudinesco-theroigne"]
       }
     ]
+  },
+  {
+    "id": "jacques-pierre-brissot",
+    "name": "Jacques-Pierre Brissot",
+    "dates": { "precision": "range", "start": "1754", "end": "1793", "display": "1754–1793" },
+    "role": "Journalist & Girondin Deputy",
+    "faction1789": "Patriot / Later Girondin Leader",
+    "bio": "Founder of Le Patriote français and a leading voice in the Legislative Assembly who championed revolutionary war against Austria in 1791–1792.",
+    "turningPoint1789": "Launched Le Patriote français in 1789 and later led the pro-war faction in the Legislative Assembly.",
+    "ideas": "Abolitionism, press freedom, revolutionary war to defend and spread liberty.",
+    "writings": "Le Patriote français (1789–1793).",
+    "relationships": "Rival of Robespierre over the 1792 war debate; ally of Roland and Vergniaud.",
+    "presences": [
+      {
+        "locationId": "tuileries",
+        "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "1791–1792" },
+        "roleAtLocation": "Represented Paris in the Legislative Assembly and National Convention near the Tuileries.",
+        "certainty": "documented",
+        "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford"]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-brissot-war",
+        "statement": "Led the campaign in the Legislative Assembly for war against Austria in April 1792.",
+        "date": { "precision": "day", "start": "1792-04-20", "display": "20 April 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "jean-baptiste-drouet",
+    "name": "Jean-Baptiste Drouet",
+    "dates": { "precision": "range", "start": "1763", "end": "1824", "display": "1763–1824" },
+    "role": "Postmaster of Sainte-Menehould",
+    "faction1789": "Provincial Patriot / Later Conventionnel",
+    "bio": "Provincial postmaster who recognized the disguised Louis XVI on the eastern road in June 1791 and rode ahead to alert municipal authorities at Varennes.",
+    "turningPoint1789": "Halted the royal family's escape at Varennes on the night of June 21, 1791, transforming national politics overnight.",
+    "ideas": "Civic vigilance, popular defense of the Revolution.",
+    "writings": "Testimony to the National Assembly (June 1791).",
+    "relationships": "Subsequently elected to the National Convention in 1792.",
+    "presences": [
+      {
+        "locationId": "varennes-en-argonne",
+        "date": { "precision": "range", "start": "1791-06-21", "end": "1791-06-22", "display": "21–22 June 1791" },
+        "roleAtLocation": "Intercepted the royal carriage at the bridge and inn of Varennes.",
+        "certainty": "documented",
+        "sourceIds": ["src-varennes-1791", "src-tackett-varennes"]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-drouet-varennes",
+        "statement": "Recognized Louis XVI on June 21, 1791 and alerted the municipality of Varennes to detain the royal party.",
+        "date": { "precision": "range", "start": "1791-06-21", "end": "1791-06-22", "display": "21–22 June 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-varennes-1791", "src-tackett-varennes"]
+      }
+    ]
   }
 ]
