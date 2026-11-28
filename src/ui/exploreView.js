@@ -22,7 +22,7 @@ export function renderExploreView({
   if (state.selectedFigureId) {
     const fig = figById.get(state.selectedFigureId);
     container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label} 1789</button>
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
       ${renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`)}
       <p class="dossier-kicker">Historical Figure · ${fig.dates}</p>
@@ -65,11 +65,13 @@ export function renderExploreView({
 
   if (state.selectedLocationId) {
     const loc = locById.get(state.selectedLocationId);
+    const scaleLabel = loc.scale === 'national' ? 'National France' : loc.scale === 'versailles' ? 'Versailles' : 'Paris';
+    const precisionLabel = loc.geoPrecision === 'city_center' ? 'City center' : 'Exact site';
     container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label} 1789</button>
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
       ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
-      <p class="dossier-kicker">${loc.category}</p>
+      <p class="dossier-kicker">${loc.category} · ${scaleLabel} (${precisionLabel})</p>
       <h2 class="dossier-title">${loc.name}</h2>
       <p class="dossier-subtitle">${loc.district}</p>
       <div class="badge-row">
@@ -79,7 +81,7 @@ export function renderExploreView({
       ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
       <div class="scene-callout">${loc.atmosphere}</div>
       <p class="dossier-body">${loc.significance}</p>
-      <p class="section-label">Events in 1789</p>
+      <p class="section-label">Key Events</p>
       <ul class="dossier-body">
         ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
       </ul>
@@ -106,8 +108,22 @@ export function renderExploreView({
     return;
   }
 
+  const associatedIds = (currentMoment.associatedFigureIds || []).filter(
+    (id) => !(currentMoment.activeFigureIds || []).includes(id)
+  );
+  const competingHtml = currentMoment.competingViews?.length
+    ? `
+      <details class="archival-details">
+        <summary>Competing Perspectives &amp; Tensions</summary>
+        <ul class="perspectives-list">
+          ${currentMoment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
+        </ul>
+      </details>
+    `
+    : '';
+
   container.innerHTML = `
-    <p class="dossier-kicker">${currentMoment.label}, 1789 · Turning Point</p>
+    <p class="dossier-kicker">${currentMoment.label} · Turning Point</p>
     <h2 class="dossier-title">${currentMoment.title}</h2>
     <p class="dossier-subtitle">Political climate: ${currentMoment.climate}</p>
     <div class="badge-row">
@@ -116,12 +132,7 @@ export function renderExploreView({
     ${currentMoment.certaintyNote ? `<p class="certainty-note">${currentMoment.certaintyNote}</p>` : ''}
     <div class="scene-callout">${currentMoment.scene}</div>
     <p class="dossier-body">${currentMoment.summary}</p>
-    <details class="archival-details">
-      <summary>Competing Perspectives &amp; Tensions</summary>
-      <ul class="perspectives-list">
-        ${currentMoment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
-      </ul>
-    </details>
+    ${competingHtml}
     <details class="archival-details">
       <summary>Deep Context &amp; Primary Sources</summary>
       <p>${currentMoment.deepContext}</p>
@@ -129,8 +140,9 @@ export function renderExploreView({
     </details>
     <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
     <div class="pill-list" id="moment-locations"></div>
-    <p class="section-label">Key Figures Present (${currentMoment.activeFigureIds.length})</p>
+    <p class="section-label">Direct Participants (${currentMoment.activeFigureIds.length})</p>
     <div id="moment-figures-slot"></div>
+    ${associatedIds.length ? `<p class="section-label" style="margin-top:0.85rem;">Associated Figures (${associatedIds.length})</p><div id="moment-associated-slot"></div>` : ''}
   `;
 
   const locList = container.querySelector('#moment-locations');
@@ -146,7 +158,18 @@ export function renderExploreView({
     );
   });
 
-  container.querySelector('#moment-figures-slot').appendChild(
-    createPortraitGrid(currentMoment.activeFigureIds, figById, null, onSelectFigure)
-  );
+  const figSlot = container.querySelector('#moment-figures-slot');
+  if (currentMoment.activeFigureIds.length === 0) {
+    figSlot.innerHTML = '<span class="dossier-subtitle">Collective / regional mobilization (no single named leader at site)</span>';
+  } else {
+    figSlot.appendChild(
+      createPortraitGrid(currentMoment.activeFigureIds, figById, null, onSelectFigure)
+    );
+  }
+  const assocSlot = container.querySelector('#moment-associated-slot');
+  if (assocSlot && associatedIds.length) {
+    assocSlot.appendChild(
+      createPortraitGrid(associatedIds, figById, null, onSelectFigure)
+    );
+  }
 }

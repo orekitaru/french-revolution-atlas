@@ -13,7 +13,7 @@
     <header class="atlas-header">
       <div class="brand">
         <span class="brand-kicker">Interactive Historical Atlas · Archive &amp; Documentary</span>
-        <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789</span></h1>
+        <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789–1792</span></h1>
       </div>
 
       <nav class="mode-tabs" role="tablist" aria-label="Atlas modes">
@@ -32,6 +32,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="toggle-scale" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+          France View
+        </button>
         <button type="button" id="toggle-quartiers" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
           1789 Quartiers
         </button>
@@ -81,16 +84,23 @@
       </aside>
     </main>
 
-    <footer class="timeline-bar" aria-label="1789 Chronology">
+    <footer class="timeline-bar" aria-label="1789–1792 Chronology">
       <div class="timeline-meta">
         <span id="timeline-date" class="timeline-date">May 5, 1789</span>
         <span id="timeline-climate" class="timeline-climate">Expectation &amp; Fiscal Crisis</span>
+        <div class="timeline-years" role="group" aria-label="Filter chronology by year">
+          <button type="button" class="year-pill" data-year="all" aria-pressed="true">All</button>
+          <button type="button" class="year-pill" data-year="1789" aria-pressed="false">1789</button>
+          <button type="button" class="year-pill" data-year="1790" aria-pressed="false">1790</button>
+          <button type="button" class="year-pill" data-year="1791" aria-pressed="false">1791</button>
+          <button type="button" class="year-pill" data-year="1792" aria-pressed="false">1792</button>
+        </div>
       </div>
 
       <div class="timeline-control">
-        <label for="moment-slider" class="sr-only">Select 1789 turning point</label>
-        <input type="range" id="moment-slider" min="0" max="5" step="1" value="0" aria-valuetext="May 5, 1789">
-        <div id="timeline-ticks" class="timeline-ticks" role="group" aria-label="1789 key dates"></div>
+        <label for="moment-slider" class="sr-only">Select historical turning point</label>
+        <input type="range" id="moment-slider" min="0" max="22" step="1" value="0" aria-valuetext="May 5, 1789">
+        <div id="timeline-ticks" class="timeline-ticks" role="group" aria-label="Key historical dates"></div>
       </div>
     </footer>
   </div>

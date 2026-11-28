@@ -72,8 +72,17 @@ export function createPortraitGrid(figureIds, figById, roleOverrides = null, onS
     card.type = 'button';
     card.className = 'portrait-card';
     const note = roleOverrides?.[id] || '';
+    const initials = fig.name
+      .split(/\s+/)
+      .filter((w) => w.length > 2 || w[0] === w[0].toUpperCase())
+      .slice(0, 3)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+    const mediaHtml = fig.image?.url
+      ? `<img class="portrait-card-img" src="${fig.image.url}" alt="Portrait of ${fig.name}" loading="lazy" onerror="this.style.display='none'">`
+      : `<div class="portrait-card-monogram" aria-hidden="true">${initials}</div>`;
     card.innerHTML = `
-      <img class="portrait-card-img" src="${fig.image?.url || ''}" alt="Portrait of ${fig.name}" loading="lazy" onerror="this.style.display='none'">
+      ${mediaHtml}
       <div class="portrait-card-body">
         <span class="portrait-card-name">${fig.name}</span>
         <span class="portrait-card-role">${fig.role}</span>

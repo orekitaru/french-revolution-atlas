@@ -23,6 +23,8 @@ import {
 const state = {
   mode: 'explore', // 'explore' | 'city' | 'ideas' | 'journey'
   momentIndex: 0,
+  yearFilter: 'all', // 'all' | '1789' | '1790' | '1791' | '1792'
+  viewScale: 'paris', // 'paris' | 'national'
   selectedLocationId: null,
   selectedFigureId: null,
   selectedIdeaId: atlasStore.ideas[0]?.id || null,
@@ -60,6 +62,8 @@ const timelineClimateEl = document.getElementById('timeline-climate');
 const ticksEl = document.getElementById('timeline-ticks');
 const cassiniBtn = document.getElementById('toggle-cassini');
 const quartiersBtn = document.getElementById('toggle-quartiers');
+const scaleBtn = document.getElementById('toggle-scale');
+const yearPills = [...document.querySelectorAll('.year-pill')];
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
 const landingOverlay = document.getElementById('landing-overlay');
@@ -249,26 +253,62 @@ if (dossierPanelEl) {
   );
 }
 
-// Timeline ticks
-MOMENTS_1789.forEach((m, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'tick-btn';
-  btn.textContent = m.label;
-  btn.addEventListener('click', () => setMoment(idx));
-  ticksEl.appendChild(btn);
-});
-
-function syncSlider() {
-  slider.value = String(state.momentIndex);
-  slider.style.setProperty('--attr-min', slider.min || '0');
-  slider.style.setProperty('--attr-max', slider.max || '5');
-  slider.style.setProperty('--control-value', slider.value);
-  const moment = MOMENTS_1789[state.momentIndex];
-  slider.setAttribute('aria-valuetext', `${moment.label}, 1789: ${moment.title}`);
+function getFilteredMoments() {
+  if (state.yearFilter === 'all') return MOMENTS_1789;
+  return MOMENTS_1789.filter((m) => m.year === state.yearFilter);
 }
 
-slider.addEventListener('input', () => setMoment(Number(slider.value)));
+function rebuildTicks() {
+  const filtered = getFilteredMoments();
+  ticksEl.innerHTML = '';
+  filtered.forEach((m) => {
+    const globalIdx = MOMENTS_1789.indexOf(m);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tick-btn';
+    btn.dataset.globalIdx = String(globalIdx);
+    btn.textContent = m.label;
+    btn.addEventListener('click', () => setMoment(globalIdx));
+    ticksEl.appendChild(btn);
+  });
+}
+
+rebuildTicks();
+
+function syncSlider() {
+  const filtered = getFilteredMoments();
+  const currentMoment = MOMENTS_1789[state.momentIndex];
+  const filteredIdx = Math.max(0, filtered.indexOf(currentMoment));
+  slider.min = '0';
+  slider.max = String(Math.max(0, filtered.length - 1));
+  slider.value = String(filteredIdx);
+  slider.style.setProperty('--attr-min', slider.min);
+  slider.style.setProperty('--attr-max', slider.max);
+  slider.style.setProperty('--control-value', slider.value);
+  slider.setAttribute('aria-valuetext', `${currentMoment.label}: ${currentMoment.title}`);
+}
+
+slider.addEventListener('input', () => {
+  const filtered = getFilteredMoments();
+  const target = filtered[Number(slider.value)];
+  if (target) {
+    setMoment(MOMENTS_1789.indexOf(target));
+  }
+});
+
+yearPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    state.yearFilter = pill.dataset.year || 'all';
+    yearPills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+    const filtered = getFilteredMoments();
+    rebuildTicks();
+    if (filtered.length > 0 && !filtered.includes(MOMENTS_1789[state.momentIndex])) {
+      setMoment(MOMENTS_1789.indexOf(filtered[0]));
+    } else {
+      render();
+    }
+  });
+});
 
 function setMoment(idx) {
   pausePlayback();
@@ -318,6 +358,13 @@ quartiersBtn.addEventListener('click', () => {
   atlasMap.toggleQuartiers(state.quartiersVisible);
 });
 
+scaleBtn?.addEventListener('click', () => {
+  state.viewScale = state.viewScale === 'paris' ? 'national' : 'paris';
+  scaleBtn.setAttribute('aria-pressed', String(state.viewScale === 'national'));
+  scaleBtn.textContent = state.viewScale === 'national' ? 'Paris View' : 'France View';
+  atlasMap.setViewScale(state.viewScale);
+});
+
 function handlePortraitSelect(figId) {
   pausePlayback();
   state.selectedFigureId = figId;
@@ -334,12 +381,12 @@ function handleLocationSelect(loc) {
 
 function render() {
   const moment = MOMENTS_1789[state.momentIndex];
-  timelineDateEl.textContent = `${moment.label}, 1789`;
+  timelineDateEl.textContent = moment.label;
   timelineClimateEl.textContent = moment.climate;
   syncSlider();
 
-  [...ticksEl.children].forEach((btn, idx) => {
-    if (idx === state.momentIndex) {
+  [...ticksEl.children].forEach((btn) => {
+    if (Number(btn.dataset.globalIdx) === state.momentIndex) {
       btn.setAttribute('aria-current', 'step');
     } else {
       btn.removeAttribute('aria-current');

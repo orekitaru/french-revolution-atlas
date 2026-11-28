@@ -169,10 +169,11 @@ body {
   color: var(--ink-secondary);
 }
 
-.atlas-btn-ghost[aria-pressed="true"] {
+.atlas-btn-ghost[aria-pressed="true"],
+.atlas-btn-ghost[aria-pressed="true"]:hover {
   background: var(--prussian);
   border-color: var(--prussian);
-  color: #fff;
+  color: #fbf7ee;
 }
 
 .atlas-btn-primary {
@@ -521,6 +522,25 @@ body {
   display: block;
   border-bottom: 1px solid var(--parchment-border);
   background: var(--parchment-bg);
+}
+
+.portrait-card-monogram {
+  width: 100%;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--parchment-border);
+  background: linear-gradient(135deg, #efe4cd, #e1d1b0);
+  color: var(--prussian);
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.is-national-zoom .atlas-marker[data-scale="paris"]:not(.is-selected):not(.is-active) .atlas-marker-label,
+.is-national-zoom .atlas-marker[data-scale="versailles"]:not(.is-selected):not(.is-active) .atlas-marker-label {
+  display: none;
 }
 
 .portrait-card-body {
@@ -941,6 +961,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 /* Native Range Slider per modern-web-guidance */
@@ -1025,17 +1047,46 @@ input[type="range"]:focus-visible {
   outline-offset: 4px;
 }
 
-.timeline-ticks {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+.timeline-years {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
+  margin-top: 0.3rem;
+}
+
+.year-pill {
+  appearance: none;
+  background: var(--parchment-surface);
+  border: 1px solid var(--parchment-border);
+  border-radius: var(--radius-sm);
+  padding: 0.12rem 0.42rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.year-pill[aria-pressed="true"] {
+  background: var(--carmine);
+  border-color: var(--carmine);
+  color: #fbf7ee;
+}
+
+.timeline-ticks {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 0.15rem;
 }
 
 .tick-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   appearance: none;
   background: transparent;
   border: 0;
-  padding: 0.15rem 0.2rem;
+  padding: 0.15rem 0.4rem;
   font-size: 0.74rem;
   color: var(--ink-muted);
   cursor: pointer;

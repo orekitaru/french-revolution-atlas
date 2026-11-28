@@ -5,7 +5,9 @@ import {
   TOLLGATES_BURNED_1789,
   TOLLGATES_BURNED_DATE_RANGE,
   ROYAL_TROOP_CAMPS_1789,
-  ROYAL_TROOPS_DATE_RANGE
+  ROYAL_TROOPS_DATE_RANGE,
+  GREAT_FEAR_REGIONS_1789,
+  GREAT_FEAR_DATE_RANGE
 } from '../data/atlasLayers1789.js';
 
 function isIsoDateInRange(isoDate, range) {
@@ -64,7 +66,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     container: containerId,
     center: [2.339, 48.858],
     zoom: 12.6,
-    minZoom: 10.2,
+    minZoom: 4.5,
     maxZoom: 16,
     attributionControl: true,
     style: {
@@ -219,6 +221,30 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       }
     });
 
+    // Great Fear Regional Panics (July 20 - Aug 6 1789)
+    map.addSource('great-fear-regions', { type: 'geojson', data: GREAT_FEAR_REGIONS_1789 });
+    map.addLayer({
+      id: 'great-fear-fill',
+      type: 'fill',
+      source: 'great-fear-regions',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': '#b84a27',
+        'fill-opacity': 0.16
+      }
+    });
+    map.addLayer({
+      id: 'great-fear-line',
+      type: 'line',
+      source: 'great-fear-regions',
+      layout: { visibility: 'none' },
+      paint: {
+        'line-color': '#962b2b',
+        'line-width': 1.8,
+        'line-dasharray': [3, 2]
+      }
+    });
+
     // Seine River
     map.addSource('seine-river', { type: 'geojson', data: SEINE_GEOJSON });
     map.addLayer({
@@ -296,6 +322,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'atlas-marker';
+      el.dataset.scale = loc.scale || 'paris';
       el.setAttribute('aria-label', `${loc.name} (${loc.category})`);
       if (loc.image?.url) {
         el.style.backgroundImage = `url("${loc.image.url}")`;
@@ -321,6 +348,12 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
 
     updateTemporalContext(pendingIsoDate);
+
+    const syncZoomClass = () => {
+      map.getContainer().classList.toggle('is-national-zoom', map.getZoom() < 8.5);
+    };
+    syncZoomClass();
+    map.on('zoomend', syncZoomClass);
 
     // Clickable historical popups for Quartiers, Burned Tollgates, and Royal Troop Camps
     const infoPopup = new Popup({ closeButton: true, closeOnClick: true, maxWidth: '280px' });
@@ -353,6 +386,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     bindPopupLayer('paris-quartiers-fill', '<span class="atlas-popup-kicker">1789 Quartier</span>');
     bindPopupLayer('tollgates-burned-pts', '<span class="atlas-popup-kicker">July 12–13 · Burned Tollgate</span>');
     bindPopupLayer('royal-troops-pts', '<span class="atlas-popup-kicker">June–July 1789 · Royal Camp</span>');
+    bindPopupLayer('great-fear-fill', '<span class="atlas-popup-kicker">July–Aug 1789 · La Grande Peur</span>');
   });
 
   function updateHighlights({ activeLocationIds = [], selectedLocationId = null }) {
@@ -404,6 +438,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
 
     const tollgatesBurned = isIsoDateInRange(isoDate, TOLLGATES_BURNED_DATE_RANGE);
     const troopsSurrounding = isIsoDateInRange(isoDate, ROYAL_TROOPS_DATE_RANGE);
+    const greatFearActive = isIsoDateInRange(isoDate, GREAT_FEAR_DATE_RANGE);
 
     if (map.getLayer('paris-wall-line')) {
       map.setPaintProperty('paris-wall-line', 'line-color', tollgatesBurned ? '#962b2b' : '#8b775b');
@@ -414,6 +449,19 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
     if (map.getLayer('royal-troops-pts')) {
       map.setLayoutProperty('royal-troops-pts', 'visibility', troopsSurrounding ? 'visible' : 'none');
+    }
+    for (const id of ['great-fear-fill', 'great-fear-line']) {
+      if (map.getLayer(id)) {
+        map.setLayoutProperty(id, 'visibility', greatFearActive ? 'visible' : 'none');
+      }
+    }
+  }
+
+  function setViewScale(scale) {
+    if (scale === 'national') {
+      map.flyTo({ center: [2.4, 46.6], zoom: 5.4, duration: 900, essential: true });
+    } else {
+      map.flyTo({ center: [2.339, 48.858], zoom: 12.6, duration: 900, essential: true });
     }
   }
 
@@ -461,6 +509,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     setJourneySegments,
     setTravelerPosition,
     updateTemporalContext,
+    setViewScale,
     toggleQuartiers,
     focusLocation,
     easeToPoint,

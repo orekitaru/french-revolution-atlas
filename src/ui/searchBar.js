@@ -36,7 +36,7 @@ export function initSearchBar({
     });
     moments.forEach((m, idx) => {
       if (`${m.label} ${m.title} ${m.climate}`.toLowerCase().includes(q)) {
-        matches.push({ kind: '1789 Event', label: `${m.label}: ${m.title}`, action: () => onSelectMoment(idx) });
+        matches.push({ kind: 'Historical Event', label: `${m.label}: ${m.title}`, action: () => onSelectMoment(idx) });
       }
     });
     (ideas || []).forEach((idea) => {

@@ -19,10 +19,10 @@ export function renderIdeasView({
   const sources = hydrateSources(idea.sourceIds || []);
 
   container.innerHTML = `
-    <p class="dossier-kicker">Political Thought &amp; Debates · 1789</p>
+    <p class="dossier-kicker">Political Thought &amp; Debates · 1789–1792</p>
     <h2 class="dossier-title">Ideas &amp; Movements</h2>
-    <p class="dossier-subtitle">Select an idea to trace its supporters, opponents, events, and geography in 1789.</p>
-    <div class="city-filters" role="group" aria-label="1789 Ideas">
+    <p class="dossier-subtitle">Select an idea to trace its supporters, opponents, events, and geography across 1789–1792.</p>
+    <div class="city-filters" role="group" aria-label="Revolutionary Ideas">
       ${ideas
         .map(
           (item) =>
