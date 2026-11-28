@@ -1,0 +1,22 @@
+{
+  "title": "Paris in 1789: A City Remaking Itself",
+  "summary": "In the spring and summer of 1789, Paris had an estimated 600,000–650,000 inhabitants. Royal censorship collapsed, 60 electoral districts became neighborhood democracies, and bread prices consumed half a laborer’s daily wage.",
+  "pillars": [
+    {
+      "label": "60 Electoral Districts",
+      "detail": "Created in April 1789 to elect Estates-General deputies, they stayed permanently in session as local revolutionary assemblies."
+    },
+    {
+      "label": "The Bread Crisis",
+      "detail": "After severe 1788 hailstorms and winter frost, a 4-pound loaf rose to 14–15 sous—nearly half a skilled worker’s daily pay."
+    },
+    {
+      "label": "Explosion of Print",
+      "detail": "More than 150 new newspapers and hundreds of pamphlets appeared in 1789, turning cafés and bridges into debate halls."
+    },
+    {
+      "label": "Citizen Militia",
+      "detail": "Formed in mid-July as the Parisian National Guard under Lafayette, wearing the new red, white, and blue cockade."
+    }
+  ]
+}

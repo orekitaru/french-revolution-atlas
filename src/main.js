@@ -6,7 +6,7 @@ import {
   FIGURES,
   JOURNEYS,
   CITY_CONTEXT_1789
-} from './data/paris1789.js';
+} from './data/atlasStore.js';
 import { createAtlasMap } from './map/atlasMap.js';
 import { mountBastille3D } from './components/bastille3d.js';
 

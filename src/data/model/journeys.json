@@ -1,41 +1,224 @@
 [
   {
-    "id": "sample-spark-slice",
-    "title": "The Spark of July 12–14 (Model Sample)",
+    "id": "spark-of-july",
+    "title": "The Spark of July 12–14, 1789",
+    "subtitle": "How rumors, bread prices, and street oratory turned into an armed uprising.",
+    "durationLabel": "5 stops · July 12–14, 1789",
     "stops": [
       {
         "step": 1,
         "eventId": "jul-12",
         "locationId": "palais-royal",
-        "figureIds": ["camille-desmoulins"],
+        "figureIds": ["camille-desmoulins", "jacques-necker", "georges-danton", "theroigne-de-mericourt"],
         "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
         "headline": "“To arms!” outside Café de Foy",
-        "narrative": "Camille Desmoulins rallies crowds at the Palais-Royal after word arrives of Jacques Necker's dismissal.",
-        "readingTimeSec": 12,
+        "scene": "Sweltering Sunday heat. Under the stone arcades of the Palais-Royal, crowds pack the garden as word arrives that Louis XVI has dismissed Finance Minister Jacques Necker.",
+        "narrative": "Camille Desmoulins climbs onto a café table outside Café de Foy, pistol in hand, warning that foreign regiments ringing Paris will stage a “Saint Bartholomew’s Day of patriots.” He plucks a green chestnut leaf as a rallying cockade.",
+        "whyItMattered": "The Palais-Royal’s legal immunity from royal police made it the only space in central Paris where an open call to insurrection could spread unchecked.",
+        "competingViews": "While Desmoulins saw immediate insurrection as the only survival path, district leaders like Danton worked to channel street anger into organized neighborhood patrols.",
+        "deepContext": "Within two hours, crowds shut down Paris’s theaters in mourning and paraded wax busts of Necker and the Duc d’Orléans toward the western squares.",
+        "readingTimeSec": 26,
+        "certainty": "corroborated",
+        "uncertaintyNote": "Desmoulins’s speech is corroborated by witnesses; the exact time (~3:30 PM) is an estimate.",
         "route": {
           "waypoints": [[2.3376, 48.8649]],
           "certainty": "documented",
           "note": "Documented starting point at Café de Foy."
         },
-        "certainty": "corroborated",
-        "sourceIds": ["src-desmoulins-correspondance", "src-chatelet-jul1789"]
+        "quote": "“Citizens, there is not a moment to lose! Necker’s dismissal is the tocsin for a Saint Bartholomew’s Day of patriots!”",
+        "sourceIds": ["src-desmoulins-france-libre", "src-desmoulins-correspondance", "src-chatelet-jul1789"]
       },
       {
         "step": 2,
+        "eventId": "jul-12",
+        "locationId": "tuileries",
+        "figureIds": ["camille-desmoulins", "louis-xvi"],
+        "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, Evening" },
+        "headline": "Cavalry charge in the Tuileries",
+        "scene": "Dusk over the Tuileries terrace. Demonstrators carrying busts of Necker clash with stone-throwing youths and royal dragoons.",
+        "narrative": "Prince de Lambesc leads his Royal-Allemand cavalry into the Tuileries Garden to clear the crowd. Sabers flash near the swing-bridge; an elderly onlooker is injured, and panic races through the city.",
+        "whyItMattered": "Seeing foreign cavalry charge unarmed citizens convinced Parisians that the Crown was preparing to crush the capital by force—prompting French royal guards (Gardes-Françaises) to defect to the people.",
+        "competingViews": "Lambesc testified he only intended to disperse rioters without firing; Parisians experienced it as an unprovoked military attack on civilians.",
+        "deepContext": "That night, crowds burned roughly 40 of Paris’s 54 customs tollgates around the city wall, destroying royal tax records and seizing flour.",
+        "readingTimeSec": 25,
+        "certainty": "corroborated",
+        "uncertaintyNote": "The cavalry charge is corroborated by multiple witnesses; casualties and exact crowd numbers remain estimates.",
+        "route": {
+          "waypoints": [[2.3376, 48.8649], [2.3338, 48.8665], [2.3292, 48.8668], [2.3275, 48.8635]],
+          "certainty": "estimate",
+          "note": "Estimated corridor via Rue Saint-Honoré; individual crowd paths varied."
+        },
+        "quote": "“At the sight of the sabers, the whole city cried out that Paris was being put to the sword.”",
+        "sourceIds": ["src-chatelet-jul1789"]
+      },
+      {
+        "step": 3,
+        "eventId": "jul-14",
+        "locationId": "invalides",
+        "figureIds": ["stanislas-maillard", "jacques-de-flesselles"],
+        "date": { "precision": "approximate", "start": "1789-07-14", "display": "July 14, Morning" },
+        "headline": "Seizing ~30,000 muskets at the Invalides",
+        "scene": "7:00 AM on the Left Bank. Thousands of artisans, clerks, and defected soldiers surge across the Seine toward the royal arsenal.",
+        "narrative": "Governor Sombreuil tries to stall, but the crowd climbs the railings and empties the underground cellars—carrying off an estimated 28,000–32,000 muskets and several cannons. Yet they find almost no gunpowder.",
+        "whyItMattered": "Muskets without powder were useless. Rumors immediately spread that royal officials had moved 250 barrels of gunpowder inside the Bastille fortress on the opposite side of Paris.",
+        "competingViews": "Royal regiments camped nearby on the Champ de Mars stood idle because their officers feared mutiny if they ordered them to fire on Parisians.",
+        "deepContext": "Meanwhile, at Hôtel de Ville, Provost de Flesselles stalled delegates demanding powder, deepening suspicions of treachery.",
+        "readingTimeSec": 24,
+        "certainty": "estimate",
+        "uncertaintyNote": "The morning raid is documented; musket counts (~30,000) are estimates from post-raid inventories.",
+        "route": {
+          "waypoints": [[2.3275, 48.8635], [2.3295, 48.8598], [2.321, 48.8595], [2.3127, 48.8566]],
+          "certainty": "unknown",
+          "note": "Exact street routes across the Seine varied across multiple crowd columns (unrecorded)."
+        },
+        "quote": "“We have arms, but we need powder—to the Bastille!”",
+        "sourceIds": ["src-sombreuil-report", "src-proces-verbal-electeurs"]
+      },
+      {
+        "step": 4,
         "eventId": "jul-14",
         "locationId": "bastille",
-        "figureIds": ["marquis-de-launay", "stanislas-maillard"],
+        "figureIds": ["marquis-de-launay", "stanislas-maillard", "camille-desmoulins", "theroigne-de-mericourt"],
         "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, Afternoon" },
         "headline": "Fall of the Bastille",
-        "narrative": "Armed citizens and defected Gardes-Françaises force Governor de Launay to surrender the fortress.",
-        "readingTimeSec": 15,
+        "scene": "Smoke and gunfire echo through the Faubourg Saint-Antoine. Nearly 100 attackers lie dead or wounded in the outer courtyard.",
+        "narrative": "Defected Gardes-Françaises haul five cannons into the forecourt and aim directly at the main drawbridge. Out of food and facing mutiny inside his own garrison, Governor de Launay surrenders around 5:00 PM; Stanislas Maillard crosses a narrow plank over the moat to take his terms.",
+        "whyItMattered": "Militarily modest, the Bastille’s fall broke royal authority in the capital and forced Louis XVI to recall Necker and withdraw his troops.",
+        "competingViews": "De Launay threatened to ignite the powder magazine rather than surrender, but his own invalid soldiers stopped him—hoping surrender would spare their lives.",
+        "deepContext": "Though only 7 prisoners were inside, the fortress had come to symbolize arbitrary royal power. Demolition began the very next morning.",
+        "readingTimeSec": 28,
+        "certainty": "disputed",
+        "uncertaintyNote": "The surrender is documented; who fired first and the famous La Rochefoucauld-Liancourt quote (“No, Sire, it is a revolution”) are attributed/disputed.",
         "route": {
-          "waypoints": [[2.3376, 48.8649], [2.3522, 48.8566], [2.3691, 48.8532]],
+          "waypoints": [[2.3127, 48.8566], [2.3245, 48.8592], [2.3414, 48.857], [2.3522, 48.8566], [2.361, 48.8552], [2.3691, 48.8532]],
           "certainty": "estimate",
-          "note": "Approximate eastbound movement; multiple crowd columns used different streets."
+          "note": "Estimated eastbound movement along the Seine and Rue Saint-Antoine."
         },
-        "certainty": "documented",
+        "quote": "“Is it a revolt?” — “No, Sire, it is a revolution.” (Attributed exchange, Duc de La Rochefoucauld-Liancourt)",
         "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
+      },
+      {
+        "step": 5,
+        "eventId": "jul-14",
+        "locationId": "hotel-de-ville",
+        "figureIds": ["jacques-de-flesselles", "jean-sylvain-bailly", "marquis-de-lafayette", "louis-xvi", "georges-danton"],
+        "date": { "precision": "range", "start": "1789-07-14", "end": "1789-07-17", "display": "July 14–17, 1789" },
+        "headline": "A new municipal power at Hôtel de Ville",
+        "scene": "Place de Grève is packed shoulder to shoulder. Both Governor de Launay and Provost de Flesselles are killed amid the fury of the crowd.",
+        "narrative": "Within 24 hours, Paris’s electors form an autonomous Commune, elect astronomer Jean-Sylvain Bailly as Mayor, and name Lafayette commander of the National Guard. On July 17, Louis XVI travels from Versailles to accept the tricolor cockade on the city hall balcony.",
+        "whyItMattered": "Executive power had physically shifted from the royal court at Versailles to Paris’s streets and municipal hall.",
+        "competingViews": "Bailly and Lafayette sought to restore legal order immediately; radical districts like Danton’s Cordeliers insisted that armed citizens remain vigilant.",
+        "deepContext": "Many conservative nobles—including the King’s brother, the Comte d’Artois—fled France that same week, becoming the first émigrés.",
+        "readingTimeSec": 26,
+        "certainty": "documented",
+        "uncertaintyNote": "Commune formation, Bailly/Lafayette appointments, and Louis XVI’s July 17 visit are documented.",
+        "route": {
+          "waypoints": [[2.3691, 48.8532], [2.3615, 48.8554], [2.3522, 48.8566]],
+          "certainty": "documented",
+          "note": "Documented march via Rue Saint-Antoine to Place de Grève."
+        },
+        "quote": "“The King has come to place himself in the midst of his people.”",
+        "sourceIds": ["src-bailly-memoires", "src-actes-commune"]
+      }
+    ]
+  },
+  {
+    "id": "march-to-versailles",
+    "title": "The Women’s March (Oct 5–6, 1789)",
+    "subtitle": "How bread shortages and market women brought the monarchy back to Paris.",
+    "durationLabel": "4 stops · October 5–6, 1789",
+    "stops": [
+      {
+        "step": 1,
+        "eventId": "oct-05",
+        "locationId": "les-halles",
+        "figureIds": ["stanislas-maillard", "jean-paul-marat", "theroigne-de-mericourt"],
+        "date": { "precision": "day", "start": "1789-10-05", "display": "October 5, Morning" },
+        "headline": "Bread crisis erupts in the markets",
+        "scene": "Cold dawn rain over Les Halles. Women waiting in hours-long bakery lines hear rumors that royalist officers at Versailles trampled the tricolor cockade.",
+        "narrative": "Market women (Dames des Halles) and working women from the eastern faubourgs beat drums, shut down shops, and rally thousands toward city hall demanding bread.",
+        "whyItMattered": "Economic survival and political suspicion fused: Parisians believed grain was being hoarded at court to starve the Revolution into submission.",
+        "competingViews": "Radical journalists like Marat blamed ministerial sabotage; municipal officials blamed transport bottlenecks despite a good summer harvest.",
+        "deepContext": "A 4-pound loaf cost roughly half a laborer’s daily wage—leaving families with no margin for error.",
+        "readingTimeSec": 22,
+        "certainty": "corroborated",
+        "uncertaintyNote": "Market mobilization is corroborated; the October 1 banquet cockade rumor remains disputed among historians.",
+        "route": {
+          "waypoints": [[2.3469, 48.862]],
+          "certainty": "documented",
+          "note": "Documented gathering from Les Halles & Faubourg Saint-Antoine."
+        },
+        "quote": "“When we have bread, we will listen to your speeches!”",
+        "sourceIds": ["src-chatelet-oct1789"]
+      },
+      {
+        "step": 2,
+        "eventId": "oct-05",
+        "locationId": "hotel-de-ville",
+        "figureIds": ["stanislas-maillard", "marquis-de-lafayette", "jean-sylvain-bailly"],
+        "date": { "precision": "day", "start": "1789-10-05", "display": "October 5, Midday" },
+        "headline": "Confrontation at Hôtel de Ville",
+        "scene": "Women force open the doors of Hôtel de Ville, seizing pikes, muskets, and two brass cannons.",
+        "narrative": "Bastille veteran Stanislas Maillard persuades the crowd not to burn municipal records and leads an estimated 6,000–7,000 women westward toward Versailles. Hours later, Lafayette’s ~15,000 National Guardsmen demand to follow—forcing Lafayette to ride after them.",
+        "whyItMattered": "Even the new citizen militia could not resist the crowd’s momentum; Lafayette had to lead them or lose command of Paris.",
+        "competingViews": "Lafayette argued for patience and lawful petitions; his soldiers told him bluntly that if he refused to march, they would march without him.",
+        "deepContext": "Rain fell steadily throughout the 20-kilometer trek, turning the road through Sèvres into mud.",
+        "readingTimeSec": 24,
+        "certainty": "estimate",
+        "uncertaintyNote": "Events at Hôtel de Ville are documented; crowd estimates (6,000–7,000 women; ~15,000 Guardsmen) vary.",
+        "route": {
+          "waypoints": [[2.3469, 48.862], [2.3485, 48.8585], [2.3522, 48.8566]],
+          "certainty": "documented",
+          "note": "Documented departure from Place de Grève westward along the Seine."
+        },
+        "quote": "“To Versailles! Let us fetch the baker, the baker’s wife, and the baker’s little boy!”",
+        "sourceIds": ["src-moniteur-1789", "src-chatelet-oct1789"]
+      },
+      {
+        "step": 3,
+        "eventId": "oct-05",
+        "locationId": "versailles",
+        "figureIds": ["louis-xvi", "marquis-de-lafayette", "stanislas-maillard", "maximilien-robespierre", "theroigne-de-mericourt"],
+        "date": { "precision": "range", "start": "1789-10-05", "end": "1789-10-06", "display": "October 5–6" },
+        "headline": "Siege of the Château de Versailles",
+        "scene": "Mud-splattered and soaked, thousands camp outside the gilded gates of Versailles overnight.",
+        "narrative": "Maillard addresses the National Assembly demanding bread and grain decrees; Louis XVI meets a delegation of women and promises flour. At dawn on October 6, a clash at the palace gates leaves two bodyguards dead before Lafayette’s Guard clears the courtyard and the King agrees to move to Paris.",
+        "whyItMattered": "The King lost the physical insulation of Versailles; both the Crown and the National Assembly would now work under the direct gaze of Parisian crowds.",
+        "competingViews": "Conservative deputies saw mob intimidation; radical deputies like Robespierre welcomed popular pressure forcing the King to ratify the Rights of Man.",
+        "deepContext": "The National Assembly voted that day that it was “inseparable from the person of the King,” moving its own sessions to Paris.",
+        "readingTimeSec": 26,
+        "certainty": "documented",
+        "uncertaintyNote": "Assembly addresses and the King’s agreement to relocate are documented; how the dawn gate breach began is disputed.",
+        "route": {
+          "waypoints": [[2.3522, 48.8566], [2.337, 48.8585], [2.3212, 48.8656], [2.299, 48.862], [2.265, 48.842], [2.221, 48.824], [2.175, 48.814], [2.1204, 48.8049]],
+          "certainty": "estimate",
+          "note": "Estimated march corridor via Sèvres road (20 km) to Versailles."
+        },
+        "quote": "“My friends, I will go to Paris with my wife and my children.”",
+        "sourceIds": ["src-archives-parlementaires-v8"]
+      },
+      {
+        "step": 4,
+        "eventId": "oct-05",
+        "locationId": "tuileries",
+        "figureIds": ["louis-xvi", "marquis-de-lafayette", "jean-sylvain-bailly"],
+        "date": { "precision": "day", "start": "1789-10-06", "display": "October 6, Evening" },
+        "headline": "The Royal Family enters the Tuileries",
+        "scene": "A miles-long procession of market women, National Guardsmen, royal carriages, and flour wagons winds into Paris by torchlight.",
+        "narrative": "Mayor Bailly welcomes the royal family at the city gates, and Louis XVI is installed in the long-neglected Tuileries Palace under National Guard watch.",
+        "whyItMattered": "From October 1789 onward, Paris—not Versailles—was unmistakably the political capital of Revolutionary France.",
+        "competingViews": "Moderates hoped the King’s presence in Paris would calm bread panic and stabilize constitutional monarchy; radicals saw a captive court.",
+        "deepContext": "Soon after, the Jacobin Club—originally Breton deputies at Versailles—rented a former monastery just north of the Tuileries, anchoring Paris’s political life.",
+        "readingTimeSec": 22,
+        "certainty": "documented",
+        "uncertaintyNote": "The royal convoy’s arrival in Paris on October 6, 1789 is documented in municipal records.",
+        "route": {
+          "waypoints": [[2.1204, 48.8049], [2.175, 48.814], [2.221, 48.824], [2.265, 48.842], [2.299, 48.862], [2.3212, 48.8656], [2.3275, 48.8635]],
+          "certainty": "documented",
+          "note": "Documented return convoy to the Tuileries."
+        },
+        "quote": "“Everything is settled; the King is now in Paris.”",
+        "sourceIds": ["src-actes-commune"]
       }
     ]
   }
