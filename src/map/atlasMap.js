@@ -1,4 +1,4 @@
-import * as maplibregl from 'maplibre-gl';
+import { Map as MapLibreMap, NavigationControl, Marker, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 // Approximate 1789 Seine River path through Paris & western bend toward Sèvres
@@ -46,7 +46,7 @@ const PARIS_WALL_1789_GEOJSON = {
 };
 
 export function createAtlasMap({ containerId, locations, onSelectLocation }) {
-  const map = new maplibregl.Map({
+  const map = new MapLibreMap({
     container: containerId,
     center: [2.339, 48.858],
     zoom: 12.6,
@@ -103,7 +103,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     }
   });
 
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+  map.addControl(new NavigationControl({ showCompass: false }), 'top-left');
 
   const markers = new Map();
 
@@ -179,7 +179,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
         onSelectLocation(loc.id);
       });
 
-      const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+      const marker = new Marker({ element: el, anchor: 'center' })
         .setLngLat(loc.coords)
         .addTo(map);
 
@@ -219,7 +219,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     }
     const bounds = coordsList.reduce(
       (b, c) => b.extend(c),
-      new maplibregl.LngLatBounds(coordsList[0], coordsList[0])
+      new LngLatBounds(coordsList[0], coordsList[0])
     );
     map.fitBounds(bounds, {
       padding: { top: 75, bottom: 65, left: 75, right: 75 },
