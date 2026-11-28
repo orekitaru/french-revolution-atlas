@@ -1,8 +1,46 @@
 /**
  * Deeply researched historical dataset for Paris & Versailles, May–October 1789.
- * Layered structure: vivid scene upfront + expandable Competing Perspectives & Deep Context.
- * Every claim separates Documented Fact from Historical Estimate / Uncertainty.
+ * Evidence classification separates Documented Fact, Corroborated Claim,
+ * Historical Estimate, Disputed / Attributed accounts, and Unknown / Unrecorded gaps.
  */
+
+export const EVIDENCE_LEVELS = {
+  documented: {
+    key: 'documented',
+    label: 'Documented Fact',
+    symbol: '◆',
+    badgeClass: 'badge-documented',
+    description: 'Directly attested in contemporary primary archival records.'
+  },
+  corroborated: {
+    key: 'corroborated',
+    label: 'Corroborated Claim',
+    symbol: '◈',
+    badgeClass: 'badge-corroborated',
+    description: 'Supported by multiple independent eyewitnesses with minor variations.'
+  },
+  estimate: {
+    key: 'estimate',
+    label: 'Historical Estimate',
+    symbol: '≈',
+    badgeClass: 'badge-estimate',
+    description: 'Approximate count, timing, or route reconstructed from surviving records.'
+  },
+  disputed: {
+    key: 'disputed',
+    label: 'Disputed / Attributed',
+    symbol: '⚖',
+    badgeClass: 'badge-disputed',
+    description: 'Accounts, motives, quotes, or attributions where sources or historians disagree.'
+  },
+  unknown: {
+    key: 'unknown',
+    label: 'Unknown / Unrecorded',
+    symbol: '?',
+    badgeClass: 'badge-unknown',
+    description: 'Explicit gap in the surviving historical record.'
+  }
+};
 
 export const MOMENTS_1789 = [
   {
@@ -41,8 +79,12 @@ export const MOMENTS_1789 = [
       'jean-sylvain-bailly',
       'marquis-de-lafayette'
     ],
-    certainty: 'Documented Fact',
-    source: 'Archives parlementaires, Vol. VIII; Arthur Young, Travels in France (May–June 1789).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Convocation date, deputy counts, and opening speeches are recorded verbatim in official assembly minutes.',
+    sources: [
+      { title: 'Archives parlementaires, Vol. VIII', type: 'Primary', detail: 'Official minutes of the opening session, 5 May 1789.' },
+      { title: 'Travels in France (1792)', type: 'Primary', detail: 'Arthur Young, eyewitness observations of Versailles & Paris, May–June 1789.' }
+    ]
   },
   {
     id: 'jun-20',
@@ -69,7 +111,7 @@ export const MOMENTS_1789 = [
       }
     ],
     deepContext:
-      'Inside Paris, news of the Oath spread within hours to the Palais-Royal and Pont-Neuf. When Louis XVI surrounded Paris and Versailles with 20,000 mostly foreign mercenary troops in late June, Parisians concluded the Crown intended to starve or crush the Assembly by force.',
+      'Inside Paris, news of the Oath spread within hours to the Palais-Royal and Pont-Neuf. When Louis XVI surrounded Paris and Versailles with roughly 20,000 mostly foreign mercenary troops in late June, Parisians concluded the Crown intended to starve or crush the Assembly by force.',
     focusLocationId: 'versailles',
     activeLocationIds: ['versailles', 'palais-royal', 'pont-neuf', 'tuileries'],
     activeFigureIds: [
@@ -81,8 +123,12 @@ export const MOMENTS_1789 = [
       'jacques-necker',
       'camille-desmoulins'
     ],
-    certainty: 'Documented Fact',
-    source: 'Procès-verbal de l’Assemblée nationale (20 June 1789); Bailly, Mémoires.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'The Oath text and 576+ signatures are documented; late-June royal troop totals (~20,000) are historical estimates.',
+    sources: [
+      { title: 'Procès-verbal de l’Assemblée nationale', type: 'Primary', detail: '20 June 1789 session minutes & signed roll.' },
+      { title: 'Mémoires d’un témoin de la Révolution', type: 'Primary', detail: 'Jean-Sylvain Bailly (posthumous).' }
+    ]
   },
   {
     id: 'jul-12',
@@ -91,7 +137,7 @@ export const MOMENTS_1789 = [
     title: 'Call to Arms at the Palais-Royal',
     climate: 'Street Mobilization',
     scene:
-      'Sunday afternoon, scorching heat. At 3:00 PM, a rider gallops into the Palais-Royal crying that Louis XVI has dismissed Jacques Necker and exiled him from France. Café tables empty into the garden.',
+      'Sunday afternoon, scorching heat. Around 3:00–3:30 PM, a rider gallops into the Palais-Royal crying that Louis XVI has dismissed Jacques Necker and exiled him from France. Café tables empty into the garden.',
     summary:
       'Camille Desmoulins leaps onto a table outside Café de Foy, pistol in hand, warning of a royalist massacre and urging citizens to wear green cockades. Crowds close the theaters, parade wax busts of Necker and the Duc d’Orléans, and clash with Prince de Lambesc’s cavalry in the Tuileries.',
     competingViews: [
@@ -109,7 +155,7 @@ export const MOMENTS_1789 = [
       }
     ],
     deepContext:
-      'That night, angry crowds burned 40 of the 54 customs tollgates along the Wall of the Farmers-General, blaming the wall’s taxes for high bread and wine prices. Defected Gardes-Françaises—French royal soldiers who lived among Parisians—began firing on Lambesc’s German cavalry.',
+      'That night, angry crowds burned roughly 40 of the 54 customs tollgates along the Wall of the Farmers-General, blaming the wall’s taxes for high bread and wine prices. Defected Gardes-Françaises—French royal soldiers who lived among Parisians—began firing on Lambesc’s German cavalry.',
     focusLocationId: 'palais-royal',
     activeLocationIds: ['palais-royal', 'tuileries', 'place-louis-xv', 'pont-neuf', 'hotel-de-ville'],
     activeFigureIds: [
@@ -120,8 +166,12 @@ export const MOMENTS_1789 = [
       'theroigne-de-mericourt',
       'olympe-de-gouges'
     ],
-    certainty: 'Documented Fact',
-    source: 'Camille Desmoulins, La France libre (1789); Châtelet eyewitness depositions (July 1789).'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Multiple eyewitnesses corroborate Desmoulins’s speech and the Tuileries charge; exact afternoon timing (~3:30 PM) and whether a rider or courier broke the news vary across accounts.',
+    sources: [
+      { title: 'La France libre & Correspondance', type: 'Primary', detail: 'Camille Desmoulins (July 1789).' },
+      { title: 'Châtelet eyewitness depositions', type: 'Primary', detail: 'Testimonies on 12 July events at Palais-Royal and Tuileries.' }
+    ]
   },
   {
     id: 'jul-14',
@@ -130,13 +180,13 @@ export const MOMENTS_1789 = [
     title: 'Storming of the Bastille',
     climate: 'Armed Insurrection',
     scene:
-      'Gunsmoke hangs over the Faubourg Saint-Antoine. At dawn, crowds seized 30,000 muskets at the Invalides; by afternoon, artisans, shopkeepers, and Gardes-Françaises surround the 24-meter limestone towers of the Bastille.',
+      'Gunsmoke hangs over the Faubourg Saint-Antoine. At dawn, crowds seized roughly 30,000 muskets at the Invalides; by afternoon, artisans, shopkeepers, and Gardes-Françaises surround the 24-meter limestone towers of the Bastille.',
     summary:
       'After negotiations collapse and crossfire kills nearly 100 attackers, defected soldiers haul cannons into the outer courtyard and aim at the main drawbridge. Governor de Launay surrenders around 5:00 PM; both he and Provost de Flesselles are killed by the furious crowd before nightfall.',
     competingViews: [
       {
         actor: 'Marquis de Launay (Governor)',
-        stance: 'Outnumbered with ~110 defenders and no food/water, he threatened to blow up the powder magazine before his own garrison forced him to capitulate.'
+        stance: 'Outnumbered with ~114 defenders and no food/water, he threatened to blow up the powder magazine before his own garrison forced him to capitulate.'
       },
       {
         actor: 'Pierre-Augustin Hulin & Stanislas Maillard',
@@ -144,7 +194,7 @@ export const MOMENTS_1789 = [
       },
       {
         actor: 'Jacques de Flesselles & Municipal Electors',
-        stance: 'Flesselles stalled crowd demands for arms while secretly writing to de Launay; a note found in his pocket sealed his fate on the steps of Hôtel de Ville.'
+        stance: 'Flesselles stalled crowd demands for arms while allegedly writing to de Launay; a note found in his pocket (disputed in exact wording) sealed his fate on the steps of Hôtel de Ville.'
       }
     ],
     deepContext:
@@ -161,8 +211,12 @@ export const MOMENTS_1789 = [
       'georges-danton',
       'theroigne-de-mericourt'
     ],
-    certainty: 'Documented Fact',
-    source: 'Procès-verbal des électeurs de Paris (14 July 1789); Révolutions de Paris, No. 1.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Surrender and deaths are documented; attacker casualties (83–98 killed) and Invalides musket totals (~28,000–32,000) are estimates.',
+    sources: [
+      { title: 'Procès-verbal des électeurs de Paris', type: 'Primary', detail: 'Municipal minutes, 14 July 1789.' },
+      { title: 'Révolutions de Paris, No. 1', type: 'Primary', detail: 'Prudhomme’s contemporary report (July 1789).' }
+    ]
   },
   {
     id: 'aug-26',
@@ -201,8 +255,12 @@ export const MOMENTS_1789 = [
       'camille-desmoulins',
       'louis-xvi'
     ],
-    certainty: 'Documented Fact',
-    source: 'Déclaration des droits de l’homme et du citoyen (26 August 1789); L’Ami du peuple (Sept 1789).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'The 17 articles and Assembly debates are documented in official records.',
+    sources: [
+      { title: 'Déclaration des droits de l’homme et du citoyen', type: 'Primary', detail: 'Adopted 26 August 1789.' },
+      { title: 'L’Ami du peuple', type: 'Primary', detail: 'Jean-Paul Marat, September 1789 issues.' }
+    ]
   },
   {
     id: 'oct-05',
@@ -211,9 +269,9 @@ export const MOMENTS_1789 = [
     title: 'The Women’s March to Versailles',
     climate: 'Popular Sovereignty in Action',
     scene:
-      'Cold autumn rain pours over Paris. At 7:00 AM, market women from Les Halles and Faubourg Saint-Antoine beat drums, storm the Hôtel de Ville for pikes and cannons, and begin a 20-kilometer march toward Versailles.',
+      'Cold autumn rain pours over Paris. Around 7:00 AM, market women from Les Halles and Faubourg Saint-Antoine beat drums, storm the Hôtel de Ville for pikes and cannons, and begin a 20-kilometer march toward Versailles.',
     summary:
-      'Driven by severe bread shortages and outrage over a royalist banquet where officers allegedly trampled the tricolor cockade, 6,000–7,000 women—led by Stanislas Maillard—march to Versailles, followed by Lafayette’s 15,000 National Guardsmen. After a deadly palace breach at dawn on October 6, Louis XVI agrees to move to the Tuileries.',
+      'Driven by severe bread shortages and outrage over a royalist banquet where officers allegedly trampled the tricolor cockade, an estimated 6,000–7,000 women—led by Stanislas Maillard—march to Versailles, followed by Lafayette’s ~15,000 National Guardsmen. After a deadly palace breach at dawn on October 6, Louis XVI agrees to move to the Tuileries.',
     competingViews: [
       {
         actor: 'Parisian Market Women & Stanislas Maillard',
@@ -241,8 +299,12 @@ export const MOMENTS_1789 = [
       'jean-sylvain-bailly',
       'maximilien-robespierre'
     ],
-    certainty: 'Documented Fact',
-    source: 'Châtelet criminal inquiry testimonies (Procédure criminelle, 1789–1790); Moniteur universel.'
+    certaintyLevel: 'estimate',
+    certaintyNote: 'The march and royal relocation are documented; crowd sizes (6,000–7,000 women; ~15,000 Guardsmen) are estimates, and who sparked the October 1 banquet cockade rumor remains disputed.',
+    sources: [
+      { title: 'Procédure criminelle du Châtelet', type: 'Primary', detail: 'Judicial inquiry depositions, 1789–1790.' },
+      { title: 'Gazette nationale / Moniteur universel', type: 'Primary', detail: 'October 1789 reporting.' }
+    ]
   }
 ];
 
@@ -283,8 +345,12 @@ export const LOCATIONS = [
       'georges-danton',
       'theroigne-de-mericourt'
     ],
-    certainty: 'Documented Fact',
-    source: 'Desmoulins, Correspondance; Arthur Young, Travels in France (June–July 1789).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Legal immunity of the Palais-Royal and summer 1789 gatherings are well documented.',
+    sources: [
+      { title: 'Correspondance', type: 'Primary', detail: 'Camille Desmoulins (July 1789).' },
+      { title: 'Travels in France', type: 'Primary', detail: 'Arthur Young (June–July 1789).' }
+    ]
   },
   {
     id: 'tuileries',
@@ -313,8 +379,12 @@ export const LOCATIONS = [
       'jean-sylvain-bailly': 'Welcomed the King back to Paris as Mayor on October 6.'
     },
     figureIds: ['louis-xvi', 'marquis-de-lafayette', 'camille-desmoulins', 'jean-sylvain-bailly'],
-    certainty: 'Documented Fact',
-    source: 'Eyewitness depositions (July 1789); Municipal records (October 1789).'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Both the July 12 clash and October 6 royal arrival are documented; whether Lambesc intended lethal force is disputed.',
+    sources: [
+      { title: 'Châtelet eyewitness depositions', type: 'Primary', detail: 'July 1789 testimonies.' },
+      { title: 'Actes de la Commune de Paris', type: 'Primary', detail: 'October 1789 municipal records.' }
+    ]
   },
   {
     id: 'invalides',
@@ -331,7 +401,7 @@ export const LOCATIONS = [
     significance:
       'Veterans’ hospital and royal arms depot on the Left Bank whose seizure armed the Parisian insurrection.',
     events1789: [
-      'Morning of July 14: Thousands of Parisians storm the cellars and seize roughly 30,000 muskets and several cannons, though gunpowder is scarce—sending the crowd east toward the Bastille.'
+      'Morning of July 14: Thousands of Parisians storm the cellars and seize an estimated 28,000–32,000 muskets and several cannons, though gunpowder is scarce—sending the crowd east toward the Bastille.'
     ],
     deepContext:
       'Royal troops camped nearby on the Champ de Mars did not fire on the crowd—their commanders feared their own soldiers would refuse orders or defect. Without the Invalides muskets, the afternoon siege of the Bastille could not have happened.',
@@ -341,8 +411,12 @@ export const LOCATIONS = [
       'marquis-de-lafayette': 'Later integrated the seized arms into the Parisian National Guard.'
     },
     figureIds: ['stanislas-maillard', 'jacques-de-flesselles', 'marquis-de-lafayette'],
-    certainty: 'Documented Fact',
-    source: 'Governor Sombreuil’s testimony & Electors’ minutes (14 July 1789).'
+    certaintyLevel: 'estimate',
+    certaintyNote: 'The morning seizure is documented; exact musket counts (~28,000–32,000) vary across inventories.',
+    sources: [
+      { title: 'Governor Sombreuil’s testimony', type: 'Primary', detail: '14 July 1789.' },
+      { title: 'Procès-verbal des électeurs de Paris', type: 'Primary', detail: '14 July 1789.' }
+    ]
   },
   {
     id: 'bastille',
@@ -363,9 +437,9 @@ export const LOCATIONS = [
       'July 14: Besieged by armed citizens and defected Gardes-Françaises; Governor de Launay surrenders in the late afternoon. Demolition begins almost immediately.'
     ],
     deepContext:
-      'Inside, the garrison held 82 elderly invalid soldiers and 32 Swiss guards, plus 250 barrels of gunpowder. Contractor Pierre-François Palloy began dismantling the fortress on July 15, turning its stones into miniature Bastille souvenirs sold across France.',
+      'Inside, the garrison held 82 invalid soldiers and 32 Swiss guards, plus ~250 barrels of gunpowder. Contractor Pierre-François Palloy began dismantling the fortress on July 15, turning its stones into miniature Bastille souvenirs sold across France.',
     figureRoles: {
-      'marquis-de-launay': 'Governor of the Bastille; surrendered at 5:00 PM and was killed en route to Hôtel de Ville.',
+      'marquis-de-launay': 'Governor of the Bastille; surrendered around 5:00 PM and was killed en route to Hôtel de Ville.',
       'stanislas-maillard': 'Crossed the narrow plank over the moat to receive de Launay’s surrender terms.',
       'camille-desmoulins': 'Celebrated the fortress’s fall and interviewed participants in La France libre.',
       'theroigne-de-mericourt': 'Witnessed and celebrated the fall of the fortress in July 1789.',
@@ -378,8 +452,12 @@ export const LOCATIONS = [
       'theroigne-de-mericourt',
       'marquis-de-lafayette'
     ],
-    certainty: 'Documented Fact',
-    source: 'List of Vainqueurs de la Bastille; Procès-verbal of 14 July 1789.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Fortress layout, garrison size (114 men), and 7 prisoners are documented in archival rolls.',
+    sources: [
+      { title: 'List of Vainqueurs de la Bastille', type: 'Primary', detail: 'Official 1789–1790 rolls.' },
+      { title: 'Procès-verbal of 14 July 1789', type: 'Primary', detail: 'Electors of Paris.' }
+    ]
   },
   {
     id: 'hotel-de-ville',
@@ -418,8 +496,12 @@ export const LOCATIONS = [
       'stanislas-maillard',
       'georges-danton'
     ],
-    certainty: 'Documented Fact',
-    source: 'Actes de la Commune de Paris (1789); Bailly, Mémoires.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Municipal elections, Louis XVI’s July 17 visit, and October 5 gathering are documented.',
+    sources: [
+      { title: 'Actes de la Commune de Paris', type: 'Primary', detail: '1789 municipal minutes.' },
+      { title: 'Mémoires d’un témoin', type: 'Primary', detail: 'Jean-Sylvain Bailly.' }
+    ]
   },
   {
     id: 'pont-neuf',
@@ -446,8 +528,12 @@ export const LOCATIONS = [
       'georges-danton': 'Crossed daily between the Cordeliers District and Hôtel de Ville.'
     },
     figureIds: ['camille-desmoulins', 'jean-paul-marat', 'georges-danton'],
-    certainty: 'Documented Fact',
-    source: 'Sébastien Mercier, Tableau de Paris; Hardy, Mes Loisirs (1789).'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Street demonstrations and Henri IV statue salutes are corroborated by Parisian diarists.',
+    sources: [
+      { title: 'Tableau de Paris', type: 'Primary', detail: 'Louis-Sébastien Mercier.' },
+      { title: 'Mes Loisirs', type: 'Primary', detail: 'Siméon-Prosper Hardy, diary entries (July 1789).' }
+    ]
   },
   {
     id: 'place-louis-xv',
@@ -473,8 +559,11 @@ export const LOCATIONS = [
       'marquis-de-lafayette': 'Later stationed National Guard units here to secure the western road.'
     },
     figureIds: ['camille-desmoulins', 'marquis-de-lafayette'],
-    certainty: 'Documented Fact',
-    source: 'Police reports & Châtelet depositions (July 1789).'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Corroborated by police reports and Châtelet court depositions.',
+    sources: [
+      { title: 'Châtelet depositions', type: 'Primary', detail: 'July 1789 witness statements.' }
+    ]
   },
   {
     id: 'les-halles',
@@ -501,8 +590,11 @@ export const LOCATIONS = [
       'jean-paul-marat': 'Denounced grain hoarders in L’Ami du peuple days before the march.'
     },
     figureIds: ['stanislas-maillard', 'theroigne-de-mericourt', 'jean-paul-marat'],
-    certainty: 'Documented Fact',
-    source: 'Châtelet inquiry testimonies (October 1789).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Bread prices (14–15 sous) and October 5 market mobilization are documented in police and Châtelet records.',
+    sources: [
+      { title: 'Procédure criminelle du Châtelet', type: 'Primary', detail: 'October 1789 testimonies.' }
+    ]
   },
   {
     id: 'versailles',
@@ -532,7 +624,7 @@ export const LOCATIONS = [
       'abbe-sieyes': 'Drafted the Third Estate’s transformation into the National Assembly.',
       'maximilien-robespierre': 'Spoke relentlessly in the Assembly for universal suffrage.',
       'jean-sylvain-bailly': 'Presided over the Tennis Court Oath on June 20.',
-      'marquis-de-lafayette': 'Arrived with 15,000 National Guardsmen on the night of October 5.',
+      'marquis-de-lafayette': 'Arrived with ~15,000 National Guardsmen on the night of October 5.',
       'stanislas-maillard': 'Spoke for the Parisian women before the National Assembly on October 5.',
       'theroigne-de-mericourt': 'Watched Assembly debates from the public galleries.'
     },
@@ -546,8 +638,11 @@ export const LOCATIONS = [
       'stanislas-maillard',
       'theroigne-de-mericourt'
     ],
-    certainty: 'Documented Fact',
-    source: 'Archives parlementaires (May–October 1789).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'All four major 1789 milestones at Versailles are recorded in official parliamentary minutes.',
+    sources: [
+      { title: 'Archives parlementaires', type: 'Primary', detail: 'May–October 1789.' }
+    ]
   }
 ];
 
@@ -568,8 +663,12 @@ export const FIGURES = [
     writings: 'La France libre (July 1789); Révolutions de France et de Brabant (late 1789).',
     relationships: 'Close friend of Robespierre since school at Louis-le-Grand; ally of Danton.',
     keyLocationIds: ['palais-royal', 'bastille', 'pont-neuf', 'tuileries', 'place-louis-xv'],
-    certainty: 'Documented Fact',
-    source: 'Desmoulins, Correspondance; Hervé Leuwers, Camille et Lucile Desmoulins.'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'His July 12 speech is corroborated by his own letters and witnesses, though his exact phrasing was reconstructed afterward.',
+    sources: [
+      { title: 'Correspondance & La France libre', type: 'Primary', detail: 'Camille Desmoulins (1789).' },
+      { title: 'Camille et Lucile Desmoulins', type: 'Secondary', detail: 'Hervé Leuwers (2018).' }
+    ]
   },
   {
     id: 'marquis-de-lafayette',
@@ -587,8 +686,11 @@ export const FIGURES = [
     writings: 'Early draft of the Declaration of the Rights of Man (July 1789).',
     relationships: 'Worked uneasily with Mayor Bailly; distrusted by radicals like Marat.',
     keyLocationIds: ['hotel-de-ville', 'versailles', 'tuileries', 'bastille'],
-    certainty: 'Documented Fact',
-    source: 'Lafayette, Mémoires, correspondance et manuscrits.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Command appointments and parliamentary drafts are documented in municipal and Assembly records.',
+    sources: [
+      { title: 'Mémoires, correspondance et manuscrits', type: 'Primary', detail: 'Marquis de Lafayette.' }
+    ]
   },
   {
     id: 'maximilien-robespierre',
@@ -606,8 +708,12 @@ export const FIGURES = [
     writings: 'Addresses to the National Assembly (1789), recorded in Archives parlementaires.',
     relationships: 'Former classmate of Camille Desmoulins; skeptical of Lafayette’s moderation.',
     keyLocationIds: ['versailles'],
-    certainty: 'Documented Fact',
-    source: 'Œuvres de Maximilien Robespierre; Peter McPhee, Robespierre.'
+    certaintyLevel: 'documented',
+    certaintyNote: '1789 speeches and voting stances are documented in Archives parlementaires.',
+    sources: [
+      { title: 'Œuvres de Maximilien Robespierre', type: 'Primary', detail: 'Vol. VI (1789 speeches).' },
+      { title: 'Robespierre: A Revolutionary Life', type: 'Secondary', detail: 'Peter McPhee (2012).' }
+    ]
   },
   {
     id: 'georges-danton',
@@ -625,8 +731,12 @@ export const FIGURES = [
     writings: 'Resolutions of the Cordeliers District (1789).',
     relationships: 'Ally of Desmoulins and Marat; frequent rival of Lafayette.',
     keyLocationIds: ['hotel-de-ville', 'palais-royal', 'pont-neuf'],
-    certainty: 'Documented Fact',
-    source: 'David Lawday, Danton; Cordeliers District minutes.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Leadership of the Cordeliers District in 1789 is documented in district minutes.',
+    sources: [
+      { title: 'Cordeliers District minutes', type: 'Primary', detail: 'Paris municipal archives (1789).' },
+      { title: 'Danton', type: 'Secondary', detail: 'David Lawday (2009).' }
+    ]
   },
   {
     id: 'jean-paul-marat',
@@ -644,8 +754,11 @@ export const FIGURES = [
     writings: 'L’Ami du peuple (founded Sept 1789); Offrande à la patrie (1789).',
     relationships: 'Protected by Danton’s Cordeliers District; bitter critic of Necker and Lafayette.',
     keyLocationIds: ['pont-neuf', 'les-halles'],
-    certainty: 'Documented Fact',
-    source: 'Marat, Œuvres politiques (1789–1793).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'His 1789 newspaper issues and municipal arrest warrants are documented.',
+    sources: [
+      { title: 'Œuvres politiques (1789–1793)', type: 'Primary', detail: 'Jean-Paul Marat.' }
+    ]
   },
   {
     id: 'olympe-de-gouges',
@@ -663,8 +776,12 @@ export const FIGURES = [
     writings: 'Lettre au Peuple (1788); Remarques patriotiques (1789).',
     relationships: 'Engaged with salon circles near the Palais-Royal and abolitionist Société des Amis des Noirs.',
     keyLocationIds: ['palais-royal'],
-    certainty: 'Documented Fact',
-    source: 'Olivier Blanc, Olympe de Gouges.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Published 1788–1789 pamphlets are extant; exact portrait date (c. 1790) is approximate.',
+    sources: [
+      { title: 'Remarques patriotiques (1789)', type: 'Primary', detail: 'Olympe de Gouges.' },
+      { title: 'Olympe de Gouges', type: 'Secondary', detail: 'Olivier Blanc (1981).' }
+    ]
   },
   {
     id: 'abbe-sieyes',
@@ -674,7 +791,7 @@ export const FIGURES = [
     faction1789: 'National Sovereignty Theorist',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Emmanuel_Joseph_Siey%C3%A8s%2C_by_Jacques_Louis_David.jpg',
-      caption: 'Portrait of Emmanuel-Joseph Sieyès by Jacques-Louis David.'
+      caption: 'Portrait of Emmanuel-Joseph Sieyès by Jacques-Louis David (1817).'
     },
     bio: 'His January 1789 pamphlet “What Is the Third Estate?” framed the ideological break with the Ancien Régime and guided the creation of the National Assembly.',
     turningPoint1789: 'Coined the name “National Assembly” on June 17, turning a deadlock over tax voting into a constitutional revolution.',
@@ -682,8 +799,11 @@ export const FIGURES = [
     writings: 'Qu’est-ce que le Tiers-État? (January 1789).',
     relationships: 'Allied with Bailly and Lafayette in 1789; clashed with Robespierre over voting thresholds.',
     keyLocationIds: ['versailles', 'palais-royal'],
-    certainty: 'Documented Fact',
-    source: 'Sieyès, Qu’est-ce que le Tiers-État?; Archives parlementaires.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'His 1789 pamphlet and Assembly motions are documented; note that David’s portrait dates from 1817.',
+    sources: [
+      { title: 'Qu’est-ce que le Tiers-État? (1789)', type: 'Primary', detail: 'Emmanuel-Joseph Sieyès.' }
+    ]
   },
   {
     id: 'louis-xvi',
@@ -701,8 +821,12 @@ export const FIGURES = [
     writings: 'Royal declarations of June 23, 1789; personal diary entries.',
     relationships: 'Alternately relied on and dismissed Necker; forced to accept Lafayette as Paris’s commander.',
     keyLocationIds: ['versailles', 'tuileries', 'hotel-de-ville'],
-    certainty: 'Documented Fact',
-    source: 'Journal de Louis XVI; John Hardman, Louis XVI.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'His hunting diary entry (“Rien”) and public appearances are documented; his private intentions are debated.',
+    sources: [
+      { title: 'Journal de Louis XVI', type: 'Primary', detail: '1789 hunting & court diary.' },
+      { title: 'Louis XVI', type: 'Secondary', detail: 'John Hardman (1993).' }
+    ]
   },
   {
     id: 'jacques-necker',
@@ -720,8 +844,11 @@ export const FIGURES = [
     writings: 'Compte rendu au Roi (1781); speeches to the Estates-General (May 1789).',
     relationships: 'Distrusted by Queen Marie-Antoinette’s court faction; idolized in Paris in July 1789.',
     keyLocationIds: ['versailles', 'palais-royal'],
-    certainty: 'Documented Fact',
-    source: 'Necker, Sur l’administration de M. Necker (1791).'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Dismissal on July 11 and recall on July 16 are documented in royal correspondence.',
+    sources: [
+      { title: 'Sur l’administration de M. Necker (1791)', type: 'Primary', detail: 'Jacques Necker.' }
+    ]
   },
   {
     id: 'jean-sylvain-bailly',
@@ -739,8 +866,11 @@ export const FIGURES = [
     writings: 'Mémoires d’un témoin de la Révolution (posthumous).',
     relationships: 'Close governing partner of Lafayette at the Hôtel de Ville.',
     keyLocationIds: ['versailles', 'hotel-de-ville', 'tuileries'],
-    certainty: 'Documented Fact',
-    source: 'Bailly, Mémoires d’un témoin de la Révolution.'
+    certaintyLevel: 'documented',
+    certaintyNote: 'Assembly presidency and July 15 election as Mayor are documented.',
+    sources: [
+      { title: 'Mémoires d’un témoin de la Révolution', type: 'Primary', detail: 'Jean-Sylvain Bailly.' }
+    ]
   },
   {
     id: 'marquis-de-launay',
@@ -750,7 +880,7 @@ export const FIGURES = [
     faction1789: 'Royal Fortress Commander',
     image: {
       url: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Portrait_pr%C3%A9sum%C3%A9_de_Bernard_Jourdan%2C_marquis_de_Launay_%281740-14_juillet_1789%29%2C_gouverneur_de_la_Bastille_01.jpg',
-      caption: 'Presumed portrait of Marquis de Launay, Governor of the Bastille (Wikimedia Commons).'
+      caption: 'Presumed portrait of Marquis de Launay (traditional attribution, Wikimedia Commons).'
     },
     bio: 'Born inside the Bastille itself when his father was governor, de Launay commanded its small garrison in July 1789.',
     turningPoint1789: 'Caught between conflicting signals from Versailles and a besieging crowd of thousands, he surrendered at 5:00 PM on July 14 and was killed outside Hôtel de Ville.',
@@ -758,8 +888,11 @@ export const FIGURES = [
     writings: 'Short surrender note passed across the drawbridge on July 14, 1789.',
     relationships: 'Appealed in vain to Provost de Flesselles and Baron de Besenval for reinforcements.',
     keyLocationIds: ['bastille'],
-    certainty: 'Documented Fact',
-    source: 'Eyewitness accounts of the Vainqueurs de la Bastille (1789).'
+    certaintyLevel: 'disputed',
+    certaintyNote: 'His command and death are documented; the portrait attribution (Portrait présumé) and who fired first in the outer courtyard remain disputed.',
+    sources: [
+      { title: 'Eyewitness accounts of the Vainqueurs', type: 'Primary', detail: '1789 depositions.' }
+    ]
   },
   {
     id: 'jacques-de-flesselles',
@@ -774,11 +907,14 @@ export const FIGURES = [
     bio: 'The royal-appointed head of Paris’s old municipal council, tasked with keeping order while citizens demanded weapons.',
     turningPoint1789: 'Accused of sending crowds on wild-goose chases for muskets and secretly reassuring Governor de Launay, he was shot on the steps of Hôtel de Ville on July 14.',
     ideas: 'Traditional municipal administration caught between royal authority and insurrection.',
-    writings: 'Intercepted letter to Governor de Launay (“I am amusing the Parisians with cockades and promises”).',
+    writings: 'Attributed letter to Governor de Launay (original did not survive).',
     relationships: 'Outmaneuvered by the Paris Electors who replaced his council on July 14–15.',
     keyLocationIds: ['hotel-de-ville', 'invalides'],
-    certainty: 'Documented Fact',
-    source: 'Procès-verbal des électeurs de Paris (14 July 1789).'
+    certaintyLevel: 'disputed',
+    certaintyNote: 'His killing at Hôtel de Ville is documented; the exact wording of the intercepted note to de Launay is disputed.',
+    sources: [
+      { title: 'Procès-verbal des électeurs de Paris', type: 'Primary', detail: '14 July 1789.' }
+    ]
   },
   {
     id: 'stanislas-maillard',
@@ -796,8 +932,11 @@ export const FIGURES = [
     writings: 'Deposition to the Châtelet court (1790) describing October 5–6.',
     relationships: 'Trusted by working-class Parisians and the Dames des Halles.',
     keyLocationIds: ['bastille', 'invalides', 'hotel-de-ville', 'les-halles', 'versailles', 'palais-royal'],
-    certainty: 'Documented Fact',
-    source: 'Châtelet criminal inquiry testimonies (1789–1790).'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Role at the Bastille and Versailles is corroborated by his own Châtelet deposition and multiple witnesses.',
+    sources: [
+      { title: 'Procédure criminelle du Châtelet', type: 'Primary', detail: 'Maillard’s 1790 testimony.' }
+    ]
   },
   {
     id: 'theroigne-de-mericourt',
@@ -815,8 +954,12 @@ export const FIGURES = [
     writings: 'Public addresses and salon testimonies (1789–1792).',
     relationships: 'Hosted deputies and writers in her salon near the Assembly; admired by Desmoulins.',
     keyLocationIds: ['palais-royal', 'bastille', 'les-halles', 'versailles'],
-    certainty: 'Documented Fact',
-    source: 'Châtelet testimonies (1790); Elisabeth Roudinesco, Théroigne de Méricourt.'
+    certaintyLevel: 'corroborated',
+    certaintyNote: 'Presence in Paris and Versailles in 1789 is corroborated by Châtelet testimonies; later royalist pamphlets exaggerated her role.',
+    sources: [
+      { title: 'Châtelet testimonies (1790)', type: 'Primary', detail: 'October 5–6 inquiry.' },
+      { title: 'Théroigne de Méricourt', type: 'Secondary', detail: 'Elisabeth Roudinesco (1989).' }
+    ]
   }
 ];
 
@@ -825,7 +968,7 @@ export const JOURNEYS = [
     id: 'spark-of-july',
     title: 'The Spark of July 12–14, 1789',
     subtitle: 'How rumors, bread prices, and street oratory turned into an armed uprising.',
-    durationLabel: '5 documented stops · July 12–14, 1789',
+    durationLabel: '5 stops · July 12–14, 1789',
     stops: [
       {
         step: 1,
@@ -843,10 +986,14 @@ export const JOURNEYS = [
           'While Desmoulins saw immediate insurrection as the only survival path, district leaders like Danton worked to channel street anger into organized neighborhood patrols.',
         deepContext:
           'Within two hours, crowds shut down Paris’s theaters in mourning and paraded wax busts of Necker and the Duc d’Orléans toward the western squares.',
-        certainty: 'Documented Fact',
-        routeCertainty: 'Starting point (documented at Café de Foy).',
+        certaintyLevel: 'corroborated',
+        certaintyNote: 'Desmoulins’s speech is corroborated by witnesses; the exact time (~3:30 PM) is an estimate.',
+        routeCertaintyLevel: 'documented',
+        routeCertainty: 'Documented starting point at Café de Foy.',
         quote: '“Citizens, there is not a moment to lose! Necker’s dismissal is the tocsin for a Saint Bartholomew’s Day of patriots!”',
-        source: 'Camille Desmoulins, La France libre & letter to his father (July 1789).'
+        sources: [
+          { title: 'La France libre & letter to his father', type: 'Primary', detail: 'Camille Desmoulins (July 1789).' }
+        ]
       },
       {
         step: 2,
@@ -863,32 +1010,40 @@ export const JOURNEYS = [
         competingViews:
           'Lambesc testified he only intended to disperse rioters without firing; Parisians experienced it as an unprovoked military attack on civilians.',
         deepContext:
-          'That night, crowds burned 40 of Paris’s 54 customs tollgates around the city wall, destroying royal tax records and seizing flour.',
-        certainty: 'Documented Fact',
-        routeCertainty: 'Approximate corridor from Palais-Royal via Rue Saint-Honoré; exact crowd paths varied.',
+          'That night, crowds burned roughly 40 of Paris’s 54 customs tollgates around the city wall, destroying royal tax records and seizing flour.',
+        certaintyLevel: 'corroborated',
+        certaintyNote: 'The cavalry charge is corroborated by multiple witnesses; casualties and exact crowd numbers remain estimates.',
+        routeCertaintyLevel: 'estimate',
+        routeCertainty: 'Estimated corridor via Rue Saint-Honoré; individual crowd paths varied.',
         quote: '“At the sight of the sabers, the whole city cried out that Paris was being put to the sword.”',
-        source: 'Châtelet eyewitness depositions (July 1789).'
+        sources: [
+          { title: 'Châtelet eyewitness depositions', type: 'Primary', detail: 'July 1789 testimonies.' }
+        ]
       },
       {
         step: 3,
         date: 'July 14, Morning',
         locationId: 'invalides',
         figureIds: ['stanislas-maillard', 'jacques-de-flesselles'],
-        headline: 'Seizing 30,000 muskets at the Invalides',
+        headline: 'Seizing ~30,000 muskets at the Invalides',
         scene:
           '7:00 AM on the Left Bank. Thousands of artisans, clerks, and defected soldiers surge across the Seine toward the royal arsenal.',
         narrative:
-          'Governor Sombreuil tries to stall, but the crowd climbs the railings and empties the underground cellars—carrying off roughly 30,000 muskets and several cannons. Yet they find almost no gunpowder.',
+          'Governor Sombreuil tries to stall, but the crowd climbs the railings and empties the underground cellars—carrying off an estimated 28,000–32,000 muskets and several cannons. Yet they find almost no gunpowder.',
         whyItMattered:
           'Muskets without powder were useless. Rumors immediately spread that royal officials had moved 250 barrels of gunpowder inside the Bastille fortress on the opposite side of Paris.',
         competingViews:
           'Royal regiments camped nearby on the Champ de Mars stood idle because their officers feared mutiny if they ordered them to fire on Parisians.',
         deepContext:
           'Meanwhile, at Hôtel de Ville, Provost de Flesselles stalled delegates demanding powder, deepening suspicions of treachery.',
-        certainty: 'Documented Fact',
-        routeCertainty: 'Approximate crossing across the Seine; multiple bridges were used simultaneously.',
+        certaintyLevel: 'estimate',
+        certaintyNote: 'The morning raid is documented; musket counts (~30,000) are estimates from post-raid inventories.',
+        routeCertaintyLevel: 'unknown',
+        routeCertainty: 'Exact street routes across the Seine varied across multiple crowd columns (unrecorded).',
         quote: '“We have arms, but we need powder—to the Bastille!”',
-        source: 'Governor Sombreuil’s report & Electors’ minutes (14 July 1789).'
+        sources: [
+          { title: 'Governor Sombreuil’s report & Electors’ minutes', type: 'Primary', detail: '14 July 1789.' }
+        ]
       },
       {
         step: 4,
@@ -906,10 +1061,14 @@ export const JOURNEYS = [
           'De Launay threatened to ignite the powder magazine rather than surrender, but his own invalid soldiers stopped him—hoping surrender would spare their lives.',
         deepContext:
           'Though only 7 prisoners were inside, the fortress had come to symbolize arbitrary royal power. Demolition began the very next morning.',
-        certainty: 'Documented Fact',
-        routeCertainty: 'Estimated eastbound route along the Seine and Rue Saint-Antoine.',
+        certaintyLevel: 'disputed',
+        certaintyNote: 'The surrender is documented; who fired first and the famous La Rochefoucauld-Liancourt quote (“No, Sire, it is a revolution”) are attributed/disputed.',
+        routeCertaintyLevel: 'estimate',
+        routeCertainty: 'Estimated eastbound movement along the Seine and Rue Saint-Antoine.',
         quote: '“Is it a revolt?” — “No, Sire, it is a revolution.” (Attributed exchange, Duc de La Rochefoucauld-Liancourt)',
-        source: 'Procès-verbal des électeurs de Paris (14 July 1789).'
+        sources: [
+          { title: 'Procès-verbal des électeurs de Paris', type: 'Primary', detail: '14 July 1789.' }
+        ]
       },
       {
         step: 5,
@@ -927,10 +1086,14 @@ export const JOURNEYS = [
           'Bailly and Lafayette sought to restore legal order immediately; radical districts like Danton’s Cordeliers insisted that armed citizens remain vigilant.',
         deepContext:
           'Many conservative nobles—including the King’s brother, the Comte d’Artois—fled France that same week, becoming the first émigrés.',
-        certainty: 'Documented Fact',
+        certaintyLevel: 'documented',
+        certaintyNote: 'Commune formation, Bailly/Lafayette appointments, and Louis XVI’s July 17 visit are documented.',
+        routeCertaintyLevel: 'documented',
         routeCertainty: 'Documented march via Rue Saint-Antoine to Place de Grève.',
         quote: '“The King has come to place himself in the midst of his people.”',
-        source: 'Jean-Sylvain Bailly, Mémoires d’un témoin de la Révolution (17 July 1789).'
+        sources: [
+          { title: 'Mémoires d’un témoin de la Révolution', type: 'Primary', detail: 'Jean-Sylvain Bailly (17 July 1789).' }
+        ]
       }
     ]
   },
@@ -938,7 +1101,7 @@ export const JOURNEYS = [
     id: 'march-to-versailles',
     title: 'The Women’s March (Oct 5–6, 1789)',
     subtitle: 'How bread shortages and market women brought the monarchy back to Paris.',
-    durationLabel: '4 documented stops · October 5–6, 1789',
+    durationLabel: '4 stops · October 5–6, 1789',
     stops: [
       {
         step: 1,
@@ -956,10 +1119,14 @@ export const JOURNEYS = [
           'Radical journalists like Marat blamed ministerial sabotage; municipal officials blamed transport bottlenecks despite a good summer harvest.',
         deepContext:
           'A 4-pound loaf cost roughly half a laborer’s daily wage—leaving families with no margin for error.',
-        certainty: 'Documented Fact',
+        certaintyLevel: 'corroborated',
+        certaintyNote: 'Market mobilization is corroborated; the October 1 banquet cockade rumor remains disputed among historians.',
+        routeCertaintyLevel: 'documented',
         routeCertainty: 'Documented gathering from Les Halles & Faubourg Saint-Antoine.',
         quote: '“When we have bread, we will listen to your speeches!”',
-        source: 'Châtelet criminal inquiry testimonies (1789–1790).'
+        sources: [
+          { title: 'Procédure criminelle du Châtelet', type: 'Primary', detail: '1789–1790 testimonies.' }
+        ]
       },
       {
         step: 2,
@@ -970,17 +1137,21 @@ export const JOURNEYS = [
         scene:
           'Women force open the doors of Hôtel de Ville, seizing pikes, muskets, and two brass cannons.',
         narrative:
-          'Bastille veteran Stanislas Maillard persuades the crowd not to burn municipal records and leads 6,000–7,000 women westward toward Versailles. Hours later, Lafayette’s own National Guardsmen demand to follow—forcing Lafayette to ride after them.',
+          'Bastille veteran Stanislas Maillard persuades the crowd not to burn municipal records and leads an estimated 6,000–7,000 women westward toward Versailles. Hours later, Lafayette’s ~15,000 National Guardsmen demand to follow—forcing Lafayette to ride after them.',
         whyItMattered:
           'Even the new citizen militia could not resist the crowd’s momentum; Lafayette had to lead them or lose command of Paris.',
         competingViews:
           'Lafayette argued for patience and lawful petitions; his soldiers told him bluntly that if he refused to march, they would march without him.',
         deepContext:
           'Rain fell steadily throughout the 20-kilometer trek, turning the road through Sèvres into mud.',
-        certainty: 'Documented Fact',
+        certaintyLevel: 'estimate',
+        certaintyNote: 'Events at Hôtel de Ville are documented; crowd estimates (6,000–7,000 women; ~15,000 Guardsmen) vary.',
+        routeCertaintyLevel: 'documented',
         routeCertainty: 'Documented departure from Place de Grève westward along the Seine.',
         quote: '“To Versailles! Let us fetch the baker, the baker’s wife, and the baker’s little boy!”',
-        source: 'Moniteur universel & Maillard’s deposition (1789).'
+        sources: [
+          { title: 'Moniteur universel & Maillard’s deposition', type: 'Primary', detail: 'October 1789.' }
+        ]
       },
       {
         step: 3,
@@ -998,10 +1169,14 @@ export const JOURNEYS = [
           'Conservative deputies saw mob intimidation; radical deputies like Robespierre welcomed popular pressure forcing the King to ratify the Rights of Man.',
         deepContext:
           'The National Assembly voted that day that it was “inseparable from the person of the King,” moving its own sessions to Paris.',
-        certainty: 'Documented Fact',
-        routeCertainty: 'Documented march via Sèvres road (20 km) to Versailles.',
+        certaintyLevel: 'documented',
+        certaintyNote: 'Assembly addresses and the King’s agreement to relocate are documented; how the dawn gate breach began is disputed.',
+        routeCertaintyLevel: 'estimate',
+        routeCertainty: 'Estimated march corridor via Sèvres road (20 km) to Versailles.',
         quote: '“My friends, I will go to Paris with my wife and my children.”',
-        source: 'Archives parlementaires (6 October 1789).'
+        sources: [
+          { title: 'Archives parlementaires', type: 'Primary', detail: '6 October 1789.' }
+        ]
       },
       {
         step: 4,
@@ -1019,10 +1194,14 @@ export const JOURNEYS = [
           'Moderates hoped the King’s presence in Paris would calm bread panic and stabilize constitutional monarchy; radicals saw a captive court.',
         deepContext:
           'Soon after, the Jacobin Club—originally Breton deputies at Versailles—rented a former monastery just north of the Tuileries, anchoring Paris’s political life.',
-        certainty: 'Documented Fact',
+        certaintyLevel: 'documented',
+        certaintyNote: 'The royal convoy’s arrival in Paris on October 6, 1789 is documented in municipal records.',
+        routeCertaintyLevel: 'documented',
         routeCertainty: 'Documented return convoy to the Tuileries.',
         quote: '“Everything is settled; the King is now in Paris.”',
-        source: 'Municipal records of Paris (6 October 1789).'
+        sources: [
+          { title: 'Municipal records of Paris', type: 'Primary', detail: '6 October 1789.' }
+        ]
       }
     ]
   }
@@ -1031,7 +1210,7 @@ export const JOURNEYS = [
 export const CITY_CONTEXT_1789 = {
   title: 'Paris in 1789: A City Remaking Itself',
   summary:
-    'In the spring and summer of 1789, Paris had roughly 600,000–650,000 inhabitants. Royal censorship collapsed, 60 electoral districts became neighborhood democracies, and bread prices consumed half a laborer’s daily wage.',
+    'In the spring and summer of 1789, Paris had an estimated 600,000–650,000 inhabitants. Royal censorship collapsed, 60 electoral districts became neighborhood democracies, and bread prices consumed half a laborer’s daily wage.',
   pillars: [
     {
       label: '60 Electoral Districts',

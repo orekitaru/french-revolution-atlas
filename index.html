@@ -29,6 +29,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="toggle-quartiers" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+          1789 Quartiers
+        </button>
         <button type="button" id="toggle-cassini" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
           Cassini 1750s Map
         </button>
@@ -41,10 +44,20 @@
     <main class="atlas-main">
       <div class="map-stage">
         <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris and Versailles in 1789"></div>
+        <div class="atlas-neatline" aria-hidden="true"></div>
+        <div class="compass-rose" aria-hidden="true" title="North">
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <circle cx="24" cy="24" r="21" fill="rgba(251,247,238,0.88)" stroke="#9a7330" stroke-width="1.2"/>
+            <polygon points="24,5 28,24 24,20 20,24" fill="#962b2b"/>
+            <polygon points="24,43 28,24 24,28 20,24" fill="#594c3e"/>
+            <text x="24" y="13" text-anchor="middle" font-size="6.5" font-family="serif" font-weight="700" fill="#221c16">N</text>
+          </svg>
+        </div>
 
         <div class="map-legend" aria-label="Map legend">
-          <span class="legend-item"><span class="swatch swatch-active"></span> Active in selected moment</span>
-          <span class="legend-item"><span class="swatch swatch-context"></span> 1789 landmark</span>
+          <span class="legend-item"><span class="swatch swatch-active"></span> Active landmark</span>
+          <span class="legend-item"><span class="swatch swatch-context"></span> 1789 site</span>
+          <span class="legend-item"><span class="swatch swatch-route-solid"></span> Documented route</span>
           <span class="legend-item"><span class="swatch swatch-route"></span> Estimated route</span>
         </div>
       </div>
@@ -80,12 +93,18 @@
       </div>
       <div class="dialog-body">
         <p>
-          This atlas distinguishes <strong>Documented Facts</strong> (verified by primary archival records) from
-          <strong>Historical Estimates</strong> (such as exact street-level paths taken by crowds between two documented locations).
+          Every event, location, figure, and route in this atlas is classified using a five-tier evidence standard:
         </p>
+        <ul>
+          <li><strong>◆ Documented Fact:</strong> Directly attested in contemporary primary archival records.</li>
+          <li><strong>◈ Corroborated Claim:</strong> Supported by multiple independent eyewitnesses with minor variations.</li>
+          <li><strong>≈ Historical Estimate:</strong> Approximate counts, timings, or routes reconstructed from surviving records.</li>
+          <li><strong>⚖ Disputed / Attributed:</strong> Accounts, quotes, motives, or portrait attributions where sources disagree.</li>
+          <li><strong>? Unknown / Unrecorded:</strong> Explicit gaps in the surviving historical record.</li>
+        </ul>
         <h2>Primary &amp; Cartographic Sources (1789)</h2>
         <ul>
-          <li><strong>Cartography:</strong> Carte de Cassini (18th c., IGN Géoplateforme WMTS), Edme Verniquet’s <em>Plan de la ville de Paris</em> (1789–1799), and the 1789 Wall of the Farmers-General.</li>
+          <li><strong>Cartography:</strong> Carte de Cassini (18th c., IGN Géoplateforme WMTS), 1789 Wall of the Farmers-General, and approximate 1789 Paris quartiers.</li>
           <li><strong>Archival Records:</strong> <em>Archives parlementaires</em> (Vol. VIII), <em>Procès-verbal des électeurs de Paris</em> (July 1789), Châtelet criminal inquiry depositions (Oct 1789).</li>
           <li><strong>Contemporary Writings:</strong> Camille Desmoulins (<em>La France libre</em>), Abbé Sieyès (<em>Qu’est-ce que le Tiers-État?</em>), Jean-Sylvain Bailly (<em>Mémoires</em>).</li>
         </ul>

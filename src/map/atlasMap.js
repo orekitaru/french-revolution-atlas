@@ -1,5 +1,10 @@
-import { Map as MapLibreMap, NavigationControl, Marker, LngLatBounds } from 'maplibre-gl';
+import { Map as MapLibreMap, NavigationControl, ScaleControl, Marker, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import {
+  PARIS_QUARTIERS_1789,
+  TOLLGATES_BURNED_1789,
+  ROYAL_TROOP_CAMPS_1789
+} from '../data/atlasLayers1789.js';
 
 // Approximate 1789 Seine River path through Paris & western bend toward Sèvres
 const SEINE_GEOJSON = {
@@ -45,7 +50,7 @@ const PARIS_WALL_1789_GEOJSON = {
   }
 };
 
-export function createAtlasMap({ containerId, locations, onSelectLocation }) {
+export function createAtlasMap({ containerId, locations, onSelectLocation, onUserMapInteract }) {
   const map = new MapLibreMap({
     container: containerId,
     center: [2.339, 48.858],
@@ -58,9 +63,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
       sources: {
         osm: {
           type: 'raster',
-          tiles: [
-            'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-          ],
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
           attribution: '© OpenStreetMap contributors · Cassini 1750s © IGN'
         },
@@ -104,17 +107,67 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
   });
 
   map.addControl(new NavigationControl({ showCompass: false }), 'top-left');
+  map.addControl(new ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
+
+  if (onUserMapInteract) {
+    map.on('dragstart', onUserMapInteract);
+    map.on('wheel', onUserMapInteract);
+  }
 
   const markers = new Map();
+  let isLoaded = false;
+  let pendingTemporalIndex = 0;
 
   map.on('load', () => {
-    // 1789 Paris boundary
+    isLoaded = true;
+
+    // 1789 Approximate Quartiers (toggleable)
+    map.addSource('paris-quartiers', { type: 'geojson', data: PARIS_QUARTIERS_1789 });
+    map.addLayer({
+      id: 'paris-quartiers-fill',
+      type: 'fill',
+      source: 'paris-quartiers',
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-color': ['get', 'tint'],
+        'fill-opacity': 0.28
+      }
+    });
+    map.addLayer({
+      id: 'paris-quartiers-line',
+      type: 'line',
+      source: 'paris-quartiers',
+      layout: { visibility: 'none' },
+      paint: {
+        'line-color': '#6e5c45',
+        'line-width': 1.2,
+        'line-dasharray': [2, 2]
+      }
+    });
+    map.addLayer({
+      id: 'paris-quartiers-label',
+      type: 'symbol',
+      source: 'paris-quartiers',
+      layout: {
+        visibility: 'none',
+        'text-field': ['get', 'name'],
+        'text-size': 11,
+        'text-letter-spacing': 0.08
+      },
+      paint: {
+        'text-color': '#4a3c2c',
+        'text-halo-color': '#f5efe2',
+        'text-halo-width': 1.5
+      }
+    });
+
+    // 1789 Paris boundary (Wall of the Farmers-General)
     map.addSource('paris-wall', { type: 'geojson', data: PARIS_WALL_1789_GEOJSON });
     map.addLayer({
       id: 'paris-wall-fill',
       type: 'fill',
       source: 'paris-wall',
-      paint: { 'fill-color': '#e7dcc2', 'fill-opacity': 0.25 }
+      paint: { 'fill-color': '#e7dcc2', 'fill-opacity': 0.18 }
     });
     map.addLayer({
       id: 'paris-wall-line',
@@ -122,8 +175,38 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
       source: 'paris-wall',
       paint: {
         'line-color': '#8b775b',
-        'line-width': 1.5,
+        'line-width': 1.8,
         'line-dasharray': [4, 3]
+      }
+    });
+
+    // Burned Tollgates (July 12+ 1789)
+    map.addSource('tollgates-burned', { type: 'geojson', data: TOLLGATES_BURNED_1789 });
+    map.addLayer({
+      id: 'tollgates-burned-pts',
+      type: 'circle',
+      source: 'tollgates-burned',
+      layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': 5,
+        'circle-color': '#b84a27',
+        'circle-stroke-color': '#fbf7ee',
+        'circle-stroke-width': 1.5
+      }
+    });
+
+    // Royal Troop Camps (June 20 - July 14 1789)
+    map.addSource('royal-troops', { type: 'geojson', data: ROYAL_TROOP_CAMPS_1789 });
+    map.addLayer({
+      id: 'royal-troops-pts',
+      type: 'circle',
+      source: 'royal-troops',
+      layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': 6,
+        'circle-color': '#214563',
+        'circle-stroke-color': '#d8b467',
+        'circle-stroke-width': 2
       }
     });
 
@@ -140,24 +223,66 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
       }
     });
 
-    // Journey route layer
-    map.addSource('journey-route', {
+    // Journey route layers (solid for documented corridors, dashed for estimated/unknown)
+    map.addSource('journey-route-documented', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] }
     });
     map.addLayer({
-      id: 'journey-route-line',
+      id: 'journey-route-documented-line',
       type: 'line',
-      source: 'journey-route',
+      source: 'journey-route-documented',
       paint: {
         'line-color': '#962b2b',
-        'line-width': 3,
-        'line-dasharray': [3, 2],
-        'line-opacity': 0.9
+        'line-width': 3.5,
+        'line-opacity': 0.92
       }
     });
 
-    // Create interactive engraved markers (with archival thumbnail medallions)
+    map.addSource('journey-route-estimated', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] }
+    });
+    map.addLayer({
+      id: 'journey-route-estimated-line',
+      type: 'line',
+      source: 'journey-route-estimated',
+      paint: {
+        'line-color': '#962b2b',
+        'line-width': 3,
+        'line-dasharray': [3, 2.5],
+        'line-opacity': 0.85
+      }
+    });
+
+    // Animated traveler/crowd marker
+    map.addSource('journey-traveler', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] }
+    });
+    map.addLayer({
+      id: 'journey-traveler-halo',
+      type: 'circle',
+      source: 'journey-traveler',
+      paint: {
+        'circle-radius': 13,
+        'circle-color': '#962b2b',
+        'circle-opacity': 0.22
+      }
+    });
+    map.addLayer({
+      id: 'journey-traveler-dot',
+      type: 'circle',
+      source: 'journey-traveler',
+      paint: {
+        'circle-radius': 7,
+        'circle-color': '#962b2b',
+        'circle-stroke-color': '#fbf7ee',
+        'circle-stroke-width': 2.5
+      }
+    });
+
+    // Interactive engraved landmark markers
     for (const loc of locations) {
       const el = document.createElement('button');
       el.type = 'button';
@@ -185,6 +310,8 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
 
       markers.set(loc.id, { marker, el });
     }
+
+    updateTemporalContext(pendingTemporalIndex);
   });
 
   function updateHighlights({ activeLocationIds = [], selectedLocationId = null }) {
@@ -194,21 +321,74 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
     }
   }
 
-  function setJourneyRoute(coordsList) {
-    const src = map.getSource('journey-route');
+  function setJourneySegments(segments) {
+    const docSrc = map.getSource('journey-route-documented');
+    const estSrc = map.getSource('journey-route-estimated');
+    if (!docSrc || !estSrc) return;
+
+    const docFeatures = [];
+    const estFeatures = [];
+    for (const seg of segments || []) {
+      if (!seg.coords || seg.coords.length < 2) continue;
+      const feat = {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: seg.coords }
+      };
+      if (seg.certaintyLevel === 'documented') {
+        docFeatures.push(feat);
+      } else {
+        estFeatures.push(feat);
+      }
+    }
+    docSrc.setData({ type: 'FeatureCollection', features: docFeatures });
+    estSrc.setData({ type: 'FeatureCollection', features: estFeatures });
+  }
+
+  function setTravelerPosition(coords) {
+    const src = map.getSource('journey-traveler');
     if (!src) return;
-    if (!coordsList || coordsList.length < 2) {
+    if (!coords) {
       src.setData({ type: 'FeatureCollection', features: [] });
       return;
     }
     src.setData({
       type: 'Feature',
-      geometry: { type: 'LineString', coordinates: coordsList }
+      geometry: { type: 'Point', coordinates: coords }
     });
+  }
+
+  function updateTemporalContext(momentIndex) {
+    pendingTemporalIndex = momentIndex;
+    if (!isLoaded) return;
+
+    const tollgatesBurned = momentIndex >= 2; // July 12+ 1789
+    const troopsSurrounding = momentIndex >= 1 && momentIndex <= 3; // Jun 20 – Jul 14
+
+    if (map.getLayer('paris-wall-line')) {
+      map.setPaintProperty('paris-wall-line', 'line-color', tollgatesBurned ? '#962b2b' : '#8b775b');
+      map.setPaintProperty('paris-wall-line', 'line-dasharray', tollgatesBurned ? [2, 3] : [4, 2]);
+    }
+    if (map.getLayer('tollgates-burned-pts')) {
+      map.setLayoutProperty('tollgates-burned-pts', 'visibility', tollgatesBurned ? 'visible' : 'none');
+    }
+    if (map.getLayer('royal-troops-pts')) {
+      map.setLayoutProperty('royal-troops-pts', 'visibility', troopsSurrounding ? 'visible' : 'none');
+    }
+  }
+
+  function toggleQuartiers(visible) {
+    const vis = visible ? 'visible' : 'none';
+    for (const id of ['paris-quartiers-fill', 'paris-quartiers-line', 'paris-quartiers-label']) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+    }
   }
 
   function focusLocation(coords, zoom = 13.4) {
     map.flyTo({ center: coords, zoom, duration: 900, essential: true });
+  }
+
+  function easeToPoint(coords, zoom = 13.4) {
+    map.easeTo({ center: coords, zoom, duration: 120, easing: (t) => t });
   }
 
   function fitLocations(coordsList) {
@@ -237,8 +417,12 @@ export function createAtlasMap({ containerId, locations, onSelectLocation }) {
   return {
     map,
     updateHighlights,
-    setJourneyRoute,
+    setJourneySegments,
+    setTravelerPosition,
+    updateTemporalContext,
+    toggleQuartiers,
     focusLocation,
+    easeToPoint,
     fitLocations,
     toggleCassini
   };

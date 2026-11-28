@@ -1,5 +1,6 @@
 import './styles/atlas.css';
 import {
+  EVIDENCE_LEVELS,
   MOMENTS_1789,
   LOCATIONS,
   FIGURES,
@@ -16,7 +17,13 @@ const state = {
   selectedFigureId: null,
   journeyId: JOURNEYS[0].id,
   journeyStopIndex: 0,
-  cassiniVisible: false
+  cassiniVisible: false,
+  quartiersVisible: false,
+  // Autonomous Journey Playback
+  isPlaying: false,
+  playbackSpeed: 1,
+  cameraFollow: true,
+  legProgress: 0 // 0..1 while traveling between stops
 };
 
 const locById = new Map(LOCATIONS.map((l) => [l.id, l]));
@@ -36,6 +43,7 @@ const timelineDateEl = document.getElementById('timeline-date');
 const timelineClimateEl = document.getElementById('timeline-climate');
 const ticksEl = document.getElementById('timeline-ticks');
 const cassiniBtn = document.getElementById('toggle-cassini');
+const quartiersBtn = document.getElementById('toggle-quartiers');
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
 const bastilleDialog = document.getElementById('bastille-3d-dialog');
@@ -81,6 +89,7 @@ function renderHotspotInfo(hs) {
 }
 
 function openBastille3D() {
+  pausePlayback();
   bastilleDialog.showModal();
   if (bastilleViewer) bastilleViewer.dispose();
   bastilleViewer = mountBastille3D(bastilleStage, renderHotspotInfo);
@@ -105,6 +114,20 @@ toggle3dRotateBtn.addEventListener('click', () => {
 reset3dViewBtn.addEventListener('click', () => {
   if (bastilleViewer) bastilleViewer.resetView();
 });
+
+function renderEvidenceBadge(levelKey, customLabel = null) {
+  const info = EVIDENCE_LEVELS[levelKey] || EVIDENCE_LEVELS.documented;
+  return `<span class="badge ${info.badgeClass}" title="${info.description}">${info.symbol} ${customLabel || info.label}</span>`;
+}
+
+function renderSourcesList(sources) {
+  if (!sources || sources.length === 0) return '';
+  return `
+    <ul class="sources-list">
+      ${sources.map((s) => `<li><strong>[${s.type}]</strong> <cite>${s.title}</cite> — ${s.detail}</li>`).join('')}
+    </ul>
+  `;
+}
 
 function renderArchivalPlate(image, alt) {
   if (!image?.url) return '';
@@ -158,6 +181,7 @@ function createPortraitGrid(figureIds, roleOverrides = null) {
       </div>
     `;
     card.addEventListener('click', () => {
+      pausePlayback();
       state.selectedFigureId = fig.id;
       setMode('explore');
     });
@@ -171,6 +195,7 @@ const atlasMap = createAtlasMap({
   containerId: 'map',
   locations: LOCATIONS,
   onSelectLocation: (locId) => {
+    pausePlayback();
     state.selectedLocationId = locId;
     state.selectedFigureId = null;
     if (state.mode === 'journey') {
@@ -180,8 +205,134 @@ const atlasMap = createAtlasMap({
     }
     const loc = locById.get(locId);
     if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.5 : 13.6);
+  },
+  onUserMapInteract: () => {
+    if (state.isPlaying && state.cameraFollow) {
+      state.cameraFollow = false;
+      const recenterBtn = document.getElementById('journey-recenter');
+      if (recenterBtn) recenterBtn.hidden = false;
+    }
   }
 });
+
+// Autonomous Journey Playback Engine
+let rafId = 0;
+let lastFrameTime = 0;
+let playbackPhase = 'dwelling'; // 'dwelling' | 'traveling'
+let phaseElapsedMs = 0;
+
+function getJourneyRouteSegments(journey, upToIndex, partialNextCoords = null) {
+  const segments = [];
+  for (let i = 0; i < upToIndex; i++) {
+    const from = locById.get(journey.stops[i].locationId)?.coords;
+    const to = locById.get(journey.stops[i + 1].locationId)?.coords;
+    if (from && to) {
+      segments.push({
+        coords: [from, to],
+        certaintyLevel: journey.stops[i + 1].routeCertaintyLevel || 'estimate'
+      });
+    }
+  }
+  if (partialNextCoords && upToIndex < journey.stops.length - 1) {
+    const from = locById.get(journey.stops[upToIndex].locationId)?.coords;
+    if (from) {
+      segments.push({
+        coords: [from, partialNextCoords],
+        certaintyLevel: journey.stops[upToIndex + 1].routeCertaintyLevel || 'estimate'
+      });
+    }
+  }
+  return segments;
+}
+
+function updatePlaybackProgressUI() {
+  const fill = document.getElementById('journey-progress-fill');
+  if (!fill) return;
+  const journey = journeyById.get(state.journeyId);
+  const totalLegs = Math.max(1, journey.stops.length - 1);
+  const pct = ((state.journeyStopIndex + state.legProgress) / totalLegs) * 100;
+  fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+}
+
+function playbackTick(now) {
+  if (!state.isPlaying || state.mode !== 'journey') return;
+  if (!lastFrameTime) lastFrameTime = now;
+  const dt = (now - lastFrameTime) * state.playbackSpeed;
+  lastFrameTime = now;
+
+  const journey = journeyById.get(state.journeyId);
+  const DWELL_MS = 4200;
+  const TRAVEL_MS = 2200;
+
+  if (playbackPhase === 'dwelling') {
+    phaseElapsedMs += dt;
+    if (phaseElapsedMs >= DWELL_MS) {
+      if (state.journeyStopIndex >= journey.stops.length - 1) {
+        pausePlayback();
+        renderJourneyPanel();
+        return;
+      }
+      playbackPhase = 'traveling';
+      phaseElapsedMs = 0;
+    }
+  } else if (playbackPhase === 'traveling') {
+    phaseElapsedMs += dt;
+    const t = Math.min(1, phaseElapsedMs / TRAVEL_MS);
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    state.legProgress = eased;
+
+    const from = locById.get(journey.stops[state.journeyStopIndex].locationId)?.coords;
+    const to = locById.get(journey.stops[state.journeyStopIndex + 1].locationId)?.coords;
+    if (from && to) {
+      const current = [
+        from[0] + (to[0] - from[0]) * eased,
+        from[1] + (to[1] - from[1]) * eased
+      ];
+      atlasMap.setTravelerPosition(current);
+      atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, current));
+      if (state.cameraFollow) {
+        const nextIsVersailles = journey.stops[state.journeyStopIndex + 1].locationId === 'versailles';
+        atlasMap.easeToPoint(current, nextIsVersailles ? 11.6 : 13.4);
+      }
+    }
+    updatePlaybackProgressUI();
+
+    if (t >= 1) {
+      state.journeyStopIndex += 1;
+      state.legProgress = 0;
+      playbackPhase = 'dwelling';
+      phaseElapsedMs = 0;
+      render();
+    }
+  }
+
+  rafId = requestAnimationFrame(playbackTick);
+}
+
+function startPlayback() {
+  const journey = journeyById.get(state.journeyId);
+  if (state.journeyStopIndex >= journey.stops.length - 1) {
+    state.journeyStopIndex = 0;
+  }
+  state.isPlaying = true;
+  state.cameraFollow = true;
+  state.legProgress = 0;
+  playbackPhase = 'dwelling';
+  phaseElapsedMs = 0;
+  lastFrameTime = 0;
+  const loc = locById.get(journey.stops[state.journeyStopIndex].locationId);
+  if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.5);
+  render();
+  rafId = requestAnimationFrame(playbackTick);
+}
+
+function pausePlayback() {
+  if (!state.isPlaying) return;
+  state.isPlaying = false;
+  state.legProgress = 0;
+  cancelAnimationFrame(rafId);
+  if (state.mode === 'journey') renderJourneyPanel();
+}
 
 // Build timeline ticks
 MOMENTS_1789.forEach((m, idx) => {
@@ -207,6 +358,7 @@ slider.addEventListener('input', () => {
 });
 
 function setMoment(idx) {
+  pausePlayback();
   state.momentIndex = idx;
   state.selectedLocationId = null;
   state.selectedFigureId = null;
@@ -215,10 +367,12 @@ function setMoment(idx) {
     .map((id) => locById.get(id)?.coords)
     .filter(Boolean);
   atlasMap.fitLocations(coordsList);
+  atlasMap.updateTemporalContext(idx);
   render();
 }
 
 function setMode(mode) {
+  if (mode !== 'journey') pausePlayback();
   state.mode = mode;
   for (const tab of tabButtons) {
     const active = tab.dataset.mode === mode;
@@ -234,7 +388,8 @@ function setMode(mode) {
     const loc = locById.get(stop.locationId);
     if (loc) atlasMap.focusLocation(loc.coords, loc.id === 'versailles' ? 11.4 : 13.5);
   } else {
-    atlasMap.setJourneyRoute([]);
+    atlasMap.setJourneySegments([]);
+    atlasMap.setTravelerPosition(null);
   }
   render();
 }
@@ -247,6 +402,12 @@ cassiniBtn.addEventListener('click', () => {
   state.cassiniVisible = !state.cassiniVisible;
   cassiniBtn.setAttribute('aria-pressed', String(state.cassiniVisible));
   atlasMap.toggleCassini(state.cassiniVisible);
+});
+
+quartiersBtn.addEventListener('click', () => {
+  state.quartiersVisible = !state.quartiersVisible;
+  quartiersBtn.setAttribute('aria-pressed', String(state.quartiersVisible));
+  atlasMap.toggleQuartiers(state.quartiersVisible);
 });
 
 function renderExplorePanel() {
@@ -262,8 +423,9 @@ function renderExplorePanel() {
       <h2 class="dossier-title">${fig.name}</h2>
       <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
       <div class="badge-row">
-        <span class="badge badge-fact">${fig.certainty}</span>
+        ${renderEvidenceBadge(fig.certaintyLevel)}
       </div>
+      ${fig.certaintyNote ? `<p class="certainty-note">${fig.certaintyNote}</p>` : ''}
       <p class="dossier-body">${fig.bio}</p>
       <div class="scene-callout">${fig.turningPoint1789}</div>
       <details class="archival-details" open>
@@ -275,8 +437,8 @@ function renderExplorePanel() {
       <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
       <div class="pill-list" id="fig-locations"></div>
       <details class="archival-details">
-        <summary>Primary Source &amp; Reference</summary>
-        <p>${fig.source}</p>
+        <summary>Primary &amp; Historical Sources</summary>
+        ${renderSourcesList(fig.sources)}
       </details>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', () => {
@@ -313,9 +475,10 @@ function renderExplorePanel() {
       <h2 class="dossier-title">${loc.name}</h2>
       <p class="dossier-subtitle">${loc.district}</p>
       <div class="badge-row">
-        <span class="badge badge-fact">${loc.certainty}</span>
+        ${renderEvidenceBadge(loc.certaintyLevel)}
         ${loc.has3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">Inspect 3D Bastille Fortress</button>` : ''}
       </div>
+      ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
       <div class="scene-callout">${loc.atmosphere}</div>
       <p class="dossier-body">${loc.significance}</p>
       <p class="section-label">Events in 1789</p>
@@ -323,9 +486,9 @@ function renderExplorePanel() {
         ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
       </ul>
       <details class="archival-details">
-        <summary>Deep Context &amp; Archival Source</summary>
+        <summary>Deep Context &amp; Archival Sources</summary>
         <p>${loc.deepContext}</p>
-        <p><strong>Source:</strong> ${loc.source}</p>
+        ${renderSourcesList(loc.sources)}
       </details>
       <p class="section-label" style="margin-top:0.9rem;">People Documented Here (${loc.figureIds.length})</p>
       <div id="loc-figures-slot"></div>
@@ -352,8 +515,9 @@ function renderExplorePanel() {
     <h2 class="dossier-title">${moment.title}</h2>
     <p class="dossier-subtitle">Political climate: ${moment.climate}</p>
     <div class="badge-row">
-      <span class="badge badge-fact">${moment.certainty}</span>
+      ${renderEvidenceBadge(moment.certaintyLevel)}
     </div>
+    ${moment.certaintyNote ? `<p class="certainty-note">${moment.certaintyNote}</p>` : ''}
     <div class="scene-callout">${moment.scene}</div>
     <p class="dossier-body">${moment.summary}</p>
     <details class="archival-details">
@@ -363,9 +527,9 @@ function renderExplorePanel() {
       </ul>
     </details>
     <details class="archival-details">
-      <summary>Deep Context &amp; Primary Source</summary>
+      <summary>Deep Context &amp; Primary Sources</summary>
       <p>${moment.deepContext}</p>
-      <p><strong>Source:</strong> ${moment.source}</p>
+      ${renderSourcesList(moment.sources)}
     </details>
     <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
     <div class="pill-list" id="moment-locations"></div>
@@ -437,24 +601,43 @@ function renderJourneyPanel() {
   const stop = journey.stops[state.journeyStopIndex];
   const loc = locById.get(stop.locationId);
 
-  const routeCoords = journey.stops
-    .slice(0, state.journeyStopIndex + 1)
-    .map((s) => locById.get(s.locationId)?.coords)
-    .filter(Boolean);
-  atlasMap.setJourneyRoute(routeCoords);
+  atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex));
+  if (loc) atlasMap.setTravelerPosition(loc.coords);
 
   container.innerHTML = `
     <p class="dossier-kicker">Autonomous Historical Storytelling</p>
     <div class="journey-selector" id="journey-selector"></div>
-    <hr class="divider">
+    <div class="journey-playback-bar">
+      <div class="playback-row">
+        <div class="header-actions">
+          <button type="button" class="atlas-btn atlas-btn-primary" id="journey-play-toggle">
+            ${state.isPlaying ? '⏸ Pause' : '▶ Play Journey'}
+          </button>
+          <button type="button" class="atlas-btn atlas-btn-outline" id="journey-recenter" ${state.cameraFollow ? 'hidden' : ''}>
+            Re-center Map
+          </button>
+        </div>
+        <div class="playback-speed" role="group" aria-label="Playback speed">
+          ${[0.5, 1, 1.5]
+            .map(
+              (spd) =>
+                `<button type="button" class="speed-btn" data-speed="${spd}" aria-pressed="${state.playbackSpeed === spd}">${spd}×</button>`
+            )
+            .join('')}
+        </div>
+      </div>
+      <div class="playback-track"><div id="journey-progress-fill" class="playback-fill"></div></div>
+      <div class="playback-stops" id="playback-stops"></div>
+    </div>
     <p class="dossier-kicker">Stop ${stop.step} of ${journey.stops.length} · ${stop.date}</p>
     <h2 class="dossier-title">${stop.headline}</h2>
     <p class="dossier-subtitle">Location: <strong>${loc ? loc.name : ''}</strong></p>
     ${loc ? renderArchivalPlate(loc.image, `Historical view of ${loc.name}`) : ''}
     <div class="badge-row">
-      <span class="badge badge-fact">${stop.certainty}</span>
-      <span class="badge badge-estimate">${stop.routeCertainty}</span>
+      ${renderEvidenceBadge(stop.certaintyLevel)}
+      ${renderEvidenceBadge(stop.routeCertaintyLevel, `Route: ${EVIDENCE_LEVELS[stop.routeCertaintyLevel]?.label || 'Estimate'}`)}
     </div>
+    <p class="certainty-note">${stop.certaintyNote} · ${stop.routeCertainty}</p>
     <div class="scene-callout">${stop.scene}</div>
     <p class="dossier-body">${stop.narrative}</p>
     <p class="section-label">Why It Mattered</p>
@@ -463,10 +646,11 @@ function renderJourneyPanel() {
       <summary>Competing Perspectives &amp; Deep Context</summary>
       <p><strong>Competing Views:</strong> ${stop.competingViews}</p>
       <p><strong>Context:</strong> ${stop.deepContext}</p>
+      ${renderSourcesList(stop.sources)}
     </details>
     <figure class="source-figure">
       <blockquote>${stop.quote}</blockquote>
-      <figcaption>Source: <cite>${stop.source}</cite></figcaption>
+      <figcaption>Source: <cite>${stop.sources?.[0]?.title || ''}</cite></figcaption>
     </figure>
     <div class="pill-list" id="stop-actions"></div>
     <p class="section-label">Figures at This Stop (${stop.figureIds.length})</p>
@@ -478,6 +662,9 @@ function renderJourneyPanel() {
     </div>
   `;
 
+  updatePlaybackProgressUI();
+
+  // Journey selector
   const selector = container.querySelector('#journey-selector');
   JOURNEYS.forEach((j) => {
     const btn = document.createElement('button');
@@ -486,6 +673,7 @@ function renderJourneyPanel() {
     btn.setAttribute('aria-pressed', String(j.id === state.journeyId));
     btn.innerHTML = `<strong>${j.title}</strong><span>${j.durationLabel}</span>`;
     btn.addEventListener('click', () => {
+      pausePlayback();
       state.journeyId = j.id;
       state.journeyStopIndex = 0;
       const firstLoc = locById.get(j.stops[0].locationId);
@@ -495,6 +683,46 @@ function renderJourneyPanel() {
     selector.appendChild(btn);
   });
 
+  // Play / Pause & Speed & Stop dots
+  container.querySelector('#journey-play-toggle').addEventListener('click', () => {
+    if (state.isPlaying) {
+      pausePlayback();
+    } else {
+      startPlayback();
+    }
+  });
+
+  container.querySelector('#journey-recenter').addEventListener('click', () => {
+    state.cameraFollow = true;
+    const target = locById.get(stop.locationId);
+    if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+    renderJourneyPanel();
+  });
+
+  container.querySelectorAll('.speed-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.playbackSpeed = Number(btn.dataset.speed);
+      renderJourneyPanel();
+    });
+  });
+
+  const stopsContainer = container.querySelector('#playback-stops');
+  journey.stops.forEach((s, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'stop-dot';
+    dot.textContent = `Stop ${s.step}`;
+    if (idx === state.journeyStopIndex) dot.setAttribute('aria-current', 'step');
+    dot.addEventListener('click', () => {
+      pausePlayback();
+      state.journeyStopIndex = idx;
+      const target = locById.get(s.locationId);
+      if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
+      render();
+    });
+    stopsContainer.appendChild(dot);
+  });
+
   const actions = container.querySelector('#stop-actions');
   if (loc) {
     actions.appendChild(
@@ -502,6 +730,7 @@ function renderJourneyPanel() {
         label: `Pause & Inspect ${loc.name}`,
         imageUrl: loc.image?.url,
         onClick: () => {
+          pausePlayback();
           state.selectedLocationId = loc.id;
           setMode('explore');
         }
@@ -523,6 +752,7 @@ function renderJourneyPanel() {
 
   container.querySelector('#journey-prev').addEventListener('click', () => {
     if (state.journeyStopIndex > 0) {
+      pausePlayback();
       state.journeyStopIndex -= 1;
       const target = locById.get(journey.stops[state.journeyStopIndex].locationId);
       if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
@@ -532,6 +762,7 @@ function renderJourneyPanel() {
 
   container.querySelector('#journey-next').addEventListener('click', () => {
     if (state.journeyStopIndex < journey.stops.length - 1) {
+      pausePlayback();
       state.journeyStopIndex += 1;
       const target = locById.get(journey.stops[state.journeyStopIndex].locationId);
       if (target) atlasMap.focusLocation(target.coords, target.id === 'versailles' ? 11.4 : 13.5);
