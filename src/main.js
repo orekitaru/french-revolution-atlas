@@ -30,6 +30,7 @@ const panels = {
   city: document.getElementById('panel-city'),
   journey: document.getElementById('panel-journey')
 };
+const dossierPanelEl = document.querySelector('.dossier-panel');
 const slider = document.getElementById('moment-slider');
 const timelineDateEl = document.getElementById('timeline-date');
 const timelineClimateEl = document.getElementById('timeline-climate');
@@ -567,6 +568,7 @@ function render() {
   if (state.mode === 'explore') renderExplorePanel();
   if (state.mode === 'city') renderCityPanel();
   if (state.mode === 'journey') renderJourneyPanel();
+  if (dossierPanelEl) dossierPanelEl.scrollTop = 0;
 }
 
 render();

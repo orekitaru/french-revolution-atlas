@@ -525,8 +525,13 @@ body {
 }
 
 /* 3D Monument Viewer Modal */
+#bastille-3d-dialog {
+  max-width: min(960px, 95vw);
+  width: min(960px, 95vw);
+}
+
 .dialog-frame-3d {
-  width: min(940px, 95vw);
+  width: 100%;
 }
 
 .layout-3d {
