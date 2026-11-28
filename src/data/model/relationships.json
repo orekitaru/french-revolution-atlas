@@ -1,5 +1,55 @@
 [
   {
+    "id": "rel-desmoulins-robespierre",
+    "fromId": "camille-desmoulins",
+    "toId": "maximilien-robespierre",
+    "type": "schoolmates_allies",
+    "date": { "precision": "range", "start": "1789", "end": "1793", "display": "From Louis-le-Grand through 1789" },
+    "statement": "Former classmates at Collège Louis-le-Grand who remained political allies in 1789.",
+    "certainty": "documented",
+    "sourceIds": ["src-leuwers-desmoulins", "src-mcphee-robespierre"]
+  },
+  {
+    "id": "rel-desmoulins-danton",
+    "fromId": "camille-desmoulins",
+    "toId": "georges-danton",
+    "type": "political_ally",
+    "date": { "precision": "year", "start": "1789", "display": "1789" },
+    "statement": "Allied Left Bank activists and Cordeliers circle voices in 1789.",
+    "certainty": "documented",
+    "sourceIds": ["src-leuwers-desmoulins", "src-lawday-danton"]
+  },
+  {
+    "id": "rel-lafayette-bailly",
+    "fromId": "marquis-de-lafayette",
+    "toId": "jean-sylvain-bailly",
+    "type": "governing_partners",
+    "date": { "precision": "range", "start": "1789-07-15", "end": "1789-10", "display": "July–October 1789" },
+    "statement": "Co-led Paris's moderate municipal government as National Guard commander and Mayor.",
+    "certainty": "documented",
+    "sourceIds": ["src-actes-commune", "src-bailly-memoires"]
+  },
+  {
+    "id": "rel-marat-lafayette",
+    "fromId": "jean-paul-marat",
+    "toId": "marquis-de-lafayette",
+    "type": "political_rival",
+    "date": { "precision": "range", "start": "1789-09", "end": "1789-10", "display": "Sept–Oct 1789" },
+    "statement": "Marat bitterly attacked Lafayette in L’Ami du peuple for moderating popular action.",
+    "certainty": "documented",
+    "sourceIds": ["src-marat-ami-peuple"]
+  },
+  {
+    "id": "rel-danton-marat",
+    "fromId": "georges-danton",
+    "toId": "jean-paul-marat",
+    "type": "protector_ally",
+    "date": { "precision": "range", "start": "1789-09", "end": "1789-10", "display": "Late 1789" },
+    "statement": "Danton's Cordeliers District sheltered Marat against municipal arrest warrants.",
+    "certainty": "documented",
+    "sourceIds": ["src-cordeliers-minutes", "src-lawday-danton"]
+  },
+  {
     "id": "rel-maillard-launay-jul14",
     "fromId": "stanislas-maillard",
     "toId": "marquis-de-launay",
@@ -8,6 +58,16 @@
     "statement": "Maillard crossed the plank bridge over the Bastille moat to receive de Launay's capitulation note.",
     "certainty": "corroborated",
     "sourceIds": ["src-vainqueurs-bastille", "src-chatelet-oct1789"]
+  },
+  {
+    "id": "rel-sieyes-robespierre",
+    "fromId": "abbe-sieyes",
+    "toId": "maximilien-robespierre",
+    "type": "ideological_clash",
+    "date": { "precision": "range", "start": "1789-08", "end": "1789-10", "display": "Aug–Oct 1789" },
+    "statement": "Clashed over Sieyès's distinction between 'active' (tax-paying) and 'passive' citizens.",
+    "certainty": "documented",
+    "sourceIds": ["src-archives-parlementaires-v8", "src-robespierre-oeuvres"]
   },
   {
     "id": "rel-desmoulins-maillard-seq",
