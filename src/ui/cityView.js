@@ -16,10 +16,6 @@ export function renderCityView({
   onThemeChange,
   onSelectLocation
 }) {
-  const filteredLocs =
-    cityTheme === 'all' ? locations : locations.filter((l) => l.theme === cityTheme);
-  const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
-
   container.innerHTML = `
     <p class="dossier-kicker">Urban Snapshot · Paris, 1789</p>
     <h2 class="dossier-title">${cityContext.title}</h2>
@@ -47,7 +43,7 @@ export function renderCityView({
           .join('')}
       </ul>
     </details>
-    <p class="section-label" style="margin-top:0.9rem;">Explore Paris by Theme (${filteredLocs.length} ${siteNoun})</p>
+    <p class="section-label" id="city-theme-heading" style="margin-top:0.9rem;"></p>
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
       ${CITY_THEMES
         .map(
@@ -59,18 +55,36 @@ export function renderCityView({
     <div class="pill-list" id="city-landmarks"></div>
   `;
 
+  function updateFilteredLandmarks(activeTheme) {
+    const filteredLocs =
+      activeTheme === 'all' ? locations : locations.filter((l) => l.theme === activeTheme);
+    const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
+    container.querySelector('#city-theme-heading').textContent = `Explore Paris by Theme (${filteredLocs.length} ${siteNoun})`;
+
+    container.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.theme === activeTheme));
+    });
+
+    const list = container.querySelector('#city-landmarks');
+    list.innerHTML = '';
+    filteredLocs.forEach((loc) => {
+      list.appendChild(
+        createEntityPill({
+          label: loc.name,
+          imageUrl: loc.image?.url,
+          onClick: () => onSelectLocation(loc)
+        })
+      );
+    });
+  }
+
   container.querySelectorAll('.filter-pill').forEach((btn) => {
-    btn.addEventListener('click', () => onThemeChange(btn.dataset.theme));
+    btn.addEventListener('click', () => {
+      const nextTheme = btn.dataset.theme;
+      updateFilteredLandmarks(nextTheme);
+      if (onThemeChange) onThemeChange(nextTheme);
+    });
   });
 
-  const list = container.querySelector('#city-landmarks');
-  filteredLocs.forEach((loc) => {
-    list.appendChild(
-      createEntityPill({
-        label: loc.name,
-        imageUrl: loc.image?.url,
-        onClick: () => onSelectLocation(loc)
-      })
-    );
-  });
+  updateFilteredLandmarks(cityTheme);
 }

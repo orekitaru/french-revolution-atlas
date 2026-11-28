@@ -390,7 +390,6 @@ function render() {
       institutions: atlasStore.institutions,
       onThemeChange: (theme) => {
         state.cityTheme = theme;
-        render();
       },
       onSelectLocation: handleLocationSelect
     });
