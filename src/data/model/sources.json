@@ -1,0 +1,83 @@
+[
+  {
+    "id": "src-desmoulins-france-libre",
+    "title": "La France libre",
+    "authorOrRecord": "Camille Desmoulins",
+    "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
+    "type": "primary",
+    "repository": "BnF Gallica / Printed pamphlet",
+    "notes": "Published shortly after the July 14 uprising; includes Desmoulins's own account of events."
+  },
+  {
+    "id": "src-desmoulins-correspondance",
+    "title": "Correspondance (Letter to his father, July 1789)",
+    "authorOrRecord": "Camille Desmoulins",
+    "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
+    "type": "primary",
+    "repository": "Archival letters",
+    "notes": "Personal letter recounting the Palais-Royal speech."
+  },
+  {
+    "id": "src-chatelet-jul1789",
+    "title": "Châtelet eyewitness depositions (July 1789 events)",
+    "authorOrRecord": "Châtelet de Paris court records",
+    "date": { "precision": "year", "start": "1789", "display": "1789" },
+    "type": "primary",
+    "repository": "Archives nationales, Paris",
+    "notes": "Judicial testimonies collected after the July insurrection."
+  },
+  {
+    "id": "src-proces-verbal-electeurs",
+    "title": "Procès-verbal des électeurs de Paris",
+    "authorOrRecord": "Assembly of Paris Electors",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+    "type": "primary",
+    "repository": "Paris Municipal Archives",
+    "notes": "Official minutes of the Paris electors at Hôtel de Ville."
+  },
+  {
+    "id": "src-vainqueurs-bastille",
+    "title": "Official Roll of the Vainqueurs de la Bastille",
+    "authorOrRecord": "Commune of Paris",
+    "date": { "precision": "range", "start": "1789-07", "end": "1790-06", "display": "1789–1790" },
+    "type": "primary",
+    "repository": "Archives nationales",
+    "notes": "Official list of recognized participants in the Bastille siege."
+  },
+  {
+    "id": "src-young-travels",
+    "title": "Travels in France during the years 1787, 1788, and 1789",
+    "authorOrRecord": "Arthur Young",
+    "date": { "precision": "day", "start": "1789-06-09", "display": "June–July 1789" },
+    "type": "primary",
+    "repository": "Published travelogue (1792)",
+    "notes": "Contemporary British observer describing the Palais-Royal pamphlet market."
+  },
+  {
+    "id": "src-chatelet-oct1789",
+    "title": "Procédure criminelle instruite au Châtelet de Paris",
+    "authorOrRecord": "Châtelet de Paris",
+    "date": { "precision": "range", "start": "1789-10", "end": "1790-08", "display": "1789–1790" },
+    "type": "primary",
+    "repository": "Archives nationales",
+    "notes": "Contains Stanislas Maillard's formal deposition on 1789 events."
+  },
+  {
+    "id": "src-leuwers-desmoulins",
+    "title": "Camille et Lucile Desmoulins: Un rêve de gloire",
+    "authorOrRecord": "Hervé Leuwers",
+    "date": { "precision": "year", "start": "2018", "display": "2018" },
+    "type": "secondary",
+    "repository": "Fayard",
+    "notes": "Modern scholarly biography."
+  },
+  {
+    "id": "src-wikimedia-launay-presume",
+    "title": "Portrait présumé de Bernard Jourdan, marquis de Launay",
+    "authorOrRecord": "Unattributed 18th-century painting",
+    "date": { "precision": "uncertain", "display": "Late 18th century (date & sitter uncertain)" },
+    "type": "primary",
+    "repository": "Wikimedia Commons / French collection",
+    "notes": "Traditional attribution; sitter identity is not conclusively proven."
+  }
+]

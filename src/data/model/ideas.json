@@ -1,0 +1,20 @@
+[
+  {
+    "id": "popular-sovereignty",
+    "name": "Popular Sovereignty",
+    "summary": "The principle that ultimate political legitimacy resides in the nation and its citizens rather than the monarch.",
+    "proponentIds": ["camille-desmoulins", "stanislas-maillard"],
+    "opponentIds": [],
+    "eventIds": ["jul-12", "jul-14"],
+    "sourceIds": ["src-desmoulins-france-libre"]
+  },
+  {
+    "id": "press-freedom",
+    "name": "Freedom of the Press",
+    "summary": "The collapse of royal censorship in 1789, turning Parisian cafés, arcades, and print shops into engines of political mobilization.",
+    "proponentIds": ["camille-desmoulins"],
+    "opponentIds": [],
+    "eventIds": ["jul-12"],
+    "sourceIds": ["src-desmoulins-france-libre", "src-young-travels"]
+  }
+]

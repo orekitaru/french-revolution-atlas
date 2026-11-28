@@ -1,0 +1,104 @@
+[
+  {
+    "id": "camille-desmoulins",
+    "name": "Camille Desmoulins",
+    "dates": { "precision": "range", "start": "1760", "end": "1794", "display": "1760–1794" },
+    "role": "Journalist & Revolutionary Orator",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Camille_Desmoulins.jpg",
+      "caption": "Portrait of Camille Desmoulins (Musée Carnavalet / Wikimedia Commons)."
+    },
+    "presences": [
+      {
+        "locationId": "palais-royal",
+        "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
+        "roleAtLocation": "Leapt onto a café table outside Café de Foy to warn of royalist troops and urge citizens to wear green cockades.",
+        "certainty": "corroborated",
+        "uncertaintyNote": "His speech is corroborated by witnesses and letters; the exact minute (~3:30 PM) and verbatim wording were reconstructed afterward.",
+        "sourceIds": ["src-desmoulins-correspondance", "src-chatelet-jul1789"]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-desmoulins-france-libre",
+        "statement": "Published La France libre in July 1789 advocating radical press freedom and early republican ideas.",
+        "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-desmoulins-france-libre", "src-leuwers-desmoulins"]
+      }
+    ]
+  },
+  {
+    "id": "marquis-de-launay",
+    "name": "Bernard-René Jourdan de Launay",
+    "dates": { "precision": "range", "start": "1740", "end": "1789-07-14", "display": "1740–1789" },
+    "role": "Governor of the Bastille",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Portrait_pr%C3%A9sum%C3%A9_de_Bernard_Jourdan%2C_marquis_de_Launay_%281740-14_juillet_1789%29%2C_gouverneur_de_la_Bastille_01.jpg",
+      "caption": "Presumed portrait of Marquis de Launay (traditional attribution)."
+    },
+    "presences": [
+      {
+        "locationId": "bastille",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "roleAtLocation": "Commanded the Bastille garrison until surrendering around 5:00 PM.",
+        "certainty": "documented",
+        "uncertaintyNote": "Surrender is documented; exact surrender hour (~5:00 PM) is approximate.",
+        "sourceIds": ["src-proces-verbal-electeurs"]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-launay-death",
+        "statement": "Killed by the crowd outside Hôtel de Ville after surrendering the Bastille.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
+      },
+      {
+        "id": "claim-launay-first-shot",
+        "statement": "Responsibility for firing the first fatal volley in the Bastille's outer courtyard.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "disputed",
+        "uncertaintyNote": "Surviving garrison members and besiegers gave conflicting accounts of whether de Launay ordered fire or panicked defenders shot first.",
+        "sourceIds": ["src-vainqueurs-bastille", "src-chatelet-jul1789"]
+      },
+      {
+        "id": "claim-launay-portrait",
+        "statement": "Traditional portrait identification as Bernard-René Jourdan de Launay.",
+        "date": { "precision": "uncertain", "display": "Late 18th century (uncertain)" },
+        "certainty": "disputed",
+        "uncertaintyNote": "Cataloged as 'Portrait présumé'; sitter identity is not conclusively verified.",
+        "sourceIds": ["src-wikimedia-launay-presume"]
+      }
+    ]
+  },
+  {
+    "id": "stanislas-maillard",
+    "name": "Stanislas-Marie Maillard",
+    "dates": { "precision": "range", "start": "1763", "end": "1794", "display": "1763–1794" },
+    "role": "Bailiff's Clerk & Insurrection Leader",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Stanislas-marie-maillard.jpg",
+      "caption": "Engraved portrait of Stanislas-Marie Maillard (Wikimedia Commons)."
+    },
+    "presences": [
+      {
+        "locationId": "bastille",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "roleAtLocation": "Crossed a narrow plank over the Bastille moat to receive Governor de Launay's capitulation note.",
+        "certainty": "corroborated",
+        "sourceIds": ["src-vainqueurs-bastille", "src-chatelet-oct1789"]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-maillard-bastille-plank",
+        "statement": "Entered the Bastille across a plank bridge during the final negotiation on July 14, 1789.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "corroborated",
+        "sourceIds": ["src-vainqueurs-bastille", "src-chatelet-oct1789"]
+      }
+    ]
+  }
+]

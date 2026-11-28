@@ -1,0 +1,18 @@
+[
+  {
+    "id": "paris-commune",
+    "name": "Commune of Paris (Assembly of Electors)",
+    "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1795", "display": "July 1789–1795" },
+    "headquartersLocationId": "palais-royal",
+    "description": "Revolutionary municipal government formed by Paris's electors during the July 1789 crisis.",
+    "claims": [
+      {
+        "id": "claim-commune-formation",
+        "statement": "Paris electors organized a permanent municipal committee in mid-July 1789 to govern the city and raise a citizen militia.",
+        "date": { "precision": "range", "start": "1789-07-13", "end": "1789-07-15", "display": "13–15 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs"]
+      }
+    ]
+  }
+]

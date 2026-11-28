@@ -1,0 +1,57 @@
+[
+  {
+    "id": "palais-royal",
+    "name": "Palais-Royal",
+    "district": "District of Saint-Roch / Palais-Royal",
+    "coords": [2.3376, 48.8649],
+    "zoomHint": 13.6,
+    "category": "Political Forum",
+    "theme": "press",
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Palais-Royal_Exterior.jpg",
+      "caption": "Palais-Royal galleries and courtyard, Paris (Wikimedia Commons)."
+    },
+    "claims": [
+      {
+        "id": "claim-pr-immunity",
+        "statement": "Owned by the Duc d'Orléans and barred to royal police, the Palais-Royal arcades and cafés served as Paris's de facto free-speech sanctuary in 1789.",
+        "date": { "precision": "range", "start": "1789-05", "end": "1789-10", "display": "Spring–Autumn 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-young-travels", "src-desmoulins-correspondance"]
+      }
+    ]
+  },
+  {
+    "id": "bastille",
+    "name": "The Bastille",
+    "district": "Faubourg Saint-Antoine",
+    "coords": [2.3691, 48.8532],
+    "zoomHint": 13.6,
+    "category": "Fortress-Prison",
+    "theme": "power",
+    "media3D": {
+      "component": "bastille3d",
+      "label": "Inspect 3D Bastille Fortress"
+    },
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Prise_de_la_Bastille.jpg",
+      "caption": "Storming of the Bastille, watercolor by Jean-Pierre Houël, 1789 (BnF)."
+    },
+    "claims": [
+      {
+        "id": "claim-bastille-garrison",
+        "statement": "On July 14, 1789, the Bastille held only 7 prisoners, defended by 82 invalid soldiers and 32 Swiss guards, alongside roughly 250 barrels of gunpowder.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
+      },
+      {
+        "id": "claim-bastille-demolition",
+        "statement": "Contractor Pierre-François Palloy began dismantling the fortress on July 15, 1789.",
+        "date": { "precision": "day", "start": "1789-07-15", "display": "15 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs"]
+      }
+    ]
+  }
+]

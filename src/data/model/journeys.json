@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sample-spark-slice",
+    "title": "The Spark of July 12–14 (Model Sample)",
+    "stops": [
+      {
+        "step": 1,
+        "eventId": "jul-12",
+        "locationId": "palais-royal",
+        "figureIds": ["camille-desmoulins"],
+        "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
+        "headline": "“To arms!” outside Café de Foy",
+        "narrative": "Camille Desmoulins rallies crowds at the Palais-Royal after word arrives of Jacques Necker's dismissal.",
+        "readingTimeSec": 12,
+        "route": {
+          "waypoints": [[2.3376, 48.8649]],
+          "certainty": "documented",
+          "note": "Documented starting point at Café de Foy."
+        },
+        "certainty": "corroborated",
+        "sourceIds": ["src-desmoulins-correspondance", "src-chatelet-jul1789"]
+      },
+      {
+        "step": 2,
+        "eventId": "jul-14",
+        "locationId": "bastille",
+        "figureIds": ["marquis-de-launay", "stanislas-maillard"],
+        "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, Afternoon" },
+        "headline": "Fall of the Bastille",
+        "narrative": "Armed citizens and defected Gardes-Françaises force Governor de Launay to surrender the fortress.",
+        "readingTimeSec": 15,
+        "route": {
+          "waypoints": [[2.3376, 48.8649], [2.3522, 48.8566], [2.3691, 48.8532]],
+          "certainty": "estimate",
+          "note": "Approximate eastbound movement; multiple crowd columns used different streets."
+        },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
+      }
+    ]
+  }
+]

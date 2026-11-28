@@ -1,0 +1,27 @@
+[
+  {
+    "id": "rel-maillard-launay-jul14",
+    "fromId": "stanislas-maillard",
+    "toId": "marquis-de-launay",
+    "type": "negotiated_surrender",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+    "statement": "Maillard crossed the plank bridge over the Bastille moat to receive de Launay's capitulation note.",
+    "certainty": "corroborated",
+    "sourceIds": ["src-vainqueurs-bastille", "src-chatelet-oct1789"]
+  },
+  {
+    "id": "rel-desmoulins-maillard-seq",
+    "fromId": "camille-desmoulins",
+    "toId": "stanislas-maillard",
+    "type": "parallel_insurgents",
+    "date": {
+      "precision": "sequence_only",
+      "orderHint": 1,
+      "display": "July 12–14, 1789 (exact meeting unrecorded)"
+    },
+    "statement": "Both participated in the July 1789 Parisian insurrection, though no direct July 14 meeting between them is recorded.",
+    "certainty": "unknown",
+    "uncertaintyNote": "Chronological sequence of their actions is known, but whether they coordinated directly on July 14 is unrecorded.",
+    "sourceIds": []
+  }
+]

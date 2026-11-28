@@ -1,0 +1,49 @@
+[
+  {
+    "id": "jul-12",
+    "title": "Call to Arms at the Palais-Royal",
+    "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, 1789" },
+    "climate": "Street Mobilization",
+    "locationIds": ["palais-royal"],
+    "figureIds": ["camille-desmoulins"],
+    "institutionIds": ["paris-commune"],
+    "ideaIds": ["press-freedom", "popular-sovereignty"],
+    "claims": [
+      {
+        "id": "claim-jul12-speech",
+        "statement": "News of Jacques Necker's dismissal sparked a mass rally at the Palais-Royal where Camille Desmoulins called citizens to arms.",
+        "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
+        "certainty": "corroborated",
+        "uncertaintyNote": "Exact timing (~3:30 PM) varies across eyewitness accounts.",
+        "sourceIds": ["src-desmoulins-correspondance", "src-chatelet-jul1789"]
+      }
+    ]
+  },
+  {
+    "id": "jul-14",
+    "title": "Storming of the Bastille",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789" },
+    "climate": "Armed Insurrection",
+    "locationIds": ["bastille"],
+    "figureIds": ["marquis-de-launay", "stanislas-maillard", "camille-desmoulins"],
+    "institutionIds": ["paris-commune"],
+    "ideaIds": ["popular-sovereignty"],
+    "claims": [
+      {
+        "id": "claim-jul14-surrender",
+        "statement": "Following an afternoon siege with cannons brought by defected Gardes-Françaises, Governor de Launay surrendered the Bastille.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
+      },
+      {
+        "id": "claim-jul14-casualties",
+        "statement": "Between 83 and 98 attackers were killed during the assault on the Bastille.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "certainty": "estimate",
+        "uncertaintyNote": "Total varies slightly across parish burial lists and Vainqueurs rolls.",
+        "sourceIds": ["src-vainqueurs-bastille"]
+      }
+    ]
+  }
+]
