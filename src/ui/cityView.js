@@ -12,6 +12,7 @@ export function renderCityView({
   cityTheme,
   cityContext,
   locations,
+  institutions,
   onThemeChange,
   onSelectLocation
 }) {
@@ -20,7 +21,7 @@ export function renderCityView({
   const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
 
   container.innerHTML = `
-    <p class="dossier-kicker">City Environment · 1789</p>
+    <p class="dossier-kicker">Urban Snapshot · Paris, 1789</p>
     <h2 class="dossier-title">${cityContext.title}</h2>
     <p class="dossier-body">${cityContext.summary}</p>
     <div class="city-grid">
@@ -35,7 +36,18 @@ export function renderCityView({
         )
         .join('')}
     </div>
-    <p class="section-label">Explore Paris by Theme (${filteredLocs.length} ${siteNoun})</p>
+    <details class="archival-details">
+      <summary>1789 Institutions &amp; Bodies (${institutions.length})</summary>
+      <ul class="perspectives-list">
+        ${institutions
+          .map(
+            (inst) =>
+              `<li><strong>${inst.name} (${inst.activeRange?.display || ''})</strong>${inst.description}</li>`
+          )
+          .join('')}
+      </ul>
+    </details>
+    <p class="section-label" style="margin-top:0.9rem;">Explore Paris by Theme (${filteredLocs.length} ${siteNoun})</p>
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
       ${CITY_THEMES
         .map(

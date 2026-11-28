@@ -4,7 +4,8 @@ import {
   LOCATIONS,
   FIGURES,
   JOURNEYS,
-  CITY_CONTEXT_1789
+  CITY_CONTEXT_1789,
+  atlasStore
 } from './data/atlasStore.js';
 import { createAtlasMap } from './map/atlasMap.js';
 import { attachLightDismissFallback } from './ui/components.js';
@@ -12,6 +13,7 @@ import { initSearchBar } from './ui/searchBar.js';
 import { createModal3DController } from './ui/modal3d.js';
 import { renderExploreView } from './ui/exploreView.js';
 import { renderCityView } from './ui/cityView.js';
+import { renderIdeasView } from './ui/ideasView.js';
 import { renderJourneyView } from './ui/journeyView.js';
 import {
   createPlaybackEngine,
@@ -19,10 +21,11 @@ import {
 } from './journey/playbackEngine.js';
 
 const state = {
-  mode: 'explore', // 'explore' | 'city' | 'journey'
+  mode: 'explore', // 'explore' | 'city' | 'ideas' | 'journey'
   momentIndex: 0,
   selectedLocationId: null,
   selectedFigureId: null,
+  selectedIdeaId: atlasStore.ideas[0]?.id || null,
   cityTheme: 'all', // 'all' | 'press' | 'markets' | 'power'
   journeyId: JOURNEYS[0].id,
   journeyStopIndex: 0,
@@ -47,6 +50,7 @@ const tabButtons = [...document.querySelectorAll('.mode-tab')];
 const panels = {
   explore: document.getElementById('panel-explore'),
   city: document.getElementById('panel-city'),
+  ideas: document.getElementById('panel-ideas'),
   journey: document.getElementById('panel-journey')
 };
 const dossierPanelEl = document.querySelector('.dossier-panel');
@@ -58,6 +62,39 @@ const cassiniBtn = document.getElementById('toggle-cassini');
 const quartiersBtn = document.getElementById('toggle-quartiers');
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
+const landingOverlay = document.getElementById('landing-overlay');
+const openIntroBtn = document.getElementById('open-intro-btn');
+
+// Landing overlay lifecycle (dismissible in 1 click, remembered per session)
+function dismissLanding(targetMode = null) {
+  if (landingOverlay) landingOverlay.hidden = true;
+  try {
+    sessionStorage.setItem('atlas_intro_seen', '1');
+  } catch {
+    // Ignore storage errors
+  }
+  if (targetMode) setMode(targetMode);
+}
+
+try {
+  if (sessionStorage.getItem('atlas_intro_seen') === '1' && landingOverlay) {
+    landingOverlay.hidden = true;
+  }
+} catch {
+  // Keep default visibility
+}
+
+document.getElementById('landing-enter-explore')?.addEventListener('click', () => dismissLanding('explore'));
+document.getElementById('landing-enter-journey')?.addEventListener('click', () => dismissLanding('journey'));
+document.getElementById('landing-enter-city')?.addEventListener('click', () => dismissLanding('city'));
+openIntroBtn?.addEventListener('click', () => {
+  if (landingOverlay) landingOverlay.hidden = false;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && landingOverlay && !landingOverlay.hidden) {
+    dismissLanding();
+  }
+});
 
 attachLightDismissFallback(sourcesDialog);
 openSourcesBtn.addEventListener('click', () => sourcesDialog.showModal());
@@ -77,6 +114,9 @@ initSearchBar({
   figures: FIGURES,
   locations: LOCATIONS,
   moments: MOMENTS_1789,
+  ideas: atlasStore.ideas,
+  institutions: atlasStore.institutions,
+  journeys: JOURNEYS,
   onSelectFigure: (figId) => {
     pausePlayback();
     state.selectedFigureId = figId;
@@ -93,6 +133,15 @@ initSearchBar({
   onSelectMoment: (idx) => {
     setMode('explore');
     setMoment(idx);
+  },
+  onSelectIdea: (ideaId) => {
+    state.selectedIdeaId = ideaId;
+    setMode('ideas');
+  },
+  onSelectJourney: (journeyId) => {
+    state.journeyId = journeyId;
+    state.journeyStopIndex = 0;
+    setMode('journey');
   }
 });
 
@@ -103,7 +152,7 @@ const atlasMap = createAtlasMap({
     pausePlayback();
     state.selectedLocationId = locId;
     state.selectedFigureId = null;
-    if (state.mode === 'journey') {
+    if (state.mode !== 'explore') {
       setMode('explore');
     } else {
       render();
@@ -190,7 +239,6 @@ function pausePlayback() {
   if (state.mode === 'journey') render();
 }
 
-// Auto-pause if user scrolls the narrative panel while documentary is playing
 if (dossierPanelEl) {
   dossierPanelEl.addEventListener(
     'wheel',
@@ -308,6 +356,10 @@ function render() {
     atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, locById));
     const stopLoc = locById.get(stop.locationId);
     if (stopLoc) atlasMap.setTravelerPosition(stopLoc.coords);
+  } else if (state.mode === 'ideas') {
+    const idea = atlasStore.getIdea(state.selectedIdeaId) || atlasStore.ideas[0];
+    const linkedEvents = (idea.eventIds || []).map((id) => eventById.get(id)).filter(Boolean);
+    activeLocationIds = [...new Set(linkedEvents.flatMap((ev) => ev.locationIds || []))];
   }
 
   atlasMap.updateHighlights({ activeLocationIds, selectedLocationId });
@@ -335,9 +387,34 @@ function render() {
       cityTheme: state.cityTheme,
       cityContext: CITY_CONTEXT_1789,
       locations: LOCATIONS,
+      institutions: atlasStore.institutions,
       onThemeChange: (theme) => {
         state.cityTheme = theme;
         render();
+      },
+      onSelectLocation: handleLocationSelect
+    });
+  }
+  if (state.mode === 'ideas') {
+    renderIdeasView({
+      container: panels.ideas,
+      ideas: atlasStore.ideas,
+      selectedIdeaId: state.selectedIdeaId,
+      figById,
+      eventById,
+      locById,
+      hydrateSources: atlasStore.hydrateSources,
+      onSelectIdea: (ideaId) => {
+        state.selectedIdeaId = ideaId;
+        render();
+      },
+      onSelectFigure: handlePortraitSelect,
+      onSelectEvent: (eventId) => {
+        const idx = MOMENTS_1789.findIndex((m) => m.id === eventId);
+        if (idx >= 0) {
+          setMode('explore');
+          setMoment(idx);
+        }
       },
       onSelectLocation: handleLocationSelect
     });

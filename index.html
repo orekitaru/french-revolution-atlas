@@ -12,7 +12,7 @@
   <div class="atlas-shell">
     <header class="atlas-header">
       <div class="brand">
-        <span class="brand-kicker">Interactive Historical Atlas</span>
+        <span class="brand-kicker">Interactive Historical Atlas · Archive &amp; Documentary</span>
         <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789</span></h1>
       </div>
 
@@ -21,7 +21,10 @@
           Explore
         </button>
         <button type="button" role="tab" id="tab-city" class="mode-tab" aria-selected="false" data-mode="city">
-          City: Paris 1789
+          Paris 1789
+        </button>
+        <button type="button" role="tab" id="tab-ideas" class="mode-tab" aria-selected="false" data-mode="ideas">
+          Ideas
         </button>
         <button type="button" role="tab" id="tab-journey" class="mode-tab" aria-selected="false" data-mode="journey">
           Journey
@@ -33,10 +36,13 @@
           1789 Quartiers
         </button>
         <button type="button" id="toggle-cassini" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
-          Cassini 1750s Map
+          Cassini 1750s
         </button>
         <button type="button" id="open-sources-modal" class="atlas-btn atlas-btn-outline">
-          Sources &amp; Accuracy
+          Sources
+        </button>
+        <button type="button" id="open-intro-btn" class="atlas-btn atlas-btn-outline">
+          Guide
         </button>
       </div>
     </header>
@@ -47,10 +53,10 @@
         <div class="atlas-neatline" aria-hidden="true"></div>
         <div class="compass-rose" aria-hidden="true" title="North">
           <svg viewBox="0 0 48 48" width="38" height="38">
-            <circle cx="24" cy="24" r="21" fill="rgba(251,247,238,0.88)" stroke="#9a7330" stroke-width="1.2"/>
-            <polygon points="24,5 28,24 24,20 20,24" fill="#962b2b"/>
-            <polygon points="24,43 28,24 24,28 20,24" fill="#594c3e"/>
-            <text x="24" y="13" text-anchor="middle" font-size="6.5" font-family="serif" font-weight="700" fill="#221c16">N</text>
+            <circle cx="24" cy="24" r="21" fill="rgba(253,250,243,0.9)" stroke="#8c724c" stroke-width="1.2"/>
+            <polygon points="24,5 28,24 24,20 20,24" fill="#8f2929"/>
+            <polygon points="24,43 28,24 24,28 20,24" fill="#5a4c3e"/>
+            <text x="24" y="13" text-anchor="middle" font-size="6.5" font-family="serif" font-weight="700" fill="#211b15">N</text>
           </svg>
         </div>
 
@@ -63,13 +69,14 @@
       </div>
 
       <aside class="dossier-panel" aria-label="Historical dossier and narrative">
-        <search class="atlas-search" aria-label="Search figures, locations, and 1789 events">
-          <label for="atlas-search-input" class="sr-only">Search people, places, or events</label>
-          <input type="search" id="atlas-search-input" placeholder="Search people, places, events…" autocomplete="off">
+        <search class="atlas-search" aria-label="Search figures, locations, ideas, and 1789 events">
+          <label for="atlas-search-input" class="sr-only">Search people, places, ideas, or events</label>
+          <input type="search" id="atlas-search-input" placeholder="Search people, places, ideas, events…" autocomplete="off">
           <div id="atlas-search-results" class="search-results" hidden></div>
         </search>
         <div id="panel-explore" class="panel-view" role="tabpanel" aria-labelledby="tab-explore"></div>
         <div id="panel-city" class="panel-view" role="tabpanel" aria-labelledby="tab-city" hidden></div>
+        <div id="panel-ideas" class="panel-view" role="tabpanel" aria-labelledby="tab-ideas" hidden></div>
         <div id="panel-journey" class="panel-view" role="tabpanel" aria-labelledby="tab-journey" hidden></div>
       </aside>
     </main>
@@ -88,6 +95,37 @@
     </footer>
   </div>
 
+  <!-- Editorial Landing / Introduction Overlay -->
+  <section id="landing-overlay" class="landing-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
+    <div class="landing-card">
+      <span class="dossier-kicker">Interactive Historical Atlas · May–October 1789</span>
+      <h2 id="landing-title" class="landing-title">The French Revolution</h2>
+      <p class="landing-lead">
+        Explore how ideas, bread shortages, street crowds, and royal power collided across
+        <strong>Paris and Versailles in 1789</strong>—backed by primary sources and explicit historical certainty.
+      </p>
+      <div class="landing-guide">
+        <div class="landing-guide-item">
+          <strong>Explore &amp; Timeline</strong>
+          <span>Scrub from May 5 to October 6, click landmarks, and inspect big archival portraits.</span>
+        </div>
+        <div class="landing-guide-item">
+          <strong>Paris 1789 &amp; Ideas</strong>
+          <span>Filter the city by press, markets, and institutions, or trace 1789 political ideas.</span>
+        </div>
+        <div class="landing-guide-item">
+          <strong>Journey Documentary</strong>
+          <span>Follow documented &amp; estimated routes at your own pace—or press Play with reading-time pauses.</span>
+        </div>
+      </div>
+      <div class="landing-actions">
+        <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas</button>
+        <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-outline">Start July 12–14 Journey</button>
+        <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-outline">Explore Paris 1789</button>
+      </div>
+    </div>
+  </section>
+
   <dialog id="sources-dialog" closedby="any" aria-labelledby="sources-dialog-title">
     <div class="dialog-frame">
       <div class="dialog-header">
@@ -98,7 +136,7 @@
       </div>
       <div class="dialog-body">
         <p>
-          Every event, location, figure, and route in this atlas is classified using a five-tier evidence standard:
+          Every claim, route, and attribution in this atlas is classified using a five-tier evidence standard:
         </p>
         <ul>
           <li><strong>◆ Documented Fact:</strong> Directly attested in contemporary primary archival records.</li>
@@ -121,7 +159,7 @@
     <div class="dialog-frame dialog-frame-3d">
       <div class="dialog-header">
         <div>
-          <span class="dossier-kicker">Interactive 3D Architectural Reconstruction</span>
+          <span class="dossier-kicker">Interpretive 3D Scale Reconstruction (Demolished 1789)</span>
           <h1 id="bastille-3d-title">The Bastille Saint-Antoine (1789)</h1>
         </div>
         <form method="dialog">
@@ -133,7 +171,7 @@
         <aside id="bastille-3d-info" class="info-3d" aria-live="polite"></aside>
       </div>
       <div class="controls-3d">
-        <span class="controls-3d-hint">Click numbered hotspots (1–5) · Drag to rotate · Scroll to zoom</span>
+        <span class="controls-3d-hint">Interpretive architectural model based on 18th-century plans · Click hotspots (1–5) · Drag to rotate</span>
         <div class="header-actions">
           <button type="button" id="toggle-3d-rotate" class="atlas-btn atlas-btn-ghost" aria-pressed="true">Auto-Rotate</button>
           <button type="button" id="reset-3d-view" class="atlas-btn atlas-btn-outline">Reset View</button>

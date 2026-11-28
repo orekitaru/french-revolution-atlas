@@ -4,9 +4,14 @@ export function initSearchBar({
   figures,
   locations,
   moments,
+  ideas,
+  institutions,
+  journeys,
   onSelectFigure,
   onSelectLocation,
-  onSelectMoment
+  onSelectMoment,
+  onSelectIdea,
+  onSelectJourney
 }) {
   if (!inputEl || !resultsEl) return;
 
@@ -34,12 +39,31 @@ export function initSearchBar({
         matches.push({ kind: '1789 Event', label: `${m.label}: ${m.title}`, action: () => onSelectMoment(idx) });
       }
     });
+    (ideas || []).forEach((idea) => {
+      if (`${idea.name} ${idea.summary}`.toLowerCase().includes(q)) {
+        matches.push({ kind: 'Idea', label: idea.name, action: () => onSelectIdea(idea.id) });
+      }
+    });
+    (institutions || []).forEach((inst) => {
+      if (`${inst.name} ${inst.description}`.toLowerCase().includes(q)) {
+        matches.push({
+          kind: 'Institution',
+          label: inst.name,
+          action: () => onSelectLocation(locations.find((l) => l.id === inst.headquartersLocationId) || locations[0])
+        });
+      }
+    });
+    (journeys || []).forEach((j) => {
+      if (`${j.title} ${j.subtitle}`.toLowerCase().includes(q)) {
+        matches.push({ kind: 'Journey', label: j.title, action: () => onSelectJourney(j.id) });
+      }
+    });
 
     resultsEl.innerHTML = '';
     if (matches.length === 0) {
       resultsEl.innerHTML = '<div class="search-result-item"><span>No matching records in 1789</span></div>';
     } else {
-      matches.slice(0, 8).forEach((m) => {
+      matches.slice(0, 9).forEach((m) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'search-result-item';
