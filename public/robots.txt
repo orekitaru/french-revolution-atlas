@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://frenchrevolutionatlas.org/sitemap.xml
+Sitemap: https://orekitaru.github.io/french-revolution-atlas/sitemap.xml
