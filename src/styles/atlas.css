@@ -191,32 +191,35 @@ body {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.82rem;
+  border-radius: 1px;
+  outline: 1px solid rgba(92, 60, 28, 0.16);
+  outline-offset: 2px;
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .atlas-btn-outline {
-  background: var(--parchment-surface);
-  border: 1px solid var(--parchment-border);
+  background: rgba(247, 236, 211, 0.72);
+  border: 1px solid rgba(92, 60, 28, 0.45);
   color: var(--ink-primary);
 }
 
 .atlas-btn-outline:hover {
-  background: var(--parchment-card);
+  background: rgba(235, 218, 182, 0.88);
 }
 
 .atlas-btn-ghost {
   background: transparent;
-  border: 1px solid var(--parchment-border);
+  border: 1px solid rgba(92, 60, 28, 0.38);
+  outline: none;
   color: var(--ink-secondary);
 }
 
 .atlas-btn-ghost[aria-pressed="true"],
 .atlas-btn-ghost[aria-pressed="true"]:hover {
-  background: var(--prussian);
-  border-color: var(--prussian);
+  background: #7c1f19;
+  border-color: #4e120e;
   color: #fbf7ee;
 }
 
@@ -504,12 +507,14 @@ body {
   position: absolute;
   inset: 14px 14px 14px auto;
   width: clamp(360px, 31vw, 430px);
-  background: var(--parchment-surface);
-  border: 1px solid var(--ink-primary);
+  background: rgba(246, 234, 207, 0.96);
+  border: 1px solid rgba(92, 60, 28, 0.55);
   border-top: 3px solid var(--carmine);
+  outline: 1px solid rgba(92, 60, 28, 0.22);
+  outline-offset: -6px;
   overflow-y: auto;
-  padding: 1.1rem 1.2rem;
-  box-shadow: var(--shadow-atlas);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 14px 36px rgba(34, 21, 12, 0.26);
   z-index: 6;
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
 }
@@ -1556,20 +1561,20 @@ dialog::backdrop {
   margin: 1rem 0 0.4rem;
 }
 
-/* Cartographic Polarity Markers: Square = Royal/State/Power, Circle = Press/Markets */
+/* Cartographic Polarity Markers: Escutcheon Shield = Royal/State/Power, Wax-Seal Medallion = Press/Markets */
 .atlas-marker {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background-color: var(--prussian);
-  border: 2px solid #fdfbf6;
-  box-shadow: 0 2px 6px rgba(17, 16, 14, 0.38);
+  background-color: #2b3b4e;
+  border: 2px solid #f7ebd0;
+  box-shadow: 0 0 0 1px rgba(72, 46, 20, 0.65), 0 3px 8px rgba(34, 21, 12, 0.38);
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .atlas-marker[data-theme="power"] {
-  border-radius: 2px;
+  border-radius: 3px 3px 12px 12px;
 }
 
 .atlas-marker[data-theme="press"] {
@@ -1582,17 +1587,17 @@ dialog::backdrop {
 
 .atlas-marker.is-active {
   background-color: var(--carmine);
-  border-color: #fdfbf6;
-  width: 28px;
-  height: 28px;
-  box-shadow: 0 0 0 4px rgba(200, 35, 26, 0.25), 0 2px 6px rgba(17, 16, 14, 0.38);
+  border-color: #fbf3de;
+  width: 26px;
+  height: 26px;
+  box-shadow: 0 0 0 1px #4e120e, 0 0 0 5px rgba(124, 31, 25, 0.28), 0 4px 10px rgba(34, 21, 12, 0.42);
 }
 
 .atlas-marker.is-selected {
-  transform: scale(1.24);
+  transform: scale(1.22);
   background-color: var(--carmine);
-  border-color: #fdfbf6;
-  box-shadow: 0 0 0 4px rgba(200, 35, 26, 0.32), 0 2px 10px rgba(17, 16, 14, 0.45);
+  border-color: #fbf3de;
+  box-shadow: 0 0 0 1px #4e120e, 0 0 0 5px rgba(124, 31, 25, 0.34), 0 4px 12px rgba(34, 21, 12, 0.45);
 }
 
 .atlas-marker-label {
@@ -1931,6 +1936,67 @@ dialog::backdrop {
   color: #7c1f19;
   border-bottom-color: #7c1f19;
   background: transparent;
+}
+
+/* Language Switcher & Arabic RTL Support */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(92, 60, 28, 0.42);
+  border-radius: 1px;
+  margin-inline-end: 0.25rem;
+}
+
+.lang-pill {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.2rem 0.48rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.lang-pill[aria-pressed="true"] {
+  background: #7c1f19;
+  color: #fbf4e4;
+}
+
+.scroll-lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.scroll-lang-bar .lang-pill {
+  padding: 0.1rem 0.4rem;
+  border-bottom: 1px solid transparent;
+}
+
+.scroll-lang-bar .lang-pill[aria-pressed="true"] {
+  background: transparent;
+  color: #7c1f19;
+  border-bottom-color: #7c1f19;
+}
+
+html[lang="ar"] {
+  --font-display: 'Amiri', 'EB Garamond', Georgia, serif;
+  --font-serif: 'Amiri', 'EB Garamond', Georgia, serif;
+  --font-sans: 'Amiri', 'EB Garamond', Georgia, serif;
+}
+
+[dir="rtl"] .dossier-panel {
+  inset: 14px auto 14px 14px;
+}
+
+[dir="rtl"] .atlas-main.is-folio-collapsed .dossier-panel {
+  transform: translateX(calc(-100% - 28px));
 }
 
 @media (max-width: 1080px) {

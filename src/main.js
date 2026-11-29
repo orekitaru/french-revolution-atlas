@@ -16,6 +16,7 @@ import { renderCityView } from './ui/cityView.js';
 import { renderIdeasView } from './ui/ideasView.js';
 import { renderJourneyView } from './ui/journeyView.js';
 import { createTimelineController } from './ui/timelineController.js';
+import { applyLanguage, getLang, t } from './data/i18n.js';
 import {
   createPlaybackEngine,
   getJourneyRouteSegments
@@ -76,7 +77,7 @@ function setFolioOpen(isOpen) {
   if (!atlasMainEl || !toggleFolioBtn) return;
   atlasMainEl.classList.toggle('is-folio-collapsed', !isOpen);
   toggleFolioBtn.setAttribute('aria-expanded', String(isOpen));
-  toggleFolioBtn.textContent = isOpen ? 'Hide Folio →' : '← Open Dossier';
+  toggleFolioBtn.textContent = isOpen ? t('hideFolio') : t('openDossier');
   setTimeout(() => atlasMap.map.resize(), 260);
 }
 const sourcesDialog = document.getElementById('sources-dialog');
@@ -373,9 +374,25 @@ quartiersBtn.addEventListener('click', () => {
 scaleBtn?.addEventListener('click', () => {
   state.viewScale = state.viewScale === 'paris' ? 'national' : 'paris';
   scaleBtn.setAttribute('aria-pressed', String(state.viewScale === 'national'));
-  scaleBtn.textContent = state.viewScale === 'national' ? 'Paris View' : 'France View';
+  scaleBtn.textContent = state.viewScale === 'national' ? t('parisView') : t('franceView');
   atlasMap.setViewScale(state.viewScale);
 });
+
+document.querySelectorAll('.lang-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyLanguage(btn.dataset.lang);
+    if (scaleBtn) {
+      scaleBtn.textContent = state.viewScale === 'national' ? t('parisView') : t('franceView');
+    }
+    if (toggleFolioBtn) {
+      const isOpen = !atlasMainEl?.classList.contains('is-folio-collapsed');
+      toggleFolioBtn.textContent = isOpen ? t('hideFolio') : t('openDossier');
+    }
+    render();
+  });
+});
+
+applyLanguage(getLang());
 
 function handlePortraitSelect(figId) {
   pausePlayback();
