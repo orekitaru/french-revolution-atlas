@@ -371,6 +371,7 @@ function render() {
       moments: MOMENTS_1789,
       locById,
       figById,
+      getRelationshipsForFigure: atlasStore.getRelationshipsForFigure,
       onClearSelection: () => {
         state.selectedFigureId = null;
         state.selectedLocationId = null;

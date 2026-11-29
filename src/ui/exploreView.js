@@ -12,6 +12,7 @@ export function renderExploreView({
   moments,
   locById,
   figById,
+  getRelationshipsForFigure,
   onClearSelection,
   onSelectLocation,
   onSelectFigure,
@@ -21,6 +22,16 @@ export function renderExploreView({
 
   if (state.selectedFigureId) {
     const fig = figById.get(state.selectedFigureId);
+    const rels = getRelationshipsForFigure ? getRelationshipsForFigure(fig.id) : [];
+    const relHtml = rels.length
+      ? `<ul class="perspectives-list" style="margin-top:0.5rem;">${rels
+          .map((r) => {
+            const otherId = r.fromId === fig.id ? r.toId : r.fromId;
+            const other = figById.get(otherId);
+            return `<li><strong>${other ? other.name : otherId} (${r.date?.display || ''})</strong>${r.statement}</li>`;
+          })
+          .join('')}</ul>`
+      : '';
     container.innerHTML = `
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
@@ -35,10 +46,11 @@ export function renderExploreView({
       <p class="dossier-body">${fig.bio}</p>
       <div class="scene-callout">${fig.turningPoint1789}</div>
       <details class="archival-details" open>
-        <summary>Ideas, Writings &amp; Alliances (1789)</summary>
+        <summary>Ideas, Writings &amp; Relationships</summary>
         <p><strong>Ideas:</strong> ${fig.ideas}</p>
         <p><strong>Key Writings:</strong> ${fig.writings}</p>
-        <p><strong>Relationships:</strong> ${fig.relationships}</p>
+        <p><strong>Context:</strong> ${fig.relationships}</p>
+        ${relHtml}
       </details>
       <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
       <div class="pill-list" id="fig-locations"></div>

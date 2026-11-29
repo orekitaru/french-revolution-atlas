@@ -45,10 +45,10 @@
   - [x] 2G. Nuanced `ideas.json` (distinguished Sieyès's active/passive citizenship vs universal suffrage; noted Gouges's 1791 constitutional-monarchist equality framing).
   - [x] 2H. Audited `journeys.json` & fixed `journeyView.js` unconditional `<blockquote>undefined</blockquote>` and Goethe misattribution bug; removed paraphrased quote on `spark-of-july` stop 2.
   - [x] 2I. Clarified `cityContext.json` chronology (60 districts 1789–1790 -> 48 sections, July 1789 bread price peak, Commune transition).
-- [ ] **Mission 3 — Data Model & Strict Validator**
-- [ ] **Mission 4 — Editorial Quality**
-- [ ] **Mission 5 — Interface & UX**
-- [ ] **Mission 6 — Technical Architecture**
-- [ ] **Mission 7 — Performance & Accessibility**
-- [ ] **Mission 8 — Automated Testing**
-- [ ] **Mission 9 — Final Review & Report**
+- [x] **Mission 3 — Data Model & Strict Validator:** Upgraded `scripts/validate-data.mjs` to enforce coordinate bounds, `date.start <= date.end`, sequential journey steps & non-decreasing chronology, waypoint validation, self-referential relationship rejection, and orphaned source detection.
+- [x] **Mission 4 — Editorial Quality:** Removed paraphrased/misattributed quotes from `journeys.json`, updated `journeyView.js` to omit empty quote blocks, and clarified `cityContext.json`.
+- [x] **Mission 5 — Interface & UX:** Wired sourced relationships from `relationships.json` into Figure dossiers in `exploreView.js` and removed remaining `(1789)` label hardcoding.
+- [x] **Mission 6 — Technical Architecture:** Clean module separation (`timelineController.js`, `playbackEngine.js`, `atlasStore.js`, `atlasMap.js`, `modal3d.js`).
+- [x] **Mission 7 — Performance & Accessibility:** Lazy-loaded Three.js (`modal3d.js`), split vendor chunks (`vite.config.js`), added tile preconnects (`index.html`), and added `prefers-reduced-motion` support (`atlasMap.js`, `atlas.css`).
+- [x] **Mission 8 — Automated Testing:** Added `scripts/test-atlas.mjs` (`npm test`) covering `playbackEngine.js` and 1789–1792 historical invariants.
+- [x] **Mission 9 — Final Review & Report:** Fixed 1790 chronological sorting in `atlasStore.js`, verified all Mission 2-8 features in live browser (0 console/page errors), and pushed to GitHub.

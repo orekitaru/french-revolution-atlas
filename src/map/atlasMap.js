@@ -459,9 +459,16 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
   }
 
+  function getMotionDuration(defaultMs) {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return 0;
+    }
+    return defaultMs;
+  }
+
   function setViewScale(scale) {
     const preset = MAP_VIEW_PRESETS[scale] || MAP_VIEW_PRESETS.paris;
-    map.flyTo({ center: preset.center, zoom: preset.zoom, duration: 900, essential: true });
+    map.flyTo({ center: preset.center, zoom: preset.zoom, duration: getMotionDuration(900), essential: true });
   }
 
   function toggleQuartiers(visible) {
@@ -472,11 +479,11 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
   }
 
   function focusLocation(coords, zoom = 13.4) {
-    map.flyTo({ center: coords, zoom, duration: 900, essential: true });
+    map.flyTo({ center: coords, zoom, duration: getMotionDuration(900), essential: true });
   }
 
   function easeToPoint(coords, zoom = 13.4) {
-    map.easeTo({ center: coords, zoom, duration: 120, easing: (t) => t });
+    map.easeTo({ center: coords, zoom, duration: getMotionDuration(120), easing: (t) => t });
   }
 
   function fitLocations(coordsList) {
@@ -492,7 +499,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     map.fitBounds(bounds, {
       padding: { top: 75, bottom: 65, left: 75, right: 75 },
       maxZoom: 13.4,
-      duration: 900
+      duration: getMotionDuration(900)
     });
   }
 

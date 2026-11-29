@@ -153,7 +153,7 @@ export const MOMENTS_1789 = events.map((ev) => {
       ])]
     )
   };
-});
+}).sort((a, b) => a.date.localeCompare(b.date));
 
 export const JOURNEYS = journeys.map((j) => ({
   ...j,
