@@ -65,10 +65,20 @@
       <div class="map-stage">
         <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris, Versailles, and France (1789–1792)"></div>
         <div class="map-folds-overlay" aria-hidden="true"></div>
-        <div class="map-year-watermark" id="map-year-watermark" aria-hidden="true">1789</div>
+        <div class="map-year-plate" aria-hidden="true">
+          <div class="map-year-watermark" id="map-year-watermark">1789</div>
+          <div class="map-act-subtitle" id="map-act-subtitle">ACT I · 1789 — Collapse of the Ancien Régime</div>
+        </div>
         <div class="map-cinema-caption" id="map-cinema-caption">
-          <span class="cinema-date" id="cinema-caption-date">May 5, 1789</span>
-          <strong class="cinema-title" id="cinema-caption-title">Opening of the Estates-General</strong>
+          <button type="button" id="cinema-prev" class="cinema-step-btn" aria-label="Previous turning point">‹</button>
+          <div class="cinema-copy">
+            <div class="cinema-meta-row">
+              <span class="cinema-date" id="cinema-caption-date">May 5, 1789</span>
+              <strong class="cinema-title" id="cinema-caption-title">Opening of the Estates-General</strong>
+            </div>
+            <p class="cinema-hook" id="cinema-caption-hook"></p>
+          </div>
+          <button type="button" id="cinema-next" class="cinema-step-btn" aria-label="Next turning point">›</button>
           <button type="button" id="cinema-open-dossier" class="cinema-caption-btn" data-i18n="readDossier">Read Dossier →</button>
         </div>
         <div class="atlas-neatline" aria-hidden="true"></div>
@@ -95,8 +105,8 @@
       <aside class="dossier-panel" aria-label="Historical dossier and narrative">
         <search class="atlas-search" aria-label="Search figures, locations, ideas, and 1789 events">
           <label for="atlas-search-input" class="sr-only">Search people, places, ideas, or events</label>
-          <input type="search" id="atlas-search-input" placeholder="Search people, places, ideas, events…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
-          <div id="atlas-search-results" class="search-results" hidden></div>
+          <input type="search" id="atlas-search-input" placeholder="Search people, places, ideas, events…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="atlas-search-results">
+          <div id="atlas-search-results" class="search-results" role="listbox" aria-live="polite" hidden></div>
         </search>
         <div id="panel-explore" class="panel-view" role="tabpanel" aria-labelledby="tab-explore"></div>
         <div id="panel-city" class="panel-view" role="tabpanel" aria-labelledby="tab-city" hidden></div>
@@ -107,8 +117,8 @@
 
     <footer class="timeline-bar" aria-label="1789–1792 Chronology">
       <div class="timeline-meta">
-        <span id="timeline-date" class="timeline-date">May 5, 1789</span>
-        <span id="timeline-climate" class="timeline-climate">Expectation &amp; Fiscal Crisis</span>
+        <span id="timeline-date" class="timeline-date" aria-live="polite">May 5, 1789</span>
+        <span id="timeline-climate" class="timeline-climate" aria-live="polite">Expectation &amp; Fiscal Crisis</span>
         <div class="timeline-years" role="group" aria-label="Filter chronology by year">
           <button type="button" class="year-pill" data-year="all" aria-pressed="true" data-i18n="yearAll">All</button>
           <button type="button" class="year-pill" data-year="1789" aria-pressed="false">1789</button>
@@ -176,28 +186,23 @@
   <dialog id="sources-dialog" closedby="any" aria-labelledby="sources-dialog-title">
     <div class="dialog-frame">
       <div class="dialog-header">
-        <h1 id="sources-dialog-title">Historical Sources &amp; Epistemic Standards</h1>
+        <h1 id="sources-dialog-title" data-i18n="sourcesTitle">Historical Sources &amp; Epistemic Standards</h1>
         <form method="dialog">
-          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close dialog">Close</button>
+          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close dialog" data-i18n="closeBtn">Close</button>
         </form>
       </div>
       <div class="dialog-body">
-        <p>
+        <p data-i18n="sourcesIntro">
           Every claim, route, and attribution in this atlas is classified using a five-tier evidence standard:
         </p>
         <ul>
-          <li><strong>◆ Documented Fact:</strong> Directly attested in contemporary primary archival records.</li>
-          <li><strong>◈ Corroborated Claim:</strong> Supported by multiple independent eyewitnesses with minor variations.</li>
-          <li><strong>≈ Historical Estimate:</strong> Approximate counts, timings, or routes reconstructed from surviving records.</li>
-          <li><strong>⚖ Disputed / Attributed:</strong> Accounts, quotes, motives, or portrait attributions where sources disagree.</li>
-          <li><strong>? Unknown / Unrecorded:</strong> Explicit gaps in the surviving historical record.</li>
+          <li><strong data-i18n="evidenceDocumented">Documented Fact</strong>: <span data-i18n="sourcesTier1Desc">Directly attested in contemporary primary archival records.</span></li>
+          <li><strong data-i18n="evidenceCorroborated">Corroborated Claim</strong>: <span data-i18n="sourcesTier2Desc">Supported by multiple independent eyewitnesses with minor variations.</span></li>
+          <li><strong data-i18n="evidenceEstimate">Historical Estimate</strong>: <span data-i18n="sourcesTier3Desc">Approximate counts, timings, or routes reconstructed from surviving records.</span></li>
+          <li><strong data-i18n="evidenceDisputed">Disputed / Attributed</strong>: <span data-i18n="sourcesTier4Desc">Accounts, quotes, motives, or portrait attributions where sources disagree.</span></li>
+          <li><strong data-i18n="evidenceUnknown">Uncertain / Archival Gap</strong>: <span data-i18n="sourcesTier5Desc">Unverified details or gaps explicitly left open rather than invented.</span></li>
         </ul>
-        <h2>Primary &amp; Cartographic Sources (1789)</h2>
-        <ul>
-          <li><strong>Cartography:</strong> Carte de Cassini (18th c., IGN Géoplateforme WMTS), 1789 Wall of the Farmers-General, and approximate 1789 Paris quartiers.</li>
-          <li><strong>Archival Records:</strong> <em>Archives parlementaires</em> (Vol. VIII), <em>Procès-verbal des électeurs de Paris</em> (July 1789), Châtelet criminal inquiry depositions (Oct 1789).</li>
-          <li><strong>Contemporary Writings:</strong> Camille Desmoulins (<em>La France libre</em>), Abbé Sieyès (<em>Qu’est-ce que le Tiers-État?</em>), Jean-Sylvain Bailly (<em>Mémoires</em>).</li>
-        </ul>
+        <p data-i18n="sourcesRegistryNote">All 56 registered primary and scholarly works are stored in src/data/model/sources.json and cross-checked on every build.</p>
       </div>
     </div>
   </dialog>
@@ -206,11 +211,11 @@
     <div class="dialog-frame dialog-frame-3d">
       <div class="dialog-header">
         <div>
-          <span class="dossier-kicker">Interpretive 3D Scale Reconstruction (Demolished 1789)</span>
-          <h1 id="bastille-3d-title">The Bastille Saint-Antoine (1789)</h1>
+          <span class="dossier-kicker" data-i18n="bastilleKicker">Interpretive 3D Scale Reconstruction (Demolished 1789)</span>
+          <h1 id="bastille-3d-title" data-i18n="bastille3dTitle">Bastille Fortress — Architectural Reconstruction</h1>
         </div>
         <form method="dialog">
-          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close 3D viewer">Close</button>
+          <button type="submit" class="atlas-btn atlas-btn-outline" aria-label="Close 3D viewer" data-i18n="closeBtn">Close</button>
         </form>
       </div>
       <div class="layout-3d">
@@ -218,10 +223,10 @@
         <aside id="bastille-3d-info" class="info-3d" aria-live="polite"></aside>
       </div>
       <div class="controls-3d">
-        <span class="controls-3d-hint">Interpretive architectural model based on 18th-century plans · Click hotspots (1–5) · Drag to rotate</span>
+        <span class="controls-3d-hint" data-i18n="bastilleHint">Drag to orbit · Scroll to zoom · Click numbered pins to inspect.</span>
         <div class="header-actions">
-          <button type="button" id="toggle-3d-rotate" class="atlas-btn atlas-btn-ghost" aria-pressed="true">Auto-Rotate</button>
-          <button type="button" id="reset-3d-view" class="atlas-btn atlas-btn-outline">Reset View</button>
+          <button type="button" id="toggle-3d-rotate" class="atlas-btn atlas-btn-ghost" aria-pressed="true" data-i18n="bastilleAutoRotate">Auto-Rotate</button>
+          <button type="button" id="reset-3d-view" class="atlas-btn atlas-btn-outline" data-i18n="bastilleResetView">Reset View</button>
         </div>
       </div>
     </div>

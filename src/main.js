@@ -80,9 +80,11 @@ const quartiersBtn = document.getElementById('toggle-quartiers');
 const scaleBtn = document.getElementById('toggle-scale');
 const yearPills = [...document.querySelectorAll('.year-pill')];
 const yearWatermarkEl = document.getElementById('map-year-watermark');
+const actSubtitleEl = document.getElementById('map-act-subtitle');
 const atlasShellEl = document.querySelector('.atlas-shell');
 const cinemaDateEl = document.getElementById('cinema-caption-date');
 const cinemaTitleEl = document.getElementById('cinema-caption-title');
+const cinemaHookEl = document.getElementById('cinema-caption-hook');
 const toggleFolioBtn = document.getElementById('toggle-folio');
 const atlasMainEl = document.querySelector('.atlas-main');
 
@@ -99,6 +101,9 @@ const landingOverlay = document.getElementById('landing-overlay');
 const openIntroBtn = document.getElementById('open-intro-btn');
 
 // Landing overlay lifecycle (dismissible in 1 click, remembered per session)
+let lastFocusBeforeLanding = null;
+let wasFolioOpenBeforeGuide = false;
+
 function dismissLanding(targetMode = null) {
   if (landingOverlay) landingOverlay.hidden = true;
   try {
@@ -107,6 +112,10 @@ function dismissLanding(targetMode = null) {
     // Ignore storage errors
   }
   if (targetMode) setMode(targetMode);
+  if (lastFocusBeforeLanding && typeof lastFocusBeforeLanding.focus === 'function') {
+    lastFocusBeforeLanding.focus();
+    lastFocusBeforeLanding = null;
+  }
 }
 
 try {
@@ -119,18 +128,22 @@ try {
 
 document.getElementById('landing-enter-explore')?.addEventListener('click', () => {
   dismissLanding('explore');
-  setFolioOpen(false);
+  setFolioOpen(wasFolioOpenBeforeGuide);
+  wasFolioOpenBeforeGuide = false;
 });
 document.getElementById('landing-enter-journey')?.addEventListener('click', () => {
+  wasFolioOpenBeforeGuide = false;
   dismissLanding('journey');
   setFolioOpen(true);
 });
 document.getElementById('landing-enter-city')?.addEventListener('click', () => {
+  wasFolioOpenBeforeGuide = false;
   dismissLanding('city');
   setFolioOpen(true);
 });
 document.querySelectorAll('.scroll-chapter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
+    wasFolioOpenBeforeGuide = false;
     const yr = btn.dataset.jumpYear;
     dismissLanding('explore');
     const pill = document.querySelector(`.year-pill[data-year="${yr}"]`);
@@ -147,23 +160,56 @@ toggleFolioBtn?.addEventListener('click', () => {
 document.getElementById('cinema-open-dossier')?.addEventListener('click', () => {
   setFolioOpen(true);
 });
+document.getElementById('cinema-prev')?.addEventListener('click', () => {
+  document.getElementById('timeline-prev')?.click();
+});
+document.getElementById('cinema-next')?.addEventListener('click', () => {
+  document.getElementById('timeline-next')?.click();
+});
 
 document.getElementById('timeline-prev')?.addEventListener('click', () => {
   const filtered = timeline.getFilteredMoments();
-  const idx = filtered.indexOf(MOMENTS_1789[state.momentIndex]);
-  if (idx > 0) setMoment(MOMENTS_1789.indexOf(filtered[idx - 1]));
+  const currentId = MOMENTS_1789[state.momentIndex]?.id;
+  const idx = filtered.findIndex((m) => m.id === currentId);
+  if (idx > 0) {
+    const prevGlobal = MOMENTS_1789.findIndex((m) => m.id === filtered[idx - 1].id);
+    if (prevGlobal >= 0) setMoment(prevGlobal);
+  }
 });
 document.getElementById('timeline-next')?.addEventListener('click', () => {
   const filtered = timeline.getFilteredMoments();
-  const idx = filtered.indexOf(MOMENTS_1789[state.momentIndex]);
-  if (idx >= 0 && idx < filtered.length - 1) setMoment(MOMENTS_1789.indexOf(filtered[idx + 1]));
+  const currentId = MOMENTS_1789[state.momentIndex]?.id;
+  const idx = filtered.findIndex((m) => m.id === currentId);
+  if (idx >= 0 && idx < filtered.length - 1) {
+    const nextGlobal = MOMENTS_1789.findIndex((m) => m.id === filtered[idx + 1].id);
+    if (nextGlobal >= 0) setMoment(nextGlobal);
+  }
 });
 openIntroBtn?.addEventListener('click', () => {
-  if (landingOverlay) landingOverlay.hidden = false;
+  if (!landingOverlay) return;
+  lastFocusBeforeLanding = document.activeElement;
+  wasFolioOpenBeforeGuide = !atlasMainEl?.classList.contains('is-folio-collapsed');
+  landingOverlay.hidden = false;
+  document.getElementById('landing-enter-explore')?.focus();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && landingOverlay && !landingOverlay.hidden) {
+  if (!landingOverlay || landingOverlay.hidden) return;
+  if (e.key === 'Escape') {
     dismissLanding();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = [...landingOverlay.querySelectorAll('button:not([disabled])')];
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
@@ -182,36 +228,46 @@ const modal3d = createModal3DController({
 initSearchBar({
   inputEl: document.getElementById('atlas-search-input'),
   resultsEl: document.getElementById('atlas-search-results'),
-  figures: FIGURES,
-  locations: LOCATIONS,
-  moments: MOMENTS_1789,
-  ideas: atlasStore.ideas,
-  institutions: atlasStore.institutions,
-  journeys: JOURNEYS,
+  getData: () => {
+    const d = getLocalizedAtlasData(BASE_STORE);
+    return {
+      figures: d.FIGURES,
+      locations: d.LOCATIONS,
+      moments: d.MOMENTS_1789,
+      ideas: d.IDEAS,
+      institutions: d.INSTITUTIONS,
+      journeys: d.JOURNEYS
+    };
+  },
   onSelectFigure: (figId) => {
     pausePlayback();
     state.selectedFigureId = figId;
     state.selectedLocationId = null;
+    setFolioOpen(true);
     setMode('explore');
   },
   onSelectLocation: (loc) => {
     pausePlayback();
     state.selectedLocationId = loc.id;
     state.selectedFigureId = null;
+    setFolioOpen(true);
     setMode('explore');
     atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
   },
   onSelectMoment: (idx) => {
+    setFolioOpen(true);
     setMode('explore');
     setMoment(idx);
   },
   onSelectIdea: (ideaId) => {
     state.selectedIdeaId = ideaId;
+    setFolioOpen(true);
     setMode('ideas');
   },
   onSelectJourney: (journeyId) => {
     state.journeyId = journeyId;
     state.journeyStopIndex = 0;
+    setFolioOpen(true);
     setMode('journey');
   }
 });
@@ -253,8 +309,8 @@ function updateProgressBar(legProgress = 0, remainingSec = null) {
   if (statusEl && state.isPlaying && remainingSec !== null) {
     statusEl.textContent =
       remainingSec > 0
-        ? `Reading pause: ~${remainingSec}s remaining (auto-pauses on scroll or inspect)`
-        : 'Moving along route…';
+        ? `${t('readingPause')} ~${remainingSec}${t('remainingSec')}`
+        : t('movingAlongRoute');
   }
 }
 
@@ -392,8 +448,8 @@ scaleBtn?.addEventListener('click', () => {
 });
 
 document.querySelectorAll('.lang-pill').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    applyLanguage(btn.dataset.lang);
+  btn.addEventListener('click', async () => {
+    await applyLanguage(btn.dataset.lang);
     const data = getLocalizedAtlasData(BASE_STORE);
     timeline.setMoments(data.MOMENTS_1789);
     if (scaleBtn) {
@@ -407,7 +463,15 @@ document.querySelectorAll('.lang-pill').forEach((btn) => {
   });
 });
 
-applyLanguage(getLang());
+applyLanguage(getLang()).then(() => {
+  const data = getLocalizedAtlasData(BASE_STORE);
+  timeline.setMoments(data.MOMENTS_1789);
+  if (toggleFolioBtn) {
+    const isOpen = !atlasMainEl?.classList.contains('is-folio-collapsed');
+    toggleFolioBtn.textContent = isOpen ? t('hideFolio') : t('openDossier');
+  }
+  render();
+});
 
 function handlePortraitSelect(figId) {
   pausePlayback();
@@ -427,10 +491,14 @@ function render() {
   const data = getLocalizedAtlasData(BASE_STORE);
   const moment = data.MOMENTS_1789[state.momentIndex];
   timeline.sync();
-  if (yearWatermarkEl) yearWatermarkEl.textContent = moment.year || '1789';
-  if (atlasShellEl) atlasShellEl.dataset.year = moment.year || '1789';
+  const yr = moment.year || '1789';
+  const actIdx = { '1789': 1, '1790': 2, '1791': 3, '1792': 4 }[yr] || 1;
+  if (yearWatermarkEl) yearWatermarkEl.textContent = yr;
+  if (actSubtitleEl) actSubtitleEl.textContent = `${t(`act${actIdx}Num`)} — ${t(`act${actIdx}Title`)}`;
+  if (atlasShellEl) atlasShellEl.dataset.year = yr;
   if (cinemaDateEl) cinemaDateEl.textContent = moment.label;
   if (cinemaTitleEl) cinemaTitleEl.textContent = moment.title;
+  if (cinemaHookEl) cinemaHookEl.textContent = moment.summary || '';
   atlasMap.updateMarkerLabels(data.LOCATIONS);
 
   let activeLocationIds = moment.activeLocationIds;

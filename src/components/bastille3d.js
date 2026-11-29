@@ -120,8 +120,12 @@ export function mountBastille3D(container, onSelectHotspot) {
   controls.minDistance = 10;
   controls.maxDistance = 44;
   controls.maxPolarAngle = Math.PI / 2.08;
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   controls.target.set(-1, 2.2, 0);
-  controls.autoRotate = true;
+  controls.autoRotate = !prefersReducedMotion;
   controls.autoRotateSpeed = 0.55;
 
   // Lighting
@@ -368,10 +372,16 @@ export function mountBastille3D(container, onSelectHotspot) {
     rafId = requestAnimationFrame(animate);
 
     if (cameraTargetAnim) {
-      cameraTargetAnim.progress += 0.06;
-      camera.position.lerp(cameraTargetAnim.camEnd, 0.1);
-      controls.target.lerp(cameraTargetAnim.targetEnd, 0.1);
-      if (cameraTargetAnim.progress >= 1) cameraTargetAnim = null;
+      if (prefersReducedMotion) {
+        camera.position.copy(cameraTargetAnim.camEnd);
+        controls.target.copy(cameraTargetAnim.targetEnd);
+        cameraTargetAnim = null;
+      } else {
+        cameraTargetAnim.progress += 0.06;
+        camera.position.lerp(cameraTargetAnim.camEnd, 0.1);
+        controls.target.lerp(cameraTargetAnim.targetEnd, 0.1);
+        if (cameraTargetAnim.progress >= 1) cameraTargetAnim = null;
+      }
     }
 
     controls.update();
@@ -413,6 +423,13 @@ export function mountBastille3D(container, onSelectHotspot) {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       controls.dispose();
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => m.dispose());
+        }
+      });
       stoneTex.dispose();
       slateTex.dispose();
       renderer.dispose();

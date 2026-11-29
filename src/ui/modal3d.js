@@ -1,4 +1,5 @@
-import { attachLightDismissFallback } from './components.js';
+import { attachLightDismissFallback, escapeHtml } from './components.js';
+import { t } from '../data/i18n.js';
 
 export function createModal3DController({
   dialogEl,
@@ -9,18 +10,22 @@ export function createModal3DController({
   onBeforeOpen
 }) {
   let viewer = null;
-  let autoRotate = true;
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoRotate = !prefersReducedMotion();
 
   attachLightDismissFallback(dialogEl);
 
   function renderHotspotInfo(hs) {
     if (!infoEl || !hs) return;
     infoEl.innerHTML = `
-      <span class="dossier-kicker">Hotspot ${hs.num} of 5</span>
-      <h2>${hs.title}</h2>
-      <p>${hs.detail}</p>
+      <span class="dossier-kicker">${escapeHtml(t('bastilleHotspotMeta'))} ${escapeHtml(hs.num)} / 5</span>
+      <h2>${escapeHtml(hs.title)}</h2>
+      <p>${escapeHtml(hs.detail)}</p>
       <hr class="divider">
-      <p><strong>Tip:</strong> Click any numbered pin on the fortress to fly the camera directly to that site.</p>
+      <p>${escapeHtml(t('bastilleHotspotTip'))}</p>
     `;
   }
 
@@ -30,19 +35,18 @@ export function createModal3DController({
     dialogEl.showModal();
     if (viewer) viewer.dispose();
     if (infoEl) {
-      infoEl.innerHTML = '<p class="dossier-subtitle">Loading 3D fortress model…</p>';
+      infoEl.innerHTML = `<p class="dossier-subtitle">${escapeHtml(t('bastilleLoading'))}</p>`;
     }
     try {
       const { mountBastille3D } = await import('../components/bastille3d.js');
       if (!dialogEl.open) return;
       viewer = mountBastille3D(stageEl, renderHotspotInfo);
-      autoRotate = true;
-      toggleRotateBtn.setAttribute('aria-pressed', 'true');
-      viewer.setAutoRotate(true);
+      autoRotate = !prefersReducedMotion();
+      toggleRotateBtn.setAttribute('aria-pressed', String(autoRotate));
+      viewer.setAutoRotate(autoRotate);
     } catch {
       if (infoEl) {
-        infoEl.innerHTML =
-          '<p class="dossier-subtitle">3D WebGL view could not be initialized in this browser.</p>';
+        infoEl.innerHTML = `<p class="dossier-subtitle">${escapeHtml(t('bastilleError'))}</p>`;
       }
     }
   }

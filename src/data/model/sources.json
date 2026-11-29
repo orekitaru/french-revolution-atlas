@@ -211,13 +211,13 @@
   },
   {
     "id": "src-robespierre-oeuvres",
-    "title": "Œuvres de Maximilien Robespierre, Vol. VI",
+    "title": "Œuvres de Maximilien Robespierre, Vols. VI–VIII",
     "authorOrRecord": "Maximilien Robespierre",
     "date": { "precision": "range", "start": "1789-05", "end": "1792-09", "display": "1789–1792" },
     "type": "primary",
     "sourceCategory": "official_record",
     "repository": "Société des études robespierristes",
-    "notes": "Collected parliamentary and club speeches."
+    "notes": "Collected parliamentary and Jacobin Club speeches (1789–1792)."
   },
   {
     "id": "src-cordeliers-minutes",

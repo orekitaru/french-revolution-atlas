@@ -360,10 +360,12 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     };
     syncZoomClass();
     map.on('zoomend', syncZoomClass);
-    window.addEventListener('resize', () => map.resize(), { passive: true });
+    const handleWindowResize = () => map.resize();
+    window.addEventListener('resize', handleWindowResize, { passive: true });
     map.on('error', () => {
       // Keep non-fatal tile/network cancellations quiet without crashing map state
     });
+    map.__cleanupResize = () => window.removeEventListener('resize', handleWindowResize);
 
     // Clickable historical popups for Quartiers, Burned Tollgates, and Royal Troop Camps
     const infoPopup = new Popup({ closeButton: true, closeOnClick: true, maxWidth: '280px' });
@@ -549,6 +551,10 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     easeToPoint,
     fitLocations,
     toggleCassini,
-    updateMarkerLabels
+    updateMarkerLabels,
+    destroy() {
+      if (map.__cleanupResize) map.__cleanupResize();
+      map.remove();
+    }
   };
 }

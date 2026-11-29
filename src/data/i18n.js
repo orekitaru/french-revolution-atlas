@@ -1,8 +1,15 @@
-import frLocale from './locales/fr.json';
-import arLocale from './locales/ar.json';
-
 const STORAGE_KEY = 'atlas-lang';
-const LOCALES = { fr: frLocale, ar: arLocale };
+const LOCALES = {};
+
+async function loadLocale(lang) {
+  if (lang === 'en' || LOCALES[lang]) return LOCALES[lang] || null;
+  if (lang === 'fr') {
+    LOCALES.fr = (await import('./locales/fr.json')).default;
+  } else if (lang === 'ar') {
+    LOCALES.ar = (await import('./locales/ar.json')).default;
+  }
+  return LOCALES[lang] || null;
+}
 
 export const UI_STRINGS = {
   en: {
@@ -117,7 +124,33 @@ export const UI_STRINGS = {
     evidenceCorroborated: 'Corroborated Claim',
     evidenceEstimate: 'Historical Estimate',
     evidenceDisputed: 'Disputed / Attributed',
-    evidenceUnknown: 'Uncertain / Archival Gap'
+    evidenceUnknown: 'Uncertain / Archival Gap',
+    docTitle: 'The French Revolution — Historical Atlas (1789–1792)',
+    sourcesIntro: 'Every claim, route, and attribution in this atlas is classified using a five-tier evidence standard:',
+    sourcesTier1Desc: 'Directly attested in contemporary primary archival records.',
+    sourcesTier2Desc: 'Supported by multiple independent eyewitnesses with minor variations.',
+    sourcesTier3Desc: 'Approximate counts, timings, or routes reconstructed from surviving records.',
+    sourcesTier4Desc: 'Accounts, quotes, motives, or portrait attributions where sources disagree.',
+    sourcesTier5Desc: 'Unverified details or gaps explicitly left open rather than invented.',
+    sourcesRegistryNote: 'All 56 registered primary and scholarly works are stored in src/data/model/sources.json and cross-checked on every build.',
+    bastilleKicker: 'Interactive 3D Architectural Reconstruction',
+    bastilleHint: 'Drag to orbit · Scroll to zoom · Click numbered pins to inspect.',
+    bastilleAutoRotate: 'Auto-Rotate',
+    bastilleResetView: 'Reset View',
+    bastilleHotspotMeta: 'Hotspot',
+    bastilleHotspotTip: 'Tip: Drag the model to inspect all 8 towers, or click another numbered pin.',
+    bastilleLoading: 'Loading 3D fortress model…',
+    bastilleError: '3D WebGL view could not be initialized in this browser context. All architectural details remain accessible in the dossier.',
+    kindFigure: 'Figure',
+    kindLocation: 'Location',
+    kindEvent: 'Historical Event',
+    kindIdea: 'Idea',
+    kindInstitution: 'Institution',
+    kindJourney: 'Journey',
+    noSearchMatches: 'No matching records (1789–1792)',
+    readingPause: 'Reading pause:',
+    remainingSec: 's remaining (scrolls auto-pause)',
+    movingAlongRoute: 'Moving along route…'
   },
   fr: {
     atlasKicker: 'Atlas Historique · Paris, Versailles & France (1789–1792)',
@@ -231,7 +264,33 @@ export const UI_STRINGS = {
     evidenceCorroborated: 'Fait corroboré',
     evidenceEstimate: 'Estimation historique',
     evidenceDisputed: 'Fait discuté / attribué',
-    evidenceUnknown: 'Incertain / lacune'
+    evidenceUnknown: 'Incertain / lacune',
+    docTitle: 'La Révolution française — Atlas historique (1789–1792)',
+    sourcesIntro: 'Chaque affirmation, itinéraire et attribution de cet atlas suit une grille critique à cinq niveaux :',
+    sourcesTier1Desc: 'Directement attesté par des archives primaires contemporaines.',
+    sourcesTier2Desc: 'Confirmé par plusieurs témoins indépendants avec de légères variantes.',
+    sourcesTier3Desc: 'Ordres de grandeur, horaires ou tracés reconstruits à partir des archives.',
+    sourcesTier4Desc: 'Récits, citations, motifs ou portraits sur lesquels les sources divergent.',
+    sourcesTier5Desc: 'Détails non vérifiés ou lacunes laissées ouvertes plutôt qu’inventées.',
+    sourcesRegistryNote: 'Les 56 sources primaires et travaux historiques enregistrés figurent dans src/data/model/sources.json.',
+    bastilleKicker: 'Reconstitution architecturale 3D interactive',
+    bastilleHint: 'Glissez pour pivoter · Molette pour zoomer · Cliquez sur les repères numérotés.',
+    bastilleAutoRotate: 'Rotation auto',
+    bastilleResetView: 'Réinitialiser',
+    bastilleHotspotMeta: 'Repère',
+    bastilleHotspotTip: 'Astuce : faites pivoter la forteresse pour observer les 8 tours ou cliquez sur un autre repère.',
+    bastilleLoading: 'Chargement du modèle 3D…',
+    bastilleError: 'La vue 3D WebGL n’a pas pu être initialisée dans ce navigateur. Les détails architecturaux restent consultables dans le dossier.',
+    kindFigure: 'Figure',
+    kindLocation: 'Lieu',
+    kindEvent: 'Événement',
+    kindIdea: 'Idée',
+    kindInstitution: 'Institution',
+    kindJourney: 'Parcours',
+    noSearchMatches: 'Aucun résultat correspondant (1789–1792)',
+    readingPause: 'Pause lecture :',
+    remainingSec: 's restantes (pause au défilement)',
+    movingAlongRoute: 'Déplacement sur l’itinéraire…'
   },
   ar: {
     atlasKicker: 'الأطلس التاريخي · باريس، فرساي وفرنسا (1789–1792)',
@@ -345,7 +404,33 @@ export const UI_STRINGS = {
     evidenceCorroborated: 'رواية مؤكدة',
     evidenceEstimate: 'تقدير تاريخي',
     evidenceDisputed: 'مختلف عليه / منسوب',
-    evidenceUnknown: 'غير مؤكد / فجوة أرشيفية'
+    evidenceUnknown: 'غير مؤكد / فجوة أرشيفية',
+    docTitle: 'الثورة الفرنسية — الأطلس التاريخي (1789–1792)',
+    sourcesIntro: 'يُصنَّف كل ادعاء ومسار وإسناد في هذا الأطلس وفق معيار توثيقي من خمس درجات:',
+    sourcesTier1Desc: 'موثق مباشرة في السجلات الأرشيفية المعاصرة.',
+    sourcesTier2Desc: 'مدعوم بشهادات مستقلة متعددة مع اختلافات طفيفة.',
+    sourcesTier3Desc: 'تقديرات أو مسارات أعيد بناؤها من السجلات الباقية.',
+    sourcesTier4Desc: 'روايات أو اقتباسات أو دوافع تختلف حولها المصادر.',
+    sourcesTier5Desc: 'تفاصيل غير مؤكدة أو فجوات تُترك مفتوحة بأمانة.',
+    sourcesRegistryNote: 'جميع المصادر الـ 56 مسجلة ومفحوصة آلياً في src/data/model/sources.json.',
+    bastilleKicker: 'إعادة بناء معمارية ثلاثية الأبعاد تفاعلية',
+    bastilleHint: 'اسحب للتدوير · مرّر للتكبير · انقر على الدبابيس المرقّمة للاستكشاف.',
+    bastilleAutoRotate: 'تدوير تلقائي',
+    bastilleResetView: 'إعادة ضبط العرض',
+    bastilleHotspotMeta: 'نقطة',
+    bastilleHotspotTip: 'تلميح: اسحب المجسم لمعاينة الأبراج الثمانية أو انقر على دبوس آخر.',
+    bastilleLoading: 'جارٍ تحميل مجسم القلعة ثلاثي الأبعاد…',
+    bastilleError: 'تعذّر تهيئة العرض ثلاثي الأبعاد في هذا المتصفح. تبقى التفاصيل المعمارية متاحة في الملف.',
+    kindFigure: 'شخصية',
+    kindLocation: 'موقع',
+    kindEvent: 'حدث تاريخي',
+    kindIdea: 'فكرة',
+    kindInstitution: 'مؤسسة',
+    kindJourney: 'مسار',
+    noSearchMatches: 'لا توجد سجلات مطابقة (1789–1792)',
+    readingPause: 'وقفة قراءة:',
+    remainingSec: 'ث متبقية (يتوقف عند التمرير)',
+    movingAlongRoute: 'جارٍ التحرك على المسار…'
   }
 };
 
@@ -452,8 +537,10 @@ export function getLocalizedAtlasData(base) {
   return result;
 }
 
-export function applyLanguage(lang) {
-  currentLang = UI_STRINGS[lang] ? lang : 'en';
+export async function applyLanguage(lang) {
+  const nextLang = UI_STRINGS[lang] ? lang : 'en';
+  await loadLocale(nextLang);
+  currentLang = nextLang;
   try {
     localStorage.setItem(STORAGE_KEY, currentLang);
   } catch {
@@ -462,6 +549,7 @@ export function applyLanguage(lang) {
 
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('docTitle');
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');

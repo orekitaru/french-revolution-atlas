@@ -102,8 +102,8 @@
       },
       {
         "locationId": "bastille",
-        "date": { "precision": "month", "start": "1789-07", "display": "July 1789" },
-        "roleAtLocation": "Sent a key of the Bastille to George Washington as a symbol of liberty.",
+        "date": { "precision": "month", "start": "1790-03", "display": "March 1790" },
+        "roleAtLocation": "Received the Bastille's main key after its capture and dispatched it to George Washington in March 1790 via Thomas Paine (symbolic link, not July 1789 assault presence).",
         "certainty": "documented",
         "sourceIds": ["src-lafayette-memoires"]
       }
@@ -323,7 +323,7 @@
     "role": "King of France",
     "faction1789": "Absolute Monarchy in Crisis",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Portrait-of-Louis-XVI.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Portrait-of-Louis-XVI.jpg/500px-Portrait-of-Louis-XVI.jpg",
       "caption": "Portrait of Louis XVI, after Joseph-Siffred Duplessis."
     },
     "bio": "Caught between aristocratic resistance to tax reform and surging popular demands, Louis XVI lost initiative over the summer and autumn of 1789.",
@@ -681,7 +681,7 @@
         "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "Oct 1791 – Sept 1792" },
         "roleAtLocation": "Sat in the Salle du Manège as deputy for Paris in the Legislative Assembly (1791–1792), and later for Eure-et-Loir in the National Convention (Sept 1792).",
         "certainty": "documented",
-        "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford"]
+        "sourceIds": ["src-assemblee-legislative-1791", "src-republic-1792", "src-doyle-oxford"]
       }
     ],
     "claims": [
@@ -690,7 +690,7 @@
         "statement": "Led the campaign in the Legislative Assembly for war against Austria in April 1792.",
         "date": { "precision": "day", "start": "1792-04-20", "display": "20 April 1792" },
         "certainty": "documented",
-        "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford"]
+        "sourceIds": ["src-assemblee-legislative-1791", "src-republic-1792", "src-doyle-oxford"]
       }
     ]
   },

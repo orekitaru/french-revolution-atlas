@@ -75,7 +75,23 @@ export function createTimelineController({
       const nextYear = pill.dataset.year || 'all';
       yearPillEls.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
       onYearFilterChange(nextYear);
-      rebuildTicks();
+      ticksEl.addEventListener('keydown', (e) => {
+    const btns = [...ticksEl.querySelectorAll('.tick-btn')];
+    const idx = btns.indexOf(document.activeElement);
+    if (idx < 0) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = Math.min(btns.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      btns[next].focus();
+      onSelectMoment(Number(btns[next].dataset.globalIdx));
+    }
+  });
+
+  rebuildTicks();
       const filtered = getFilteredMoments();
       const currentMoment = activeMoments[getState().momentIndex];
       if (filtered.length > 0 && !filtered.includes(currentMoment)) {
@@ -89,10 +105,42 @@ export function createTimelineController({
   function setMoments(nextMoments) {
     if (nextMoments && nextMoments.length) {
       activeMoments = nextMoments;
-      rebuildTicks();
+      ticksEl.addEventListener('keydown', (e) => {
+    const btns = [...ticksEl.querySelectorAll('.tick-btn')];
+    const idx = btns.indexOf(document.activeElement);
+    if (idx < 0) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = Math.min(btns.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      btns[next].focus();
+      onSelectMoment(Number(btns[next].dataset.globalIdx));
+    }
+  });
+
+  rebuildTicks();
       sync();
     }
   }
+
+  ticksEl.addEventListener('keydown', (e) => {
+    const btns = [...ticksEl.querySelectorAll('.tick-btn')];
+    const idx = btns.indexOf(document.activeElement);
+    if (idx < 0) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = Math.min(btns.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      btns[next].focus();
+      onSelectMoment(Number(btns[next].dataset.globalIdx));
+    }
+  });
 
   rebuildTicks();
 

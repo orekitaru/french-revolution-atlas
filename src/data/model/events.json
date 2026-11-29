@@ -339,29 +339,6 @@
     "sourceIds": ["src-constitution-civile-1790", "src-doyle-oxford"]
   },
   {
-    "id": "1790-11-27-clergy-oath",
-    "date": { "precision": "day", "start": "1790-11-27", "display": "November 27, 1790" },
-    "title": "The Clerical Oath Decree",
-    "locationLabel": "Salle du Manège, Paris",
-    "locationIds": ["salle-du-manege", "nantes"],
-    "figureIds": ["maximilien-robespierre", "louis-xvi"],
-    "associatedFigureIds": [],
-    "institutionIds": ["national-constituent-assembly"],
-    "ideaIds": ["popular-sovereignty"],
-    "summary": "Frustrated by clerical resistance, the Assembly requires all salaried priests to swear an oath of loyalty to the Constitution—splitting France between 'constitutional' and 'refractory' clergy.",
-    "certainty": "documented",
-    "claims": [
-      {
-        "id": "claim-1790-oath",
-        "statement": "On November 27, 1790, the Constituent Assembly decreed that public-salaried clergy must swear a civic oath or lose their posts; Louis XVI reluctantly sanctioned it on December 26.",
-        "date": { "precision": "day", "start": "1790-11-27", "display": "27 November 1790" },
-        "certainty": "documented",
-        "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
-      }
-    ],
-    "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
-  },
-  {
     "id": "1790-07-14-federation",
     "date": { "precision": "day", "start": "1790-07-14", "display": "July 14, 1790" },
     "title": "Fête de la Fédération",
@@ -379,10 +356,10 @@
         "statement": "National Guard federates from all 83 départements assembled at the Champ de Mars on July 14, 1790 for a civic oath ceremony.",
         "date": { "precision": "day", "start": "1790-07-14", "display": "14 July 1790" },
         "certainty": "documented",
-        "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires"]
+        "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires", "src-doyle-oxford"]
       }
     ],
-    "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires"]
+    "sourceIds": ["src-fete-federation-1790", "src-lafayette-memoires", "src-doyle-oxford"]
   },
   {
     "id": "1790-08-31-nancy",
@@ -407,6 +384,29 @@
       }
     ],
     "sourceIds": ["src-decret-nancy-1790", "src-moniteur-1789", "src-doyle-oxford"]
+  },
+  {
+    "id": "1790-11-27-clergy-oath",
+    "date": { "precision": "day", "start": "1790-11-27", "display": "November 27, 1790" },
+    "title": "The Clerical Oath Decree",
+    "locationLabel": "Salle du Manège, Paris",
+    "locationIds": ["salle-du-manege", "nantes"],
+    "figureIds": ["maximilien-robespierre"],
+    "associatedFigureIds": ["louis-xvi"],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["popular-sovereignty"],
+    "summary": "Frustrated by clerical resistance, the Assembly requires all salaried priests to swear an oath of loyalty to the Constitution—splitting France between 'constitutional' and 'refractory' clergy.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-oath",
+        "statement": "On November 27, 1790, the Constituent Assembly decreed that public-salaried clergy must swear a civic oath or lose their posts; Louis XVI reluctantly sanctioned it from the Tuileries on December 26.",
+        "date": { "precision": "day", "start": "1790-11-27", "display": "27 November 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
   },
   {
     "id": "1791-06-20-varennes",
@@ -461,8 +461,8 @@
     "title": "Constitution of 1791 & Legislative Assembly",
     "locationLabel": "Salle du Manège, Paris",
     "locationIds": ["salle-du-manege"],
-    "figureIds": ["louis-xvi", "abbe-sieyes", "jacques-pierre-brissot"],
-    "associatedFigureIds": ["maximilien-robespierre", "olympe-de-gouges"],
+    "figureIds": ["louis-xvi", "abbe-sieyes", "maximilien-robespierre"],
+    "associatedFigureIds": ["jacques-pierre-brissot", "olympe-de-gouges"],
     "institutionIds": ["national-constituent-assembly", "legislative-assembly"],
     "ideaIds": ["constitutional-monarchy"],
     "summary": "France's first written constitution establishes a limited constitutional monarchy; the Constituent Assembly dissolves and the newly elected Legislative Assembly convenes on October 1.",
@@ -565,7 +565,7 @@
         "id": "claim-1792-aug10",
         "statement": "On August 10, 1792, armed Parisians and fédérés stormed the Tuileries, killing ~600 Swiss Guards; Louis XVI took refuge in the Assembly and was suspended.",
         "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
-        "certainty": "documented",
+        "certainty": "estimate",
         "uncertaintyNote": "The storming of the Tuileries and the King's suspension are documented; exact casualty figures (commonly estimated around 600 Swiss Guards and 300–400 insurgents) vary across contemporary accounts.",
         "sourceIds": ["src-aug10-1792", "src-doyle-oxford", "src-lawday-danton"]
       }

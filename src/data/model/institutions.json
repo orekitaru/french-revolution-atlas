@@ -27,7 +27,7 @@
         "statement": "Swore the Tennis Court Oath on June 20, 1789, adopted the Declaration of the Rights of Man on August 26, 1789, and completed the 1791 Constitution before dissolving on September 30, 1791.",
         "date": { "precision": "range", "start": "1789-06-20", "end": "1791-09-30", "display": "June 1789 – Sept 1791" },
         "certainty": "documented",
-        "sourceIds": ["src-proces-verbal-an", "src-declaration-rights-1789", "src-constitution-1791"]
+        "sourceIds": ["src-proces-verbal-an", "src-declaration-rights-1789", "src-constitution-1791", "src-doyle-oxford"]
       }
     ]
   },
@@ -116,12 +116,28 @@
     "name": "Jacobin Club (Society of the Friends of the Constitution)",
     "activeRange": { "precision": "range", "start": "1789-10", "end": "1794-11", "display": "Oct 1789 – Nov 1794" },
     "headquartersLocationId": "jacobin-convent",
-    "description": "Political club meeting at the former Dominican ('Jacobin') convent on Rue Saint-Honoré, linked to a nationwide network of affiliated provincial societies.",
+    "description": "Political club meeting at the former Dominican ('Jacobin') convent on Rue Saint-Honoré, linked to a nationwide network of affiliated provincial societies; moderated by the July 1791 Feuillants secession.",
     "claims": [
       {
         "id": "claim-jacobin-network",
-        "statement": "Expanded from a parliamentary caucus into a nationwide network of provincial clubs debating constitutional, clerical, and war policy (1790–1792).",
+        "statement": "Expanded from a parliamentary caucus into a nationwide network of provincial clubs debating constitutional, clerical, and war policy (1790–1792), surviving the July 1791 Feuillants schism.",
         "date": { "precision": "range", "start": "1790", "end": "1792", "display": "1790–1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-aulard-jacobins", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "feuillants-club",
+    "name": "Feuillants Club (Constitutional Monarchist Split)",
+    "activeRange": { "precision": "range", "start": "1791-07-16", "end": "1792-08-10", "display": "July 1791 – Aug 1792" },
+    "headquartersLocationId": "salle-du-manege",
+    "description": "Moderate constitutional monarchist club formed on July 16, 1791 when Lafayette, Bailly, Barnave, Lameth, and Sieyès seceded from the Jacobin Club after Varennes and the Champ de Mars petition.",
+    "claims": [
+      {
+        "id": "claim-feuillants-split",
+        "statement": "Moderate constitutionalists broke away from the Jacobin Club on July 16, 1791 to defend the 1791 Constitution against republican petitions.",
+        "date": { "precision": "day", "start": "1791-07-16", "display": "16 July 1791" },
         "certainty": "documented",
         "sourceIds": ["src-aulard-jacobins", "src-doyle-oxford"]
       }
@@ -136,10 +152,10 @@
     "claims": [
       {
         "id": "claim-la-war-suspension",
-        "statement": "Declared war on Austria on April 20, 1792 and suspended Louis XVI following the August 10 insurrection.",
-        "date": { "precision": "range", "start": "1792-04-20", "end": "1792-08-10", "display": "April–August 1792" },
+        "statement": "Convened October 1, 1791, declared war on Austria on April 20, 1792, and suspended Louis XVI following the August 10 insurrection.",
+        "date": { "precision": "range", "start": "1791-10-01", "end": "1792-08-10", "display": "Oct 1791 – Aug 1792" },
         "certainty": "documented",
-        "sourceIds": ["src-war-declaration-1792", "src-aug10-1792"]
+        "sourceIds": ["src-assemblee-legislative-1791", "src-war-declaration-1792", "src-aug10-1792", "src-doyle-oxford"]
       }
     ]
   },
@@ -155,7 +171,7 @@
         "statement": "Abolished the French monarchy on September 21, 1792 and dated public acts from Year I of the Republic.",
         "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "21–22 September 1792" },
         "certainty": "documented",
-        "sourceIds": ["src-republic-1792"]
+        "sourceIds": ["src-republic-1792", "src-doyle-oxford"]
       }
     ]
   }

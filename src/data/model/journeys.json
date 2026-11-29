@@ -19,13 +19,13 @@
         "deepContext": "Within two hours, crowds shut down Paris’s theaters in mourning and paraded wax busts of Necker and the Duc d’Orléans toward the western squares.",
         "readingTimeSec": 26,
         "certainty": "corroborated",
-        "uncertaintyNote": "Desmoulins’s speech is corroborated by witnesses; the exact time (~3:30 PM) is an estimate.",
+        "uncertaintyNote": "Desmoulins’s speech is corroborated by witnesses; the exact time (~3:30 PM) is an estimate, and the quote comes from Desmoulins’s own retrospective self-report.",
         "route": {
           "waypoints": [[2.3376, 48.8649]],
           "certainty": "documented",
           "note": "Documented starting point at Café de Foy."
         },
-        "quote": "“Citizens, there is not a moment to lose! Necker’s dismissal is the tocsin for a Saint Bartholomew’s Day of patriots!”",
+        "quote": "“Citizens, there is not a moment to lose! Necker’s dismissal is the tocsin for a Saint Bartholomew’s Day of patriots!” (Desmoulins’s retrospective self-report)",
         "sourceIds": ["src-desmoulins-france-libre", "src-desmoulins-correspondance", "src-chatelet-jul1789"]
       },
       {
@@ -128,7 +128,7 @@
         "step": 1,
         "eventId": "oct-05",
         "locationId": "les-halles",
-        "figureIds": ["stanislas-maillard"],
+        "figureIds": [],
         "date": { "precision": "day", "start": "1789-10-05", "display": "October 5, Morning" },
         "headline": "Bread crisis erupts in the markets",
         "scene": "Cold dawn rain over Les Halles. Women waiting in hours-long bakery lines hear rumors that royalist officers at Versailles trampled the tricolor cockade.",
@@ -192,7 +192,7 @@
       },
       {
         "step": 4,
-        "eventId": "oct-05",
+        "eventId": "oct-06",
         "locationId": "tuileries",
         "figureIds": ["louis-xvi", "marquis-de-lafayette", "jean-sylvain-bailly"],
         "date": { "precision": "day", "start": "1789-10-06", "display": "October 6, Evening" },
@@ -261,8 +261,8 @@
           "certainty": "documented",
           "note": "From Versailles to the Parisian insurrectionary arc (Invalides → Bastille)."
         },
-        "quote": "“Is it a revolt?” — “No, Sire, it is a revolution.”",
-        "sourceIds": ["src-vainqueurs-bastille", "src-louis-xvi-journal"]
+        "quote": "“Is it a revolt?” — “No, Sire, it is a revolution.” (Later memoir attribution to La Rochefoucauld-Liancourt, unverified verbatim)",
+        "sourceIds": ["src-vainqueurs-bastille", "src-louis-xvi-journal", "src-doyle-oxford"]
       },
       {
         "step": 3,
@@ -326,7 +326,7 @@
           "certainty": "documented",
           "note": "Return of political crisis from Varennes to the Champ de Mars in Paris."
         },
-        "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+        "sourceIds": ["src-petition-champ-de-mars-1791", "src-doyle-oxford", "src-tackett-varennes"]
       },
       {
         "step": 6,
@@ -347,13 +347,13 @@
           "certainty": "documented",
           "note": "Mobilization from Hôtel de Ville across central Paris to the Tuileries."
         },
-        "sourceIds": ["src-war-declaration-1792", "src-brunswick-1792", "src-aug10-1792"]
+        "sourceIds": ["src-war-declaration-1792", "src-brunswick-1792", "src-aug10-1792", "src-doyle-oxford"]
       },
       {
         "step": 7,
         "eventId": "1792-09-21-republic",
         "locationId": "valmy",
-        "figureIds": ["maximilien-robespierre", "georges-danton", "jacques-pierre-brissot"],
+        "figureIds": [],
         "date": { "precision": "range", "start": "1792-09-20", "end": "1792-09-22", "display": "Sept 20–22, 1792" },
         "headline": "VII. Valmy and the Birth of the Republic",
         "scene": "Misty ridges above Valmy in Champagne on September 20, followed the next day by the opening of the National Convention in Paris.",
