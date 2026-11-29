@@ -24,18 +24,18 @@
     "fromId": "marquis-de-lafayette",
     "toId": "jean-sylvain-bailly",
     "type": "governing_partners",
-    "date": { "precision": "range", "start": "1789-07-15", "end": "1789-10", "display": "July–October 1789" },
-    "statement": "Co-led Paris's moderate municipal government as National Guard commander and Mayor.",
+    "date": { "precision": "range", "start": "1789-07-15", "end": "1791-09", "display": "July 1789 – Sept 1791" },
+    "statement": "Co-led Paris's moderate municipal government as National Guard commander and Mayor through the July 1791 Champ de Mars crisis.",
     "certainty": "documented",
-    "sourceIds": ["src-actes-commune", "src-bailly-memoires"]
+    "sourceIds": ["src-actes-commune", "src-bailly-memoires", "src-doyle-oxford"]
   },
   {
     "id": "rel-marat-lafayette",
     "fromId": "jean-paul-marat",
     "toId": "marquis-de-lafayette",
     "type": "political_rival",
-    "date": { "precision": "range", "start": "1789-09", "end": "1789-10", "display": "Sept–Oct 1789" },
-    "statement": "Marat bitterly attacked Lafayette in L’Ami du peuple for moderating popular action.",
+    "date": { "precision": "range", "start": "1789-09", "end": "1791-10", "display": "Sept 1789 – Oct 1791" },
+    "statement": "Marat bitterly attacked Lafayette in L’Ami du peuple for moderating popular action and enforcing martial law.",
     "certainty": "documented",
     "sourceIds": ["src-marat-ami-peuple"]
   },
@@ -83,5 +83,15 @@
     "certainty": "unknown",
     "uncertaintyNote": "Chronological sequence of their actions is known, but whether they coordinated directly on July 14 is unrecorded.",
     "sourceIds": []
+  },
+  {
+    "id": "rel-brissot-robespierre",
+    "fromId": "jacques-pierre-brissot",
+    "toId": "maximilien-robespierre",
+    "type": "political_rival",
+    "date": { "precision": "range", "start": "1791-12", "end": "1792-09", "display": "Dec 1791 – Sept 1792" },
+    "statement": "Clashed sharply at the Jacobin Club over declaring war on Austria—Brissot championed an offensive war, while Robespierre warned it would empower generals and endanger liberty.",
+    "certainty": "documented",
+    "sourceIds": ["src-aulard-jacobins", "src-mcphee-robespierre"]
   }
 ]

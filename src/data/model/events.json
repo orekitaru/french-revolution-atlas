@@ -3,8 +3,8 @@
     "id": "may-05",
     "date": { "precision": "day", "start": "1789-05-05", "display": "May 5, 1789" },
     "title": "Opening of the Estates-General",
-    "locationLabel": "Versailles",
-    "locationIds": ["versailles"],
+    "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
+    "locationIds": ["menus-plaisirs", "versailles"],
     "figureIds": ["louis-xvi", "jacques-necker", "abbe-sieyes", "maximilien-robespierre"],
     "associatedFigureIds": [],
     "institutionIds": ["estates-general"],
@@ -142,8 +142,8 @@
     "id": "aug-04",
     "date": { "precision": "day", "start": "1789-08-04", "display": "Night of August 4, 1789" },
     "title": "Abolition of Feudal Privileges",
-    "locationLabel": "Versailles",
-    "locationIds": ["versailles"],
+    "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
+    "locationIds": ["menus-plaisirs", "versailles"],
     "figureIds": ["abbe-sieyes", "marquis-de-lafayette", "maximilien-robespierre"],
     "associatedFigureIds": [],
     "institutionIds": ["national-constituent-assembly"],
@@ -165,8 +165,8 @@
     "id": "aug-26",
     "date": { "precision": "day", "start": "1789-08-26", "display": "August 26, 1789" },
     "title": "Declaration of the Rights of Man",
-    "locationLabel": "Versailles",
-    "locationIds": ["versailles"],
+    "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
+    "locationIds": ["menus-plaisirs", "versailles"],
     "figureIds": ["abbe-sieyes", "marquis-de-lafayette"],
     "associatedFigureIds": ["olympe-de-gouges"],
     "institutionIds": ["national-constituent-assembly"],
@@ -186,10 +186,10 @@
         "statement": "The 1789 text did not grant political rights to women or abolish colonial slavery, prompting Olympe de Gouges's later 1791 Declaration of the Rights of Woman.",
         "date": { "precision": "range", "start": "1789-08-26", "end": "1791-09", "display": "1789–1791" },
         "certainty": "documented",
-        "sourceIds": ["src-declaration-rights-1789", "src-gouges-remarques", "src-blanc-gouges"]
+        "sourceIds": ["src-declaration-rights-1789", "src-gouges-declaration-1791", "src-blanc-gouges"]
       }
     ],
-    "sourceIds": ["src-declaration-rights-1789", "src-proces-verbal-an", "src-gouges-remarques"]
+    "sourceIds": ["src-declaration-rights-1789", "src-proces-verbal-an", "src-gouges-declaration-1791"]
   },
   {
     "id": "oct-05",
@@ -241,8 +241,8 @@
     "id": "1790-02-26-departements",
     "date": { "precision": "range", "start": "1790-01-15", "end": "1790-03-04", "display": "Jan – March 1790" },
     "title": "Creation of the 83 Départements",
-    "locationLabel": "Paris & Provincial France",
-    "locationIds": ["tuileries", "lyon", "marseille", "bordeaux", "nantes"],
+    "locationLabel": "Salle du Manège & Provincial France",
+    "locationIds": ["salle-du-manege", "lyon", "marseille", "bordeaux", "nantes"],
     "figureIds": ["abbe-sieyes"],
     "associatedFigureIds": [],
     "institutionIds": ["national-constituent-assembly"],
@@ -264,24 +264,47 @@
     "id": "1790-07-12-clergy",
     "date": { "precision": "day", "start": "1790-07-12", "display": "July 12, 1790" },
     "title": "Civil Constitution of the Clergy",
-    "locationLabel": "Tuileries (Salle du Manège)",
-    "locationIds": ["tuileries"],
-    "figureIds": ["louis-xvi", "maximilien-robespierre"],
-    "associatedFigureIds": [],
+    "locationLabel": "Salle du Manège, Paris",
+    "locationIds": ["salle-du-manege"],
+    "figureIds": ["abbe-sieyes"],
+    "associatedFigureIds": ["louis-xvi"],
     "institutionIds": ["national-constituent-assembly"],
     "ideaIds": ["popular-sovereignty"],
-    "summary": "The Assembly restructures the French Catholic Church along departmental lines, making priests elected salaried state officials and triggering a deep religious schism.",
+    "summary": "The Assembly restructures the French Catholic Church along departmental lines, reducing dioceses to 83 and making priests and bishops elected, salaried state officials.",
     "certainty": "documented",
     "claims": [
       {
         "id": "claim-1790-clergy",
-        "statement": "Adopted on July 12, 1790, the Civil Constitution of the Clergy aligned dioceses with départements and required clergy to be elected; a November 1790 decree later demanded a civic oath.",
+        "statement": "Adopted on July 12, 1790, the Civil Constitution of the Clergy aligned Catholic dioceses with the 83 départements and introduced election of clergy.",
         "date": { "precision": "day", "start": "1790-07-12", "display": "12 July 1790" },
         "certainty": "documented",
         "sourceIds": ["src-constitution-civile-1790", "src-doyle-oxford"]
       }
     ],
     "sourceIds": ["src-constitution-civile-1790", "src-doyle-oxford"]
+  },
+  {
+    "id": "1790-11-27-clergy-oath",
+    "date": { "precision": "day", "start": "1790-11-27", "display": "November 27, 1790" },
+    "title": "The Clerical Oath Decree",
+    "locationLabel": "Salle du Manège, Paris",
+    "locationIds": ["salle-du-manege", "nantes"],
+    "figureIds": ["maximilien-robespierre", "louis-xvi"],
+    "associatedFigureIds": [],
+    "institutionIds": ["national-constituent-assembly"],
+    "ideaIds": ["popular-sovereignty"],
+    "summary": "Frustrated by clerical resistance, the Assembly requires all salaried priests to swear an oath of loyalty to the Constitution—splitting France between 'constitutional' and 'refractory' clergy.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-1790-oath",
+        "statement": "On November 27, 1790, the Constituent Assembly decreed that public-salaried clergy must swear a civic oath or lose their posts; Louis XVI reluctantly sanctioned it on December 26.",
+        "date": { "precision": "day", "start": "1790-11-27", "display": "27 November 1790" },
+        "certainty": "documented",
+        "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
+      }
+    ],
+    "sourceIds": ["src-decret-serment-1790", "src-doyle-oxford"]
   },
   {
     "id": "1790-07-14-federation",
@@ -357,12 +380,12 @@
     "date": { "precision": "day", "start": "1791-07-17", "display": "July 17, 1791" },
     "title": "Champ de Mars Massacre",
     "locationLabel": "Champ de Mars, Paris",
-    "locationIds": ["champ-de-mars"],
+    "locationIds": ["champ-de-mars", "cordeliers-convent"],
     "figureIds": ["marquis-de-lafayette", "jean-sylvain-bailly"],
     "associatedFigureIds": ["georges-danton", "camille-desmoulins", "maximilien-robespierre"],
-    "institutionIds": ["paris-commune", "national-guard", "cordeliers-district"],
+    "institutionIds": ["paris-commune", "national-guard", "cordeliers-club"],
     "ideaIds": ["popular-sovereignty", "republicanism", "constitutional-monarchy"],
-    "summary": "Crowds signing a republican petition demanding Louis XVI's deposition are fired upon by Bailly and Lafayette's National Guard under martial law, splitting moderates from radicals.",
+    "summary": "Crowds signing a Cordeliers-backed petition demanding Louis XVI's replacement are fired upon by Bailly and Lafayette's National Guard under martial law, splitting moderates from radicals.",
     "certainty": "documented",
     "claims": [
       {
@@ -371,17 +394,17 @@
         "date": { "precision": "day", "start": "1791-07-17", "display": "17 July 1791" },
         "certainty": "estimate",
         "uncertaintyNote": "The shooting under martial law is documented; contemporary death toll estimates range from ~12 to 50.",
-        "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+        "sourceIds": ["src-petition-champ-de-mars-1791", "src-doyle-oxford", "src-tackett-varennes"]
       }
     ],
-    "sourceIds": ["src-doyle-oxford", "src-tackett-varennes"]
+    "sourceIds": ["src-petition-champ-de-mars-1791", "src-doyle-oxford", "src-tackett-varennes"]
   },
   {
     "id": "1791-09-03-constitution",
     "date": { "precision": "range", "start": "1791-09-03", "end": "1791-10-01", "display": "Sept 3 – Oct 1, 1791" },
     "title": "Constitution of 1791 & Legislative Assembly",
-    "locationLabel": "Tuileries (Salle du Manège)",
-    "locationIds": ["tuileries"],
+    "locationLabel": "Salle du Manège, Paris",
+    "locationIds": ["salle-du-manege"],
     "figureIds": ["louis-xvi", "abbe-sieyes", "jacques-pierre-brissot"],
     "associatedFigureIds": ["maximilien-robespierre", "olympe-de-gouges"],
     "institutionIds": ["national-constituent-assembly", "legislative-assembly"],
@@ -426,8 +449,8 @@
     "id": "1792-04-20-war",
     "date": { "precision": "day", "start": "1792-04-20", "display": "April 20, 1792" },
     "title": "Declaration of War Against Austria",
-    "locationLabel": "Tuileries (Salle du Manège)",
-    "locationIds": ["tuileries"],
+    "locationLabel": "Salle du Manège & Jacobin Club",
+    "locationIds": ["salle-du-manege", "jacobin-convent"],
     "figureIds": ["louis-xvi", "jacques-pierre-brissot"],
     "associatedFigureIds": ["maximilien-robespierre"],
     "institutionIds": ["legislative-assembly", "jacobin-club"],
@@ -447,15 +470,15 @@
   },
   {
     "id": "1792-07-25-brunswick",
-    "date": { "precision": "day", "start": "1792-07-25", "display": "July 25, 1792" },
+    "date": { "precision": "range", "start": "1792-07-25", "end": "1792-08-03", "display": "July 25 – Early Aug 1792" },
     "title": "Brunswick Manifesto & Fédérés Mobilization",
     "locationLabel": "Paris & Marseille",
-    "locationIds": ["tuileries", "marseille", "hotel-de-ville"],
-    "figureIds": ["georges-danton"],
-    "associatedFigureIds": ["louis-xvi", "maximilien-robespierre"],
+    "locationIds": ["salle-du-manege", "marseille", "hotel-de-ville"],
+    "figureIds": [],
+    "associatedFigureIds": ["georges-danton", "louis-xvi", "maximilien-robespierre"],
     "institutionIds": ["legislative-assembly", "paris-commune"],
     "ideaIds": ["revolutionary-war", "republicanism"],
-    "summary": "An allied ultimatum threatening Paris with 'exemplary vengeance' if the royal family is harmed backfires, uniting Parisian sections and Marseille fédérés behind insurrection.",
+    "summary": "Issued in Koblenz on July 25 and published in Paris in early August, the allied ultimatum threatening Paris with 'exemplary vengeance' backfires, uniting Paris sections and Marseille fédérés behind insurrection.",
     "certainty": "documented",
     "claims": [
       {
@@ -472,11 +495,11 @@
     "id": "1792-08-10-insurrection",
     "date": { "precision": "day", "start": "1792-08-10", "display": "August 10, 1792" },
     "title": "Storming of the Tuileries & Fall of the Monarchy",
-    "locationLabel": "Tuileries & Hôtel de Ville",
-    "locationIds": ["tuileries", "hotel-de-ville"],
+    "locationLabel": "Tuileries, Salle du Manège & Hôtel de Ville",
+    "locationIds": ["tuileries", "salle-du-manege", "hotel-de-ville"],
     "figureIds": ["georges-danton", "louis-xvi"],
     "associatedFigureIds": ["maximilien-robespierre", "camille-desmoulins"],
-    "institutionIds": ["paris-commune", "legislative-assembly"],
+    "institutionIds": ["insurrectionary-commune", "legislative-assembly"],
     "ideaIds": ["popular-sovereignty", "republicanism"],
     "summary": "Parisian sections and provincial fédérés storm the Tuileries Palace under a new Insurrectionary Commune; the Legislative Assembly suspends Louis XVI and calls a National Convention.",
     "certainty": "documented",
@@ -495,25 +518,25 @@
     "id": "1792-09-02-september",
     "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "Sept 2–6, 1792" },
     "title": "The September Massacres",
-    "locationLabel": "Paris Prisons",
-    "locationIds": ["hotel-de-ville", "pont-neuf"],
-    "figureIds": ["georges-danton", "jean-paul-marat"],
-    "associatedFigureIds": [],
-    "institutionIds": ["paris-commune"],
+    "locationLabel": "Abbaye & Paris Prisons",
+    "locationIds": ["abbaye-prison", "hotel-de-ville"],
+    "figureIds": [],
+    "associatedFigureIds": ["georges-danton", "jean-paul-marat"],
+    "institutionIds": ["insurrectionary-commune"],
     "ideaIds": ["revolutionary-war"],
-    "summary": "As Prussian troops capture Verdun, panic over alleged prison plots leads armed crowds to hold summary trials across Parisian prisons, killing 1,100–1,400 inmates.",
+    "summary": "As Prussian troops capture Verdun, panic over alleged prison plots leads armed crowds to hold summary tribunals across nine Parisian prisons, killing an estimated 1,100–1,400 inmates.",
     "certainty": "estimate",
     "claims": [
       {
         "id": "claim-1792-september",
-        "statement": "Between September 2 and 6, 1792, summary prison tribunals in Paris executed an estimated 1,100 to 1,400 prisoners (recalcitrant priests and common detainees).",
+        "statement": "Between September 2 and 6, 1792, summary prison tribunals in Paris executed an estimated 1,090 to 1,395 prisoners; the degree of Danton's and Marat's responsibility remains disputed.",
         "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
         "certainty": "estimate",
-        "uncertaintyNote": "The massacres are documented; total death toll is an accepted scholarly estimate.",
-        "sourceIds": ["src-doyle-oxford", "src-lawday-danton"]
+        "uncertaintyNote": "Locations and dates are documented; total fatalities and ministerial responsibility are estimates/disputed.",
+        "sourceIds": ["src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
       }
     ],
-    "sourceIds": ["src-doyle-oxford", "src-lawday-danton"]
+    "sourceIds": ["src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
   },
   {
     "id": "1792-09-20-valmy",
@@ -542,8 +565,8 @@
     "id": "1792-09-21-republic",
     "date": { "precision": "range", "start": "1792-09-21", "end": "1792-09-22", "display": "Sept 21–22, 1792" },
     "title": "Proclamation of the French Republic",
-    "locationLabel": "Tuileries (National Convention)",
-    "locationIds": ["tuileries"],
+    "locationLabel": "Salle du Manège (National Convention)",
+    "locationIds": ["salle-du-manege"],
     "figureIds": ["maximilien-robespierre", "georges-danton", "camille-desmoulins", "abbe-sieyes", "jacques-pierre-brissot"],
     "associatedFigureIds": ["louis-xvi"],
     "institutionIds": ["national-convention"],

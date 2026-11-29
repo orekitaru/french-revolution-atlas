@@ -51,13 +51,13 @@
   },
   {
     "id": "src-chatelet-jul1789",
-    "title": "Châtelet eyewitness depositions (July 1789 events)",
+    "title": "Procès de Besenval et dépositions sur juillet 1789 (Châtelet de Paris)",
     "authorOrRecord": "Châtelet de Paris court records",
-    "date": { "precision": "year", "start": "1789", "display": "1789" },
+    "date": { "precision": "range", "start": "1789-11", "end": "1790-03", "display": "Nov 1789 – March 1790 (covers July 1789)" },
     "type": "primary",
     "sourceCategory": "contemporary_eyewitness",
     "repository": "Archives nationales, Paris",
-    "notes": "Judicial testimonies collected after the July insurrection."
+    "notes": "Judicial depositions from the Châtelet de Paris inquiry into Besenval and July 12–14 troop movements and Tuileries clashes."
   },
   {
     "id": "src-proces-verbal-electeurs",
@@ -143,11 +143,11 @@
     "id": "src-moniteur-1789",
     "title": "Gazette nationale, ou le Moniteur universel",
     "authorOrRecord": "Charles-Joseph Panckoucke",
-    "date": { "precision": "range", "start": "1789-10", "end": "1792-09", "display": "1789–1792" },
+    "date": { "precision": "range", "start": "1789-11-24", "end": "1792-09", "display": "Nov 1789–1792 (May–Nov 1789 compiled 1796)" },
     "type": "primary",
     "sourceCategory": "contemporary_journalism",
     "repository": "BnF Gallica",
-    "notes": "Contemporary newspaper reporting on Assembly debates and political events."
+    "notes": "Daily newspaper founded Nov 24, 1789; its May–Nov 1789 retrospective issues were compiled in 1796."
   },
   {
     "id": "src-mercier-tableau",
@@ -458,5 +458,55 @@
     "sourceCategory": "later_scholarship",
     "repository": "Oxford University Press",
     "notes": "Standard synthesis covering 1789–1792 national, religious, and military developments."
+  },
+  {
+    "id": "src-gouges-declaration-1791",
+    "title": "Déclaration des droits de la femme et de la citoyenne",
+    "authorOrRecord": "Olympe de Gouges",
+    "date": { "precision": "month", "start": "1791-09", "display": "September 1791" },
+    "type": "primary",
+    "sourceCategory": "contemporary_journalism",
+    "repository": "BnF Gallica",
+    "notes": "Published pamphlet challenging the exclusion of women from the 1789 Declaration and 1791 Constitution while addressing Marie-Antoinette."
+  },
+  {
+    "id": "src-decret-serment-1790",
+    "title": "Décret relatif au serment des ecclésiastiques (27 November 1790)",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "day", "start": "1790-11-27", "display": "27 November 1790" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Required salaried Catholic clergy to swear a civic oath to the Constitution, turning administrative reform into a national schism."
+  },
+  {
+    "id": "src-petition-champ-de-mars-1791",
+    "title": "Pétition du Champ de Mars (17 July 1791)",
+    "authorOrRecord": "Parisian petitioners & Cordeliers circles",
+    "date": { "precision": "day", "start": "1791-07-17", "display": "17 July 1791" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives nationales / BnF",
+    "notes": "Petition signed on the Altar of the Fatherland calling for the replacement of Louis XVI."
+  },
+  {
+    "id": "src-aulard-jacobins",
+    "title": "La Société des Jacobins: Recueil de documents, Vols. I–IV",
+    "authorOrRecord": "François-Alphonse Aulard (ed.)",
+    "date": { "precision": "range", "start": "1889", "end": "1897", "display": "Ed. 1889–1897 (covers 1789–1792)" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Maison Quantin / BnF Gallica",
+    "notes": "Critical edition of Jacobin Club debates and correspondence."
+  },
+  {
+    "id": "src-caron-septembre",
+    "title": "Les Massacres de septembre",
+    "authorOrRecord": "Pierre Caron",
+    "date": { "precision": "year", "start": "1935", "display": "1935" },
+    "type": "secondary",
+    "sourceCategory": "later_scholarship",
+    "repository": "Maison du Livre français",
+    "notes": "Foundational archival study of the September 2–6, 1792 prison massacres and casualty estimates."
   }
 ]

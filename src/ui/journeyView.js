@@ -83,10 +83,14 @@ export function renderJourneyView({
       <p><strong>Context:</strong> ${stop.deepContext}</p>
       ${renderSourcesList(stop.sources)}
     </details>
-    <figure class="source-figure">
+    ${
+      stop.quote
+        ? `<figure class="source-figure">
       <blockquote>${stop.quote}</blockquote>
-      <figcaption>Source: <cite>${stop.sources?.[0]?.title || ''}</cite></figcaption>
-    </figure>
+      <figcaption>Source: <cite>${stop.quoteSource || stop.sources?.[0]?.title || ''}</cite></figcaption>
+    </figure>`
+        : ''
+    }
     <div class="pill-list" id="stop-actions"></div>
     <p class="section-label">Figures at This Stop (${stop.figureIds.length})</p>
     <div id="stop-figures-slot"></div>

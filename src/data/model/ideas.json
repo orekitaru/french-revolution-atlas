@@ -1,12 +1,12 @@
 [
   {
     "id": "popular-sovereignty",
-    "name": "Popular Sovereignty",
-    "summary": "The principle that ultimate political legitimacy resides in the nation and its citizens rather than the monarch.",
+    "name": "National & Popular Sovereignty",
+    "summary": "The principle that ultimate political legitimacy resides in the nation rather than the monarch—though revolutionaries divided sharply between Sieyès's 'active' taxpaying suffrage and Robespierre's universal male suffrage.",
     "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "camille-desmoulins", "stanislas-maillard"],
     "opponentIds": ["louis-xvi"],
-    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05", "1791-07-17-champ-de-mars", "1792-08-10-insurrection"],
-    "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789", "src-aug10-1792"]
+    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05", "1790-11-27-clergy-oath", "1791-07-17-champ-de-mars", "1792-08-10-insurrection"],
+    "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789", "src-robespierre-oeuvres", "src-aug10-1792"]
   },
   {
     "id": "press-freedom",
@@ -29,11 +29,11 @@
   {
     "id": "womens-civic-equality",
     "name": "Women's Civic Equality & Participation",
-    "summary": "Demands in 1789–1791 for women's political voice, abolition of slavery, and economic survival rights.",
+    "summary": "Demands in 1789–1791 for women's political rights and economic survival; Olympe de Gouges paired universal gender equality with a constitutional-monarchist appeal in September 1791.",
     "proponentIds": ["olympe-de-gouges", "theroigne-de-mericourt"],
     "opponentIds": [],
     "eventIds": ["aug-26", "oct-05"],
-    "sourceIds": ["src-gouges-remarques", "src-chatelet-oct1789"]
+    "sourceIds": ["src-gouges-declaration-1791", "src-gouges-remarques", "src-chatelet-oct1789"]
   },
   {
     "id": "constitutional-monarchy",

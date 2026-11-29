@@ -559,5 +559,142 @@
         "sourceIds": ["src-valmy-1792", "src-doyle-oxford"]
       }
     ]
+  },
+  {
+    "id": "menus-plaisirs",
+    "name": "Hôtel des Menus-Plaisirs",
+    "district": "Versailles (Avenue de Paris)",
+    "scale": "versailles",
+    "geoPrecision": "exact_site",
+    "coords": [2.1294, 48.7997],
+    "zoomHint": 14.5,
+    "category": "Assembly Hall",
+    "theme": "power",
+    "atmosphere": "A royal storehouse hall fitted with tiered wooden benches and public galleries for over 1,100 deputies and spectators.",
+    "significance": "Actual meeting hall of the Estates-General (May 5, 1789) and the National Constituent Assembly (June–October 1789), where the Night of August 4 and the Declaration of Rights were debated.",
+    "events1789": [
+      "May 5, 1789: Opening session of the Estates-General.",
+      "August 4, 1789: All-night session voting the abolition of feudal privileges.",
+      "August 26, 1789: Adoption of the Declaration of the Rights of Man."
+    ],
+    "deepContext": "Distinct from the Palace of Versailles itself, the Menus-Plaisirs stood along Avenue de Paris and was locked for royal preparations on June 20, 1789, prompting deputies to move to the nearby Jeu de Paume.",
+    "claims": [
+      {
+        "id": "claim-menus-plaisirs-assembly",
+        "statement": "The Estates-General and National Constituent Assembly met in the Salle des États at the Hôtel des Menus-Plaisirs from May to October 1789.",
+        "date": { "precision": "range", "start": "1789-05-05", "end": "1789-10-15", "display": "May–Oct 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-archives-parlementaires-v8", "src-young-travels"]
+      }
+    ]
+  },
+  {
+    "id": "salle-du-manege",
+    "name": "Salle du Manège",
+    "district": "Tuileries Terrace (Rue Saint-Honoré)",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
+    "coords": [2.3264, 48.8655],
+    "zoomHint": 14.8,
+    "category": "Parliamentary Hall",
+    "theme": "power",
+    "atmosphere": "A narrow, echoing former royal riding academy converted into France's national legislature, flanked by crowded public galleries.",
+    "significance": "Seat of the National Constituent Assembly (Nov 1789–Sept 1791), the Legislative Assembly (1791–1792), and the National Convention (Sept 1792–May 1793)—distinct from the Tuileries Palace.",
+    "events1789": [
+      "July 12, 1790: Adoption of the Civil Constitution of the Clergy.",
+      "September 3, 1791: Completion of the Constitution of 1791.",
+      "April 20, 1792: Declaration of War against Austria.",
+      "September 21–22, 1792: Abolition of the monarchy and proclamation of the Republic."
+    ],
+    "deepContext": "Demolished under Napoleon to build Rue de Rivoli, the Manège stood along the northern terrace of the Tuileries Garden, steps from the Jacobin Convent.",
+    "claims": [
+      {
+        "id": "claim-manege-seat",
+        "statement": "France's national legislatures sat in the Salle du Manège from November 1789 until May 1793.",
+        "date": { "precision": "range", "start": "1789-11-09", "end": "1793-05-09", "display": "Nov 1789 – May 1793" },
+        "certainty": "documented",
+        "sourceIds": ["src-moniteur-1789", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "jacobin-convent",
+    "name": "Couvent des Jacobins",
+    "district": "Rue Saint-Honoré",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
+    "coords": [2.3315, 48.8668],
+    "zoomHint": 15.0,
+    "category": "Political Club",
+    "theme": "press",
+    "atmosphere": "The library and chapel of a former Dominican monastery packed nightly with deputies, journalists, and gallery spectators.",
+    "significance": "Headquarters of the Society of the Friends of the Constitution (Jacobin Club) from late 1789 onward, coordinating hundreds of affiliated provincial clubs.",
+    "events1789": [
+      "1790–1792: Debates over the 1791 Constitution, the Brissot–Robespierre war controversy, and the fall of the monarchy."
+    ],
+    "deepContext": "Originally formed by Breton deputies at Versailles, the club rented rooms at the Dominican ('Jacobin') convent on Rue Saint-Honoré shortly after the Assembly moved to Paris.",
+    "claims": [
+      {
+        "id": "claim-jacobin-convent",
+        "statement": "The Jacobin Club met in the former Dominican convent on Rue Saint-Honoré near Place Vendôme.",
+        "date": { "precision": "range", "start": "1789-10", "end": "1794-11", "display": "Oct 1789 – Nov 1794" },
+        "certainty": "documented",
+        "sourceIds": ["src-aulard-jacobins", "src-doyle-oxford"]
+      }
+    ]
+  },
+  {
+    "id": "cordeliers-convent",
+    "name": "Couvent des Cordeliers",
+    "district": "Left Bank (Rue de l’École-de-Médecine)",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
+    "coords": [2.3413, 48.8509],
+    "zoomHint": 14.8,
+    "category": "District & Club Hall",
+    "theme": "press",
+    "atmosphere": "A Left Bank Franciscan monastery church turned into a hub of direct neighborhood democracy, radical printing, and popular petitions.",
+    "significance": "Meeting hall first of the Cordeliers Electoral District (1789–1790) and later of the Cordeliers Club (founded 1790), championing universal male suffrage and direct popular sovereignty.",
+    "events1789": [
+      "1789–1790: Cordeliers District shelters Jean-Paul Marat and asserts local autonomy under Danton.",
+      "July 1791: Co-sponsors the Champ de Mars petition."
+    ],
+    "deepContext": "The Cordeliers District was abolished when Paris's 60 districts were reorganized into 48 sections in May–June 1790, after which militants formed the Cordeliers Club as a permanent political society.",
+    "claims": [
+      {
+        "id": "claim-cordeliers-convent",
+        "statement": "Both the Cordeliers District (1789–1790) and the Cordeliers Club (from 1790) met at the Cordeliers Convent on the Left Bank.",
+        "date": { "precision": "range", "start": "1789-04", "end": "1794", "display": "1789–1794" },
+        "certainty": "documented",
+        "sourceIds": ["src-cordeliers-minutes", "src-lawday-danton"]
+      }
+    ]
+  },
+  {
+    "id": "abbaye-prison",
+    "name": "Prison de l’Abbaye & Paris Prisons",
+    "district": "Saint-Germain-des-Prés (Left Bank)",
+    "scale": "paris",
+    "geoPrecision": "exact_site",
+    "coords": [2.3345, 48.8539],
+    "zoomHint": 14.8,
+    "category": "Prison & Massacres Site",
+    "theme": "power",
+    "atmosphere": "Overcrowded detention rooms in September 1792, filled with refractory priests, Swiss Guards, and criminal detainees amid invasion panic.",
+    "significance": "Primary Left Bank site of the September Massacres (September 2–6, 1792), alongside La Force, Les Carmes, the Conciergerie, Bicêtre, and La Salpêtrière.",
+    "events1789": [
+      "September 2–6, 1792: Summary popular tribunals execute prisoners across Parisian jails."
+    ],
+    "deepContext": "Historian Pierre Caron established that between 1,090 and 1,395 prisoners were killed across nine Paris prisons over five days, most of them common-law prisoners rather than political figures.",
+    "claims": [
+      {
+        "id": "claim-abbaye-massacres",
+        "statement": "Summary killings began on September 2, 1792 at the Carmes and Abbaye prisons and spread to other Parisian jails through September 6.",
+        "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
+        "certainty": "estimate",
+        "uncertaintyNote": "Locations and dates are documented; total fatalities (~1,100–1,400) are scholarly estimates.",
+        "sourceIds": ["src-caron-septembre", "src-doyle-oxford"]
+      }
+    ]
   }
 ]

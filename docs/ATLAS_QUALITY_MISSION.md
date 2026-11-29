@@ -1,0 +1,54 @@
+# Atlas Quality Mission — Progress & Audit Log
+
+**Started:** 2026-11-29  
+**Current Milestone:** Mission 2 — Historical Data Reconstruction  
+**Baseline Commit:** `1f75f34` (GitHub Pages verified at `https://orekitaru.github.io/french-revolution-atlas/`)
+
+---
+
+## Mission 1: Reconnaissance Findings
+
+### What Works Well
+- Normalized JSON model (`src/data/model/*.json`) with claim-level `certainty` and `sourceIds`, hydrated cleanly by `src/data/atlasStore.js`.
+- MapLibre GL JS + IGN Cassini 1750s WMTS + regional Great Fear polygons + `France View` / `Paris View` scale switching (`src/map/atlasMap.js`).
+- Lazy-loaded Three.js 3D Bastille (`src/ui/modal3d.js`, `src/components/bastille3d.js`) and modular UI controllers (`timelineController.js`, `searchBar.js`, `exploreView.js`, `cityView.js`, `ideasView.js`, `journeyView.js`, `playbackEngine.js`).
+
+### Concrete Historical & Technical Problems Found
+1. **Institutions & Headquarters Conflation:**
+   - `jacobin-club` is linked to `tuileries` instead of the Jacobin Convent (Rue Saint-Honoré).
+   - `legislative-assembly` and `national-convention` (1792) are linked to `tuileries` instead of the **Salle du Manège** (Convention sat in the Manège until May 1793).
+   - `cordeliers-district` is linked to `pont-neuf` instead of the **Cordeliers Convent**, and the post-1790 **Cordeliers Club** is missing as a distinct institution from the 1789 **Cordeliers District**.
+   - `paris-commune` collapses the July 1789 municipal government (Bailly) and the August 10, 1792 Insurrectionary Commune into one undifferentiated body.
+2. **Events Chronology & Attribution:**
+   - `1792-07-25-brunswick` places Danton (`figureIds`) on July 25 (when the manifesto was issued in Koblenz, not published in Paris until early August).
+   - `1792-09-02-september` places Danton and Marat as physical `figureIds` at `hotel-de-ville` and `pont-neuf`; the massacres occurred at Paris prisons (e.g., Abbaye, La Force, Carmes) and their personal roles are disputed.
+   - Combined events (`jul-12`, `jul-14`, `1791-06-20-varennes`, `1791-09-03-constitution`) need sharper chronological separation where distinct moments matter.
+3. **Journey Quotation & Citation Bug (`journeyView.js` + `journeys.json`):**
+   - `journeyView.js` renders `<figure class="source-figure"><blockquote>${stop.quote}</blockquote>...` unconditionally, producing `"undefined"` on stops without `quote` (`versailles-to-republic` stops 3–6).
+   - Stop 7 attributes Goethe's 1822 recollection to Kellermann's 1792 dispatch (`stop.sources[0]`).
+   - Paraphrased/unverified quotes in `spark-of-july` and `march-to-versailles` must be audited and removed or explicitly attributed.
+4. **Validator & Test Gaps:**
+   - `scripts/validate-data.mjs` does not yet check unused sources, `date.start <= date.end`, coordinate bounds, or waypoint validity.
+   - No automated unit/integration test suite (`npm test`) or `prefers-reduced-motion` handling yet.
+
+---
+
+## Completed Tasks Log
+- [x] **Mission 1 — Reconnaissance:** Inspected all JS, JSON, CSS, build, and deployment files; logged concrete issues above.
+- [x] **Mission 2 — Historical Data Reconstruction:**
+  - [x] 2A. Audited `sources.json` (fixed `src-moniteur-1789` Nov 24, 1789 start & 1796 retrospective compilation; clarified `src-chatelet-jul1789` Besenval inquiry; added `src-gouges-declaration-1791`, `src-decret-serment-1790`, `src-petition-champ-de-mars-1791`, `src-aulard-jacobins`, `src-caron-septembre`).
+  - [x] 2B. Audited `locations.json` and added 5 priority sites (`menus-plaisirs`, `salle-du-manege`, `jacobin-convent`, `cordeliers-convent`, `abbaye-prison` — 24 locations total).
+  - [x] 2C. Audited `events.json`: split Clerical Oath (`1790-11-27-clergy-oath`) from Civil Constitution (`1790-07-12-clergy`); fixed `1792-07-25-brunswick` & `1792-09-02-september` physical presence vs. association; moved legislative/Convention venues to `salle-du-manege` and Menus-Plaisirs (24 events total).
+  - [x] 2D. Fixed `jacques-pierre-brissot` constituency (Paris in 1791 Legislative Assembly, Eure-et-Loir in 1792 Convention) and venue (`salle-du-manege`).
+  - [x] 2E. Audited `institutions.json`: separated `paris-commune` (1789–Aug 1792) vs `insurrectionary-commune` (Aug 10, 1792) and `cordeliers-district` (1789–1790) vs `cordeliers-club` (1790–1794); fixed headquarters (`menus-plaisirs`, `salle-du-manege`, `jacobin-convent`, `cordeliers-convent` — 10 institutions total).
+  - [x] 2F. Updated `relationships.json` (extended Lafayette–Bailly/Marat ranges through 1791, added `rel-brissot-robespierre` 1791–1792 war split).
+  - [x] 2G. Nuanced `ideas.json` (distinguished Sieyès's active/passive citizenship vs universal suffrage; noted Gouges's 1791 constitutional-monarchist equality framing).
+  - [x] 2H. Audited `journeys.json` & fixed `journeyView.js` unconditional `<blockquote>undefined</blockquote>` and Goethe misattribution bug; removed paraphrased quote on `spark-of-july` stop 2.
+  - [x] 2I. Clarified `cityContext.json` chronology (60 districts 1789–1790 -> 48 sections, July 1789 bread price peak, Commune transition).
+- [ ] **Mission 3 — Data Model & Strict Validator**
+- [ ] **Mission 4 — Editorial Quality**
+- [ ] **Mission 5 — Interface & UX**
+- [ ] **Mission 6 — Technical Architecture**
+- [ ] **Mission 7 — Performance & Accessibility**
+- [ ] **Mission 8 — Automated Testing**
+- [ ] **Mission 9 — Final Review & Report**

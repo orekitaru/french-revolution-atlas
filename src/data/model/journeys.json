@@ -48,7 +48,6 @@
           "certainty": "estimate",
           "note": "Estimated corridor via Rue Saint-Honoré; individual crowd paths varied."
         },
-        "quote": "“At the sight of the sabers, the whole city cried out that Paris was being put to the sword.”",
         "sourceIds": ["src-chatelet-jul1789"]
       },
       {
@@ -368,15 +367,14 @@
         "narrative": "French artillery and citizen-volunteers halt the Prussian army at Valmy. On September 21–22, 1792, the newly elected National Convention abolishes the monarchy and proclaims the French Republic.",
         "whyItMattered": "Survival on the battlefield and the birth of the Republic opened a new era of democratic, wartime, and ultimately Jacobin politics.",
         "competingViews": "Girondins and Montagnards united to proclaim the Republic, yet immediately divided over the King's trial and Parisian authority.",
-        "deepContext": "From September 22, 1792, official decrees were dated Year I of the French Republic.",
+        "deepContext": "On September 22, 1792, the National Convention—meeting in the Salle du Manège—ordered all public acts dated from Year I of the French Republic. Decades later, Goethe (who accompanied the Prussian army) recalled telling companions that a new era of world history had begun.",
         "readingTimeSec": 24,
         "certainty": "documented",
         "route": {
-          "waypoints": [[2.3275, 48.8635], [4.7736, 49.08]],
+          "waypoints": [[2.3264, 48.8655], [4.7731, 49.08]],
           "certainty": "estimate",
-          "note": "Strategic axis linking Paris (National Convention) to the Champagne front at Valmy."
+          "note": "Strategic axis linking Paris (Salle du Manège / National Convention) to the Champagne front at Valmy."
         },
-        "quote": "“From this place and this day forth commences a new era in the history of the world.” — Goethe (later recollection)",
         "sourceIds": ["src-valmy-1792", "src-republic-1792", "src-doyle-oxford"]
       }
     ]

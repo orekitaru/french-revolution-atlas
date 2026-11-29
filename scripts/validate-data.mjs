@@ -76,6 +76,24 @@ function checkDate(date, ctx) {
   if (!date.display || typeof date.display !== 'string') {
     errors.push(`${ctx}: missing date.display string`);
   }
+  if (date.start && date.end && String(date.start) > String(date.end)) {
+    errors.push(`${ctx}: contradictory date range (${date.start} > ${date.end})`);
+  }
+}
+
+function isValidCoordPair(pt) {
+  return (
+    Array.isArray(pt) &&
+    pt.length === 2 &&
+    typeof pt[0] === 'number' &&
+    typeof pt[1] === 'number' &&
+    Number.isFinite(pt[0]) &&
+    Number.isFinite(pt[1]) &&
+    pt[0] >= -10 &&
+    pt[0] <= 15 &&
+    pt[1] >= 40 &&
+    pt[1] <= 53
+  );
 }
 
 function checkSources(ids, certainty, ctx) {
@@ -114,8 +132,8 @@ for (const s of sources) {
 
 // 2. Locations
 for (const loc of locations) {
-  if (!Array.isArray(loc.coords) || loc.coords.length !== 2) {
-    errors.push(`location:${loc.id}: invalid coords`);
+  if (!isValidCoordPair(loc.coords)) {
+    errors.push(`location:${loc.id}: invalid or out-of-region coords ${JSON.stringify(loc.coords)}`);
   }
   if (loc.image?.url && !loc.image?.caption) {
     errors.push(`location:${loc.id}: image.url requires image.caption attribution`);
@@ -196,6 +214,7 @@ for (const idea of ideas) {
 
 // 7. Relationships
 for (const rel of relationships) {
+  if (rel.fromId === rel.toId) errors.push(`relationship:${rel.id}: self-referential relationship`);
   if (!figureIds.has(rel.fromId)) errors.push(`relationship:${rel.id}: unknown fromId "${rel.fromId}"`);
   if (!figureIds.has(rel.toId)) errors.push(`relationship:${rel.id}: unknown toId "${rel.toId}"`);
   checkClaim(rel, `relationship:${rel.id}`);
@@ -203,7 +222,16 @@ for (const rel of relationships) {
 
 // 8. Journeys
 for (const j of journeys) {
-  for (const stop of j.stops || []) {
+  let prevStart = '';
+  for (let idx = 0; idx < (j.stops || []).length; idx++) {
+    const stop = j.stops[idx];
+    if (stop.step !== idx + 1) {
+      errors.push(`journey:${j.id}:stop:${stop.step}: expected sequential step ${idx + 1}`);
+    }
+    if (stop.date?.start && prevStart && String(stop.date.start) < prevStart) {
+      errors.push(`journey:${j.id}:stop:${stop.step}: out-of-order chronology (${stop.date.start} < ${prevStart})`);
+    }
+    if (stop.date?.start) prevStart = String(stop.date.start);
     if (!eventIds.has(stop.eventId)) errors.push(`journey:${j.id}:stop:${stop.step}: unknown eventId "${stop.eventId}"`);
     if (!locationIds.has(stop.locationId)) errors.push(`journey:${j.id}:stop:${stop.step}: unknown locationId "${stop.locationId}"`);
     for (const fid of stop.figureIds || []) {
@@ -216,10 +244,32 @@ for (const j of journeys) {
     if (typeof stop.readingTimeSec !== 'number' || stop.readingTimeSec <= 0) {
       errors.push(`journey:${j.id}:stop:${stop.step}: missing positive readingTimeSec`);
     }
-    if (!stop.route || !Array.isArray(stop.route.waypoints) || !VALID_CERTAINTIES.has(stop.route.certainty)) {
-      errors.push(`journey:${j.id}:stop:${stop.step}: invalid route object or route.certainty`);
+    if (
+      !stop.route ||
+      !Array.isArray(stop.route.waypoints) ||
+      !stop.route.waypoints.every(isValidCoordPair) ||
+      !VALID_CERTAINTIES.has(stop.route.certainty)
+    ) {
+      errors.push(`journey:${j.id}:stop:${stop.step}: invalid route object, waypoints, or route.certainty`);
     }
     checkSources(stop.sourceIds, stop.certainty, `journey:${j.id}:stop:${stop.step}`);
+  }
+}
+
+// 9. Orphaned sources check
+const referencedSources = new Set();
+const collectSourceRefs = (node) => {
+  if (!node) return;
+  if (Array.isArray(node)) node.forEach(collectSourceRefs);
+  else if (typeof node === 'object') {
+    if (Array.isArray(node.sourceIds)) node.sourceIds.forEach((id) => referencedSources.add(id));
+    Object.values(node).forEach(collectSourceRefs);
+  }
+};
+[locations, figures, events, institutions, ideas, relationships, journeys].forEach(collectSourceRefs);
+for (const s of sources) {
+  if (!referencedSources.has(s.id)) {
+    errors.push(`source:${s.id}: unused/orphaned source`);
   }
 }
 

@@ -677,9 +677,9 @@
     "relationships": "Rival of Robespierre over the 1792 war debate; ally of Roland and Vergniaud.",
     "presences": [
       {
-        "locationId": "tuileries",
-        "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "1791–1792" },
-        "roleAtLocation": "Represented Paris in the Legislative Assembly and National Convention near the Tuileries.",
+        "locationId": "salle-du-manege",
+        "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "Oct 1791 – Sept 1792" },
+        "roleAtLocation": "Sat in the Salle du Manège as deputy for Paris in the Legislative Assembly (1791–1792), and later for Eure-et-Loir in the National Convention (Sept 1792).",
         "certainty": "documented",
         "sourceIds": ["src-war-declaration-1792", "src-doyle-oxford"]
       }

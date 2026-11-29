@@ -3,12 +3,12 @@
     "id": "estates-general",
     "name": "Estates-General of 1789",
     "activeRange": { "precision": "range", "start": "1789-05-05", "end": "1789-06-17", "display": "5 May – 17 June 1789" },
-    "headquartersLocationId": "versailles",
-    "description": "Consultative assembly of the three orders (Clergy, Nobility, Third Estate) convened by Louis XVI at Versailles for the first time since 1614.",
+    "headquartersLocationId": "menus-plaisirs",
+    "description": "Consultative assembly of the three orders (Clergy, Nobility, Third Estate) convened by Louis XVI at the Hôtel des Menus-Plaisirs in Versailles for the first time since 1614.",
     "claims": [
       {
         "id": "claim-eg-convocation",
-        "statement": "Convened at Versailles on May 5, 1789 with over 1,100 deputies across the three estates.",
+        "statement": "Convened at the Hôtel des Menus-Plaisirs in Versailles on May 5, 1789 with over 1,100 deputies across the three orders.",
         "date": { "precision": "day", "start": "1789-05-05", "display": "5 May 1789" },
         "certainty": "documented",
         "sourceIds": ["src-archives-parlementaires-v8"]
@@ -19,31 +19,47 @@
     "id": "national-constituent-assembly",
     "name": "National Constituent Assembly",
     "activeRange": { "precision": "range", "start": "1789-06-17", "end": "1791-09-30", "display": "June 1789 – Sept 1791" },
-    "headquartersLocationId": "versailles",
-    "description": "Formed when the Third Estate and sympathetic clergy/nobles declared themselves the sole representative body of the French nation, relocating to Paris in October 1789.",
+    "headquartersLocationId": "salle-du-manege",
+    "description": "Formed when the Third Estate proclaimed itself the National Assembly on June 17, 1789; met at Versailles (Menus-Plaisirs) until October 1789 and then at the Salle du Manège in Paris.",
     "claims": [
       {
         "id": "claim-nca-oath",
-        "statement": "Swore the Tennis Court Oath on June 20, 1789 and adopted the Declaration of the Rights of Man on August 26, 1789.",
-        "date": { "precision": "range", "start": "1789-06-20", "end": "1789-08-26", "display": "June–Aug 1789" },
+        "statement": "Swore the Tennis Court Oath on June 20, 1789, adopted the Declaration of the Rights of Man on August 26, 1789, and completed the 1791 Constitution before dissolving on September 30, 1791.",
+        "date": { "precision": "range", "start": "1789-06-20", "end": "1791-09-30", "display": "June 1789 – Sept 1791" },
         "certainty": "documented",
-        "sourceIds": ["src-proces-verbal-an", "src-declaration-rights-1789"]
+        "sourceIds": ["src-proces-verbal-an", "src-declaration-rights-1789", "src-constitution-1791"]
       }
     ]
   },
   {
     "id": "paris-commune",
-    "name": "Commune of Paris (Assembly of Electors)",
-    "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1795", "display": "July 1789–1795" },
+    "name": "Legal Commune of Paris (1789–Aug 1792)",
+    "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1792-08-09", "display": "July 1789 – 9 Aug 1792" },
     "headquartersLocationId": "hotel-de-ville",
-    "description": "Revolutionary municipal government formed by Paris's electors at Hôtel de Ville during the July 1789 crisis.",
+    "description": "Municipal government formed by Paris's electors at Hôtel de Ville in July 1789 under Mayor Jean-Sylvain Bailly (later Jérôme Pétion), overthrown by the Insurrectionary Commune on August 10, 1792.",
     "claims": [
       {
         "id": "claim-commune-formation",
-        "statement": "Paris electors organized a permanent municipal committee in mid-July 1789 and elected Jean-Sylvain Bailly as first Mayor of Paris.",
+        "statement": "Paris electors organized a permanent municipal committee on July 13–15, 1789 and elected Bailly as first Mayor of Paris.",
         "date": { "precision": "range", "start": "1789-07-13", "end": "1789-07-15", "display": "13–15 July 1789" },
         "certainty": "documented",
         "sourceIds": ["src-proces-verbal-electeurs", "src-actes-commune"]
+      }
+    ]
+  },
+  {
+    "id": "insurrectionary-commune",
+    "name": "Insurrectionary Commune of August 10, 1792",
+    "activeRange": { "precision": "range", "start": "1792-08-10", "end": "1794-07", "display": "10 Aug 1792 – 1794" },
+    "headquartersLocationId": "hotel-de-ville",
+    "description": "Revolutionary municipal authority formed by delegates of Paris's 48 sections on the night of August 9–10, 1792, displacing the legal municipal council to direct the storming of the Tuileries.",
+    "claims": [
+      {
+        "id": "claim-insurrectionary-commune",
+        "statement": "Sectional commissioners seized Hôtel de Ville on August 10, 1792, suspended Pétion's legal council, and pressed the Legislative Assembly to suspend Louis XVI.",
+        "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
+        "certainty": "documented",
+        "sourceIds": ["src-aug10-1792", "src-doyle-oxford"]
       }
     ]
   },
@@ -52,7 +68,7 @@
     "name": "Parisian National Guard",
     "activeRange": { "precision": "range", "start": "1789-07-13", "end": "1871", "display": "Formed July 1789" },
     "headquartersLocationId": "hotel-de-ville",
-    "description": "Citizen militia raised by Paris's districts and placed under the command of the Marquis de Lafayette on July 15, 1789.",
+    "description": "Citizen militia raised by Paris's districts and placed under the command of the Marquis de Lafayette on July 15, 1789 (later opened to passive citizens in summer 1792).",
     "claims": [
       {
         "id": "claim-ng-command",
@@ -65,17 +81,33 @@
   },
   {
     "id": "cordeliers-district",
-    "name": "Cordeliers District",
+    "name": "Cordeliers District (1789–1790)",
     "activeRange": { "precision": "range", "start": "1789-04", "end": "1790-05", "display": "April 1789 – May 1790" },
-    "headquartersLocationId": "pont-neuf",
-    "description": "One of Paris's 60 electoral districts, led by Georges Danton on the Left Bank as a model of direct neighborhood democracy.",
+    "headquartersLocationId": "cordeliers-convent",
+    "description": "One of Paris's 60 electoral districts, meeting at the Cordeliers Convent under Georges Danton as a model of direct neighborhood democracy until Paris's reorganization into 48 sections in 1790.",
     "claims": [
       {
         "id": "claim-cordeliers-autonomy",
-        "statement": "Asserted district autonomy and sheltered radical writers such as Jean-Paul Marat in 1789.",
-        "date": { "precision": "year", "start": "1789", "display": "1789" },
+        "statement": "Asserted district autonomy and sheltered radical writers such as Jean-Paul Marat in 1789–1790.",
+        "date": { "precision": "range", "start": "1789-04", "end": "1790-05", "display": "1789–1790" },
         "certainty": "documented",
         "sourceIds": ["src-cordeliers-minutes"]
+      }
+    ]
+  },
+  {
+    "id": "cordeliers-club",
+    "name": "Cordeliers Club (Society of the Friends of the Rights of Man)",
+    "activeRange": { "precision": "range", "start": "1790-04", "end": "1794", "display": "1790–1794" },
+    "headquartersLocationId": "cordeliers-convent",
+    "description": "Popular democratic club founded in 1790 after the abolition of the 60 districts; admitted passive citizens at low dues and spearheaded the July 1791 republican petition.",
+    "claims": [
+      {
+        "id": "claim-cordeliers-club-1791",
+        "statement": "Co-sponsored the July 17, 1791 Champ de Mars petition demanding the replacement of Louis XVI.",
+        "date": { "precision": "day", "start": "1791-07-17", "display": "17 July 1791" },
+        "certainty": "documented",
+        "sourceIds": ["src-petition-champ-de-mars-1791", "src-doyle-oxford"]
       }
     ]
   },
@@ -83,15 +115,15 @@
     "id": "jacobin-club",
     "name": "Jacobin Club (Society of the Friends of the Constitution)",
     "activeRange": { "precision": "range", "start": "1789-10", "end": "1794-11", "display": "Oct 1789 – Nov 1794" },
-    "headquartersLocationId": "tuileries",
-    "description": "Political club meeting at the former Jacobin convent on Rue Saint-Honoré, linked to a nationwide network of affiliated provincial societies.",
+    "headquartersLocationId": "jacobin-convent",
+    "description": "Political club meeting at the former Dominican ('Jacobin') convent on Rue Saint-Honoré, linked to a nationwide network of affiliated provincial societies.",
     "claims": [
       {
         "id": "claim-jacobin-network",
         "statement": "Expanded from a parliamentary caucus into a nationwide network of provincial clubs debating constitutional, clerical, and war policy (1790–1792).",
         "date": { "precision": "range", "start": "1790", "end": "1792", "display": "1790–1792" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford", "src-robespierre-oeuvres"]
+        "sourceIds": ["src-aulard-jacobins", "src-doyle-oxford"]
       }
     ]
   },
@@ -99,8 +131,8 @@
     "id": "legislative-assembly",
     "name": "Legislative Assembly",
     "activeRange": { "precision": "range", "start": "1791-10-01", "end": "1792-09-20", "display": "1 Oct 1791 – 20 Sept 1792" },
-    "headquartersLocationId": "tuileries",
-    "description": "France's legislature under the Constitution of 1791, seated at the Salle du Manège near the Tuileries; voted for war in April 1792 and suspended the King on August 10, 1792.",
+    "headquartersLocationId": "salle-du-manege",
+    "description": "France's unicameral legislature under the Constitution of 1791, seated at the Salle du Manège; voted for war in April 1792 and suspended the King on August 10, 1792.",
     "claims": [
       {
         "id": "claim-la-war-suspension",
@@ -115,8 +147,8 @@
     "id": "national-convention",
     "name": "National Convention",
     "activeRange": { "precision": "range", "start": "1792-09-20", "end": "1795-10-26", "display": "20 Sept 1792 – Oct 1795" },
-    "headquartersLocationId": "tuileries",
-    "description": "Elected by universal male suffrage after August 10, 1792; abolished the monarchy and proclaimed the French Republic on September 21–22, 1792.",
+    "headquartersLocationId": "salle-du-manege",
+    "description": "Elected by universal male suffrage after August 10, 1792; met in the Salle du Manège until May 1793 (later moving to the Tuileries) and proclaimed the French Republic on September 21–22, 1792.",
     "claims": [
       {
         "id": "claim-convention-republic",

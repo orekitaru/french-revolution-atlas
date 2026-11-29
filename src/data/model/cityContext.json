@@ -1,22 +1,22 @@
 {
   "title": "Paris in 1789: A City Remaking Itself",
-  "summary": "In the spring and summer of 1789, Paris had an estimated 600,000–650,000 inhabitants. Royal censorship collapsed, 60 electoral districts became neighborhood democracies, and bread prices consumed half a laborer’s daily wage.",
+  "summary": "In spring–autumn 1789, Paris had an estimated 600,000–650,000 inhabitants. Royal censorship collapsed, 60 electoral districts became neighborhood assemblies (April 1789–May 1790), and bread prices peaked in July before municipal power passed from royal officials to the Paris Commune.",
   "pillars": [
     {
-      "label": "60 Electoral Districts",
-      "detail": "Created in April 1789 to elect Estates-General deputies, they stayed permanently in session as local revolutionary assemblies."
+      "label": "60 Electoral Districts (1789–1790)",
+      "detail": "Created in April 1789 to elect Estates-General deputies, they stayed in permanent session as local assemblies until reorganized into 48 sections in May–June 1790."
     },
     {
-      "label": "The Bread Crisis",
-      "detail": "After severe 1788 hailstorms and winter frost, a 4-pound loaf rose to 14–15 sous—nearly half a skilled worker’s daily pay."
+      "label": "The Bread Crisis (1788–1789)",
+      "detail": "After severe 1788 hailstorms and winter frost, a 4-pound loaf reached 14–15 sous in July 1789—roughly half a skilled worker's daily wage."
     },
     {
       "label": "Explosion of Print",
-      "detail": "More than 150 new newspapers and hundreds of pamphlets appeared in 1789, turning cafés and bridges into debate halls."
+      "detail": "Over 150 new periodicals and hundreds of pamphlets appeared in 1789 as royal pre-publication censorship collapsed, turning cafés and bridges into debate halls."
     },
     {
-      "label": "Citizen Militia",
-      "detail": "Formed in mid-July as the Parisian National Guard under Lafayette, wearing the new red, white, and blue cockade."
+      "label": "Commune & Citizen Militia (July 1789)",
+      "detail": "On July 13–15, 1789, Paris electors replaced the royal provost at Hôtel de Ville with the Paris Commune (Mayor Bailly) and raised the National Guard under Lafayette."
     }
   ]
 }
