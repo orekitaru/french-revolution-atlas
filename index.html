@@ -56,13 +56,18 @@
       </div>
     </header>
 
-    <main class="atlas-main">
+    <main class="atlas-main is-folio-collapsed">
       <div class="map-stage">
         <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris, Versailles, and France (1789–1792)"></div>
         <div class="map-year-watermark" id="map-year-watermark" aria-hidden="true">1789</div>
+        <div class="map-cinema-caption" id="map-cinema-caption">
+          <span class="cinema-date" id="cinema-caption-date">May 5, 1789</span>
+          <strong class="cinema-title" id="cinema-caption-title">Opening of the Estates-General</strong>
+          <button type="button" id="cinema-open-dossier" class="cinema-caption-btn">Read Dossier →</button>
+        </div>
         <div class="atlas-neatline" aria-hidden="true"></div>
-        <button type="button" id="toggle-folio" class="folio-toggle-btn" aria-expanded="true" title="Toggle reading folio">
-          Hide Folio →
+        <button type="button" id="toggle-folio" class="folio-toggle-btn" aria-expanded="false" title="Toggle reading folio">
+          ← Open Dossier
         </button>
         <div class="compass-rose" aria-hidden="true" title="North">
           <svg viewBox="0 0 48 48" width="38" height="38">
@@ -119,62 +124,41 @@
     </footer>
   </div>
 
-  <!-- Full-Screen Exhibition Opening -->
+  <!-- Unrolling Parchment Scroll Opening -->
   <section id="landing-overlay" class="landing-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
-    <div class="landing-exhibition">
-      <div class="landing-monolith">
-        <div class="monolith-top">
-          <span class="monolith-kicker">EXPOSITION CARTOGRAPHIQUE · PARIS &amp; FRANCE</span>
-          <span class="monolith-years" aria-hidden="true">1789<br>1792</span>
-        </div>
-        <div class="monolith-bottom">
-          <h2 id="landing-title" class="landing-title">The French<br>Revolution</h2>
-          <p class="landing-lead">
-            From royal authority at Versailles to popular insurrection and the birth of the Republic—an interactive historical atlas built from <strong>27 dated turning points</strong> and <strong>56 primary &amp; scholarly sources</strong>.
-          </p>
-          <div class="landing-actions">
-            <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas →</button>
-            <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-plate">Documentary Journeys</button>
-            <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-plate">Sites &amp; Institutions</button>
-          </div>
-        </div>
-      </div>
+    <div class="scroll-stage">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+      <div class="scroll-parchment">
+        <span class="scroll-kicker">1789 — 1792 · HISTORICAL ATLAS &amp; CINEMA DOCUMENTARY</span>
+        <h2 id="landing-title" class="scroll-title">The French Revolution</h2>
+        <p class="scroll-subtitle">Choose a revolutionary act to enter the map, or launch the documentary</p>
 
-      <div class="landing-folio">
-        <div class="landing-dateline">
-          <span>FOUR ACTS OF RUPTURE</span>
-          <span>ARCHIVE &amp; CARTOGRAPHY</span>
-        </div>
-        <div class="landing-chapters" aria-label="Chronological chapters">
-          <button type="button" class="landing-chapter-row" data-jump-year="1789">
+        <div class="scroll-chapters" aria-label="Chronological chapters">
+          <button type="button" class="scroll-chapter-btn" data-jump-year="1789">
             <span class="chapter-num">ACT I · 1789</span>
             <strong>Collapse of the Ancien Régime</strong>
-            <span class="chapter-desc">Estates-General, Bastille, Great Fear, Night of August 4, Women’s March</span>
           </button>
-          <button type="button" class="landing-chapter-row" data-jump-year="1790">
+          <button type="button" class="scroll-chapter-btn" data-jump-year="1790">
             <span class="chapter-num">ACT II · 1790</span>
             <strong>Reorganizing France</strong>
-            <span class="chapter-desc">83 Départements, Civil Constitution of the Clergy, Fête de la Fédération, Nancy</span>
           </button>
-          <button type="button" class="landing-chapter-row" data-jump-year="1791">
+          <button type="button" class="scroll-chapter-btn" data-jump-year="1791">
             <span class="chapter-num">ACT III · 1791</span>
             <strong>Constitutional Monarchy in Crisis</strong>
-            <span class="chapter-desc">Flight to Varennes, Champ de Mars, Constitution of 1791, Avignon</span>
           </button>
-          <button type="button" class="landing-chapter-row" data-jump-year="1792">
+          <button type="button" class="scroll-chapter-btn" data-jump-year="1792">
             <span class="chapter-num">ACT IV · 1792</span>
             <strong>War &amp; Birth of the Republic</strong>
-            <span class="chapter-desc">War with Austria, August 10, September Massacres, Valmy, Year I</span>
           </button>
         </div>
 
-        <blockquote class="plate-excerpt">
-          <span class="plate-kicker">Archival Specimen · 26 August 1789</span>
-          <p class="plate-french">« Les hommes naissent et demeurent libres et égaux en droits… Le principe de toute Souveraineté réside essentiellement dans la Nation. »</p>
-          <p class="plate-english">“Men are born and remain free and equal in rights… The principle of all Sovereignty resides essentially in the Nation.”</p>
-          <cite>Déclaration des droits de l’homme et du citoyen, Arts. I &amp; III</cite>
-        </blockquote>
+        <div class="scroll-corner-actions">
+          <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter Map →</button>
+          <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-outline">▶ Watch Documentary</button>
+          <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-outline">Sites &amp; Institutions</button>
+        </div>
       </div>
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
     </div>
   </section>
 

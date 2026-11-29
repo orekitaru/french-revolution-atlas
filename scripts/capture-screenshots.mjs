@@ -24,6 +24,8 @@ try {
   await page.waitForTimeout(600);
   await page.screenshot({ path: path.join(outDir, '02-map-explore.png') });
 
+  await page.click('#cinema-open-dossier');
+  await page.waitForTimeout(500);
   await page.click('.portrait-card >> nth=0');
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(outDir, '03-figure.png') });

@@ -67,6 +67,18 @@ const scaleBtn = document.getElementById('toggle-scale');
 const yearPills = [...document.querySelectorAll('.year-pill')];
 const yearWatermarkEl = document.getElementById('map-year-watermark');
 const atlasShellEl = document.querySelector('.atlas-shell');
+const cinemaDateEl = document.getElementById('cinema-caption-date');
+const cinemaTitleEl = document.getElementById('cinema-caption-title');
+const toggleFolioBtn = document.getElementById('toggle-folio');
+const atlasMainEl = document.querySelector('.atlas-main');
+
+function setFolioOpen(isOpen) {
+  if (!atlasMainEl || !toggleFolioBtn) return;
+  atlasMainEl.classList.toggle('is-folio-collapsed', !isOpen);
+  toggleFolioBtn.setAttribute('aria-expanded', String(isOpen));
+  toggleFolioBtn.textContent = isOpen ? 'Hide Folio →' : '← Open Dossier';
+  setTimeout(() => atlasMap.map.resize(), 260);
+}
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
 const landingOverlay = document.getElementById('landing-overlay');
@@ -91,25 +103,35 @@ try {
   // Keep default visibility
 }
 
-document.getElementById('landing-enter-explore')?.addEventListener('click', () => dismissLanding('explore'));
-document.getElementById('landing-enter-journey')?.addEventListener('click', () => dismissLanding('journey'));
-document.getElementById('landing-enter-city')?.addEventListener('click', () => dismissLanding('city'));
-document.querySelectorAll('.landing-chapter-row').forEach((btn) => {
+document.getElementById('landing-enter-explore')?.addEventListener('click', () => {
+  dismissLanding('explore');
+  setFolioOpen(false);
+});
+document.getElementById('landing-enter-journey')?.addEventListener('click', () => {
+  dismissLanding('journey');
+  setFolioOpen(true);
+});
+document.getElementById('landing-enter-city')?.addEventListener('click', () => {
+  dismissLanding('city');
+  setFolioOpen(true);
+});
+document.querySelectorAll('.scroll-chapter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const yr = btn.dataset.jumpYear;
     dismissLanding('explore');
     const pill = document.querySelector(`.year-pill[data-year="${yr}"]`);
     if (pill) pill.click();
+    setFolioOpen(false);
   });
 });
 
-const toggleFolioBtn = document.getElementById('toggle-folio');
-const atlasMainEl = document.querySelector('.atlas-main');
 toggleFolioBtn?.addEventListener('click', () => {
-  const collapsed = atlasMainEl?.classList.toggle('is-folio-collapsed');
-  toggleFolioBtn.setAttribute('aria-expanded', String(!collapsed));
-  toggleFolioBtn.textContent = collapsed ? '← Open Folio' : 'Hide Folio →';
-  setTimeout(() => atlasMap.map.resize(), 180);
+  const isCollapsed = atlasMainEl?.classList.contains('is-folio-collapsed');
+  setFolioOpen(Boolean(isCollapsed));
+});
+
+document.getElementById('cinema-open-dossier')?.addEventListener('click', () => {
+  setFolioOpen(true);
 });
 
 document.getElementById('timeline-prev')?.addEventListener('click', () => {
@@ -187,6 +209,7 @@ const atlasMap = createAtlasMap({
     pausePlayback();
     state.selectedLocationId = locId;
     state.selectedFigureId = null;
+    setFolioOpen(true);
     if (state.mode !== 'explore') {
       setMode('explore');
     } else {
@@ -312,6 +335,7 @@ function setMoment(idx) {
 
 function setMode(mode) {
   if (mode !== 'journey') pausePlayback();
+  if (mode !== 'explore') setFolioOpen(true);
   state.mode = mode;
   for (const tab of tabButtons) {
     tab.setAttribute('aria-selected', String(tab.dataset.mode === mode));
@@ -372,6 +396,8 @@ function render() {
   timeline.sync();
   if (yearWatermarkEl) yearWatermarkEl.textContent = moment.year || '1789';
   if (atlasShellEl) atlasShellEl.dataset.year = moment.year || '1789';
+  if (cinemaDateEl) cinemaDateEl.textContent = moment.label;
+  if (cinemaTitleEl) cinemaTitleEl.textContent = moment.title;
 
   let activeLocationIds = moment.activeLocationIds;
   let selectedLocationId = state.selectedLocationId;

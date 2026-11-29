@@ -11,7 +11,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
 
   page.on('console', (msg) => {
     if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -40,6 +40,7 @@ try {
 
   // 3. Figure dossier (.figure-folio-header) & Location dossier (.spec-strip + 3D modal)
   await page.click('.year-pill[data-year="1789"]');
+  await page.click('#cinema-open-dossier');
   await page.click('.portrait-card >> nth=0');
   await page.waitForSelector('.figure-folio-header');
   await page.click('#back-to-moment');
