@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "validate-data": "node scripts/validate-data.mjs",
-    "test": "node --test scripts/test-atlas.mjs"
+    "test": "node --test scripts/test-atlas.mjs",
+    "qa": "node scripts/validate-data.mjs && node --test scripts/test-atlas.mjs && vite build"
   },
   "dependencies": {
     "maplibre-gl": "^5.0.0",
