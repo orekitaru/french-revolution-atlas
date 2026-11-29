@@ -79,7 +79,7 @@ export function createPortraitGrid(figureIds, figById, roleOverrides = null, onS
       .map((w) => w[0].toUpperCase())
       .join('');
     const mediaHtml = fig.image?.url
-      ? `<img class="portrait-card-img" src="${fig.image.url}" alt="Portrait of ${fig.name}" loading="lazy" onerror="this.style.display='none'">`
+      ? `<img class="portrait-card-img" src="${fig.image.url}" alt="Portrait of ${fig.name}" loading="lazy" decoding="async" onerror="this.style.display='none'">`
       : `<div class="portrait-card-monogram" aria-hidden="true">${initials}</div>`;
     card.innerHTML = `
       ${mediaHtml}

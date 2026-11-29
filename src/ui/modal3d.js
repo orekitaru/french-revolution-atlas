@@ -1,4 +1,3 @@
-import { mountBastille3D } from '../components/bastille3d.js';
 import { attachLightDismissFallback } from './components.js';
 
 export function createModal3DController({
@@ -25,11 +24,16 @@ export function createModal3DController({
     `;
   }
 
-  function open(media3D) {
+  async function open(media3D) {
     if (!media3D || media3D.component !== 'bastille3d') return;
     if (onBeforeOpen) onBeforeOpen();
     dialogEl.showModal();
     if (viewer) viewer.dispose();
+    if (infoEl) {
+      infoEl.innerHTML = '<p class="dossier-subtitle">Loading 3D fortress model…</p>';
+    }
+    const { mountBastille3D } = await import('../components/bastille3d.js');
+    if (!dialogEl.open) return;
     viewer = mountBastille3D(stageEl, renderHotspotInfo);
     autoRotate = true;
     toggleRotateBtn.setAttribute('aria-pressed', 'true');
