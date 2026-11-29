@@ -1,4 +1,8 @@
+import frLocale from './locales/fr.json';
+import arLocale from './locales/ar.json';
+
 const STORAGE_KEY = 'atlas-lang';
+const LOCALES = { fr: frLocale, ar: arLocale };
 
 export const UI_STRINGS = {
   en: {
@@ -42,10 +46,78 @@ export const UI_STRINGS = {
     closeBtn: 'Close',
     bastille3dTitle: 'Bastille Fortress — Architectural Reconstruction',
     backTo: '← Back to',
+    biographicalFolio: 'Biographical Folio',
+    ideasWritingsRels: 'Ideas, Writings & Relationships',
+    ideasLabel: 'Ideas:',
+    keyWritingsLabel: 'Key Writings:',
+    contextLabel: 'Context:',
+    documentedLocations: 'Documented Locations',
+    primaryHistoricalSources: 'Primary & Historical Sources',
+    cartographicPlate: 'Cartographic Plate',
+    scaleLabel: 'Scale',
+    precisionLabel: 'Precision',
+    districtLabel: 'District',
+    scaleNational: 'National France',
+    scaleVersailles: 'Versailles',
+    scaleParis: 'Paris',
+    precisionCityCenter: 'City center',
+    precisionExact: 'Exact site',
+    keyEvents: 'Key Events',
+    deepContextArchival: 'Deep Context & Archival Sources',
+    peopleDocumentedHere: 'People Documented Here',
+    collectiveCrowd: 'Collective crowd action (unnamed citizens)',
+    turningPoint: 'Turning Point',
+    politicalClimate: 'Political climate:',
+    competingPerspectives: 'Competing Perspectives & Tensions',
+    deepContextPrimary: 'Deep Context & Primary Sources',
+    activeLocations: 'Active Locations',
+    directParticipants: 'Direct Participants',
+    associatedFigures: 'Associated Figures',
+    collectiveMobilization: 'Collective / regional mobilization (no single named leader at site)',
+    urbanSnapshot: 'Urban Snapshot · Paris, 1789',
+    revolutionaryInstitutions: 'Revolutionary Institutions & Bodies',
+    filterByCategory: 'Filter Locations by Category',
+    siteSingular: 'site',
+    sitePlural: 'sites',
+    themeAll: 'All Sites',
+    themePress: 'Press & Cafés',
+    themeMarkets: 'Bread & Markets',
+    themePower: 'Royal & Citizen Power',
+    politicalThought: 'Political Thought & Debates · 1789–1792',
+    ideasMovements: 'Ideas & Movements',
+    ideasIntro: 'Select an idea to trace its supporters, opponents, events, and geography across 1789–1792.',
+    proponents: 'Proponents',
+    opponents: 'Opponents / Critics',
+    keyProponents: 'Key Proponents',
+    eventsIdeaPlayedOut: 'Events Where This Idea Played Out',
+    locationsLinkedEvents: 'Locations Linked to These Events',
+    supportingSources: 'Supporting Sources',
+    documentaryRoute: 'Documentary Route',
     play: '▶ Play',
-    pause: '❚❚ Pause',
+    pause: '⏸ Pause',
+    recenter: 'Re-center',
+    manualPacing: 'Manual pacing',
+    readWord: 'read',
+    readingTime: 'Reading time:',
+    autoPausesScroll: '(auto-pauses on scroll)',
+    stopLabel: 'Stop',
+    ofWord: 'of',
+    locationPrefix: 'Location:',
+    eventPrefix: 'Event:',
+    routePrefix: 'Route:',
+    whyItMattered: 'Why It Mattered',
+    competingContext: 'Competing Perspectives & Deep Context',
+    competingViewsLabel: 'Competing Views:',
+    sourcePrefix: 'Source:',
+    figuresAtStop: 'Figures at This Stop',
+    pauseInspect: 'Pause & Inspect',
+    prevStop: '← Previous',
     nextStop: 'Next Stop →',
-    prevStop: '← Previous'
+    evidenceDocumented: 'Documented Fact',
+    evidenceCorroborated: 'Corroborated Claim',
+    evidenceEstimate: 'Historical Estimate',
+    evidenceDisputed: 'Disputed / Attributed',
+    evidenceUnknown: 'Uncertain / Archival Gap'
   },
   fr: {
     atlasKicker: 'Atlas Historique · Paris, Versailles & France (1789–1792)',
@@ -88,10 +160,78 @@ export const UI_STRINGS = {
     closeBtn: 'Fermer',
     bastille3dTitle: 'Forteresse de la Bastille — Reconstitution',
     backTo: '← Retour à',
+    biographicalFolio: 'Notice biographique',
+    ideasWritingsRels: 'Idées, écrits et relations',
+    ideasLabel: 'Idées :',
+    keyWritingsLabel: 'Écrits majeurs :',
+    contextLabel: 'Contexte :',
+    documentedLocations: 'Lieux attestés',
+    primaryHistoricalSources: 'Sources primaires et historiques',
+    cartographicPlate: 'Planche cartographique',
+    scaleLabel: 'Échelle',
+    precisionLabel: 'Précision',
+    districtLabel: 'Quartier',
+    scaleNational: 'France entière',
+    scaleVersailles: 'Versailles',
+    scaleParis: 'Paris',
+    precisionCityCenter: 'Centre-ville',
+    precisionExact: 'Site exact',
+    keyEvents: 'Événements clés',
+    deepContextArchival: 'Contexte approfondi et archives',
+    peopleDocumentedHere: 'Personnalités attestées sur ce lieu',
+    collectiveCrowd: 'Action collective (citoyens anonymes)',
+    turningPoint: 'Tournant historique',
+    politicalClimate: 'Climat politique :',
+    competingPerspectives: 'Perspectives et tensions',
+    deepContextPrimary: 'Contexte et sources primaires',
+    activeLocations: 'Lieux actifs',
+    directParticipants: 'Participants directs',
+    associatedFigures: 'Figures associées',
+    collectiveMobilization: 'Mobilisation collective ou régionale',
+    urbanSnapshot: 'Aperçu urbain · Paris, 1789',
+    revolutionaryInstitutions: 'Institutions et corps révolutionnaires',
+    filterByCategory: 'Filtrer les lieux par catégorie',
+    siteSingular: 'site',
+    sitePlural: 'sites',
+    themeAll: 'Tous les lieux',
+    themePress: 'Presse & Cafés',
+    themeMarkets: 'Pain & Marchés',
+    themePower: 'Pouvoir royal & citoyen',
+    politicalThought: 'Pensée politique & débats · 1789–1792',
+    ideasMovements: 'Idées & Mouvements',
+    ideasIntro: 'Sélectionnez une idée pour suivre ses partisans, ses adversaires et sa géographie entre 1789 et 1792.',
+    proponents: 'Partisans',
+    opponents: 'Adversaires / Critiques',
+    keyProponents: 'Principaux partisans',
+    eventsIdeaPlayedOut: 'Événements marquants',
+    locationsLinkedEvents: 'Lieux associés',
+    supportingSources: 'Sources à l’appui',
+    documentaryRoute: 'Itinéraire documentaire',
     play: '▶ Lecture',
-    pause: '❚❚ Pause',
+    pause: '⏸ Pause',
+    recenter: 'Recentrer',
+    manualPacing: 'Rythme manuel',
+    readWord: 'de lecture',
+    readingTime: 'Temps de lecture :',
+    autoPausesScroll: '(pause auto au défilement)',
+    stopLabel: 'Étape',
+    ofWord: 'sur',
+    locationPrefix: 'Lieu :',
+    eventPrefix: 'Événement :',
+    routePrefix: 'Itinéraire :',
+    whyItMattered: 'Portée historique',
+    competingContext: 'Regards croisés & contexte',
+    competingViewsLabel: 'Points de vue :',
+    sourcePrefix: 'Source :',
+    figuresAtStop: 'Personnalités à cette étape',
+    pauseInspect: 'Inspecter',
+    prevStop: '← Précédent',
     nextStop: 'Étape suivante →',
-    prevStop: '← Précédent'
+    evidenceDocumented: 'Fait attesté',
+    evidenceCorroborated: 'Fait corroboré',
+    evidenceEstimate: 'Estimation historique',
+    evidenceDisputed: 'Fait discuté / attribué',
+    evidenceUnknown: 'Incertain / lacune'
   },
   ar: {
     atlasKicker: 'الأطلس التاريخي · باريس، فرساي وفرنسا (1789–1792)',
@@ -134,10 +274,78 @@ export const UI_STRINGS = {
     closeBtn: 'إغلاق',
     bastille3dTitle: 'قلعة الباستيل — إعادة بناء معمارية',
     backTo: 'العودة إلى ←',
+    biographicalFolio: 'ملف السيرة الذاتية',
+    ideasWritingsRels: 'الأفكار والكتابات والعلاقات',
+    ideasLabel: 'الأفكار:',
+    keyWritingsLabel: 'أبرز الكتابات:',
+    contextLabel: 'السياق:',
+    documentedLocations: 'المواقع الموثقة',
+    primaryHistoricalSources: 'المصادر الأولية والتاريخية',
+    cartographicPlate: 'لوحة خرائطية',
+    scaleLabel: 'النطاق',
+    precisionLabel: 'الدقة',
+    districtLabel: 'الحي',
+    scaleNational: 'فرنسا كاملة',
+    scaleVersailles: 'فرساي',
+    scaleParis: 'باريس',
+    precisionCityCenter: 'وسط المدينة',
+    precisionExact: 'موقع دقيق',
+    keyEvents: 'الأحداث الرئيسية',
+    deepContextArchival: 'السياق العميق والأرشيف',
+    peopleDocumentedHere: 'الشخصيات الموثقة هنا',
+    collectiveCrowd: 'تحرك جماهيري (مواطنون غير مسمين)',
+    turningPoint: 'نقطة تحول',
+    politicalClimate: 'المناخ السياسي:',
+    competingPerspectives: 'وجهات النظر والتوترات',
+    deepContextPrimary: 'السياق والمصادر الأولية',
+    activeLocations: 'المواقع النشطة',
+    directParticipants: 'المشاركون المباشرون',
+    associatedFigures: 'شخصيات مرتبطة',
+    collectiveMobilization: 'حراك جماعي أو إقليمي',
+    urbanSnapshot: 'لمحة حضرية · باريس، 1789',
+    revolutionaryInstitutions: 'المؤسسات والهيئات الثورية',
+    filterByCategory: 'تصفية المواقع حسب الفئة',
+    siteSingular: 'موقع',
+    sitePlural: 'مواقع',
+    themeAll: 'جميع المواقع',
+    themePress: 'الصحافة والمقاهي',
+    themeMarkets: 'الخبز والأسواق',
+    themePower: 'السلطة الملكية والشعبية',
+    politicalThought: 'الفكر السياسي والنقاشات · 1789–1792',
+    ideasMovements: 'الأفكار والحركات',
+    ideasIntro: 'اختر فكرة لتتبع أنصارها ومعارضيها وأحداثها وجغرافيتها بين 1789 و1792.',
+    proponents: 'المؤيدون',
+    opponents: 'المعارضون / النقاد',
+    keyProponents: 'أبرز المؤيدين',
+    eventsIdeaPlayedOut: 'الأحداث المرتبطة بالفكرة',
+    locationsLinkedEvents: 'المواقع المرتبطة بالأحداث',
+    supportingSources: 'المصادر الداعمة',
+    documentaryRoute: 'المسار الوثائقي',
     play: '▶ تشغيل',
     pause: '❚❚ إيقاف',
+    recenter: 'إعادة التمركز',
+    manualPacing: 'تصفح يدوي',
+    readWord: 'قراءة',
+    readingTime: 'مدة القراءة:',
+    autoPausesScroll: '(يتوقف تلقائياً عند التمرير)',
+    stopLabel: 'محطة',
+    ofWord: 'من',
+    locationPrefix: 'الموقع:',
+    eventPrefix: 'الحدث:',
+    routePrefix: 'المسار:',
+    whyItMattered: 'الأهمية التاريخية',
+    competingContext: 'الآراء المتعارضة والسياق',
+    competingViewsLabel: 'وجهات النظر:',
+    sourcePrefix: 'المصدر:',
+    figuresAtStop: 'الشخصيات في هذه المحطة',
+    pauseInspect: 'فحص الموقع',
+    prevStop: '→ السابق',
     nextStop: 'المحطة التالية ←',
-    prevStop: '→ السابق'
+    evidenceDocumented: 'حقيقة موثقة',
+    evidenceCorroborated: 'رواية مؤكدة',
+    evidenceEstimate: 'تقدير تاريخي',
+    evidenceDisputed: 'مختلف عليه / منسوب',
+    evidenceUnknown: 'غير مؤكد / فجوة أرشيفية'
   }
 };
 
@@ -155,6 +363,93 @@ export function getLang() {
 
 export function t(key) {
   return UI_STRINGS[currentLang]?.[key] ?? UI_STRINGS.en[key] ?? key;
+}
+
+export function getEvidenceLabel(levelKey) {
+  const map = {
+    documented: 'evidenceDocumented',
+    corroborated: 'evidenceCorroborated',
+    estimate: 'evidenceEstimate',
+    disputed: 'evidenceDisputed',
+    unknown: 'evidenceUnknown'
+  };
+  return t(map[levelKey] || 'evidenceDocumented');
+}
+
+const localizedCache = new Map();
+
+export function getLocalizedAtlasData(base) {
+  if (currentLang === 'en' || !LOCALES[currentLang]) {
+    return base;
+  }
+  if (localizedCache.has(currentLang)) {
+    return localizedCache.get(currentLang);
+  }
+  const dict = LOCALES[currentLang] || {};
+
+  const localizeObj = (collection, item) => {
+    const tr = dict[collection]?.[item.id];
+    if (!tr) return item;
+    const merged = { ...item, ...tr };
+    if (collection === 'events') {
+      if (tr.date?.display) {
+        merged.date = { ...(item.date || {}), ...tr.date };
+        merged.label = tr.date.display;
+      }
+      if (!tr.scene && tr.summary) merged.scene = tr.summary;
+      if (tr.periodLabel && !tr.climate) merged.climate = tr.periodLabel;
+    }
+    if (item.image && tr.image) {
+      merged.image = { ...item.image, ...tr.image };
+    } else if (item.image && tr.imageCaption) {
+      merged.image = { ...item.image, caption: tr.imageCaption };
+    }
+    if (item.media3D && tr.media3D) {
+      merged.media3D = { ...item.media3D, ...tr.media3D };
+    } else if (item.media3D && tr.media3DLabel) {
+      merged.media3D = { ...item.media3D, label: tr.media3DLabel };
+    }
+    if (item.activeRange && tr.activeRange) {
+      merged.activeRange = { ...item.activeRange, ...tr.activeRange };
+    } else if (item.activeRange && tr.activeRangeDisplay) {
+      merged.activeRange = { ...item.activeRange, display: tr.activeRangeDisplay };
+    }
+    return merged;
+  };
+
+  const MOMENTS_1789 = base.MOMENTS_1789.map((e) => localizeObj('events', e));
+  const LOCATIONS = base.LOCATIONS.map((l) => localizeObj('locations', l));
+  const FIGURES = base.FIGURES.map((f) => localizeObj('figures', f));
+  const INSTITUTIONS = base.INSTITUTIONS.map((i) => localizeObj('institutions', i));
+  const IDEAS = base.IDEAS.map((i) => localizeObj('ideas', i));
+  const JOURNEYS = base.JOURNEYS.map((j) => {
+    const trJ = dict.journeys?.[j.id];
+    if (!trJ) return j;
+    const stops = j.stops.map((s) => {
+      const trS = trJ.stops?.[s.id] || trJ.stops?.[String(s.step)];
+      return trS ? { ...s, ...trS } : s;
+    });
+    return { ...j, ...trJ, stops };
+  });
+  const CITY_CONTEXT_1789 = dict.cityContext
+    ? { ...base.CITY_CONTEXT_1789, ...dict.cityContext }
+    : base.CITY_CONTEXT_1789;
+
+  const result = {
+    MOMENTS_1789,
+    LOCATIONS,
+    FIGURES,
+    INSTITUTIONS,
+    IDEAS,
+    JOURNEYS,
+    CITY_CONTEXT_1789,
+    locById: new Map(LOCATIONS.map((l) => [l.id, l])),
+    figById: new Map(FIGURES.map((f) => [f.id, f])),
+    eventById: new Map(MOMENTS_1789.map((e) => [e.id, e])),
+    journeyById: new Map(JOURNEYS.map((j) => [j.id, j]))
+  };
+  localizedCache.set(currentLang, result);
+  return result;
 }
 
 export function applyLanguage(lang) {

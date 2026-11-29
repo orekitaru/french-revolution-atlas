@@ -1,4 +1,3 @@
-import { EVIDENCE_LEVELS } from '../data/atlasStore.js';
 import {
   renderEvidenceBadge,
   renderSourcesList,
@@ -7,6 +6,7 @@ import {
   createPortraitGrid
 } from './components.js';
 import { estimateStopReadingSec } from '../journey/playbackEngine.js';
+import { getEvidenceLabel, t } from '../data/i18n.js';
 
 export function renderJourneyView({
   container,
@@ -35,7 +35,7 @@ export function renderJourneyView({
 
   container.innerHTML = `
     <div class="journey-header-bar">
-      <label for="journey-select" class="dossier-kicker" style="margin:0;">Documentary Route</label>
+      <label for="journey-select" class="dossier-kicker" style="margin:0;">${t('documentaryRoute')}</label>
       <select id="journey-select" class="journey-select" aria-label="Select documentary journey">
         ${journeys
           .map(
@@ -49,10 +49,10 @@ export function renderJourneyView({
       <div class="playback-row">
         <div class="header-actions">
           <button type="button" class="atlas-btn atlas-btn-primary" id="journey-play-toggle">
-            ${state.isPlaying ? '⏸ Pause' : '▶ Play'}
+            ${state.isPlaying ? t('pause') : t('play')}
           </button>
           <button type="button" class="atlas-btn atlas-btn-outline" id="journey-recenter" ${state.cameraFollow ? 'hidden' : ''}>
-            Re-center
+            ${t('recenter')}
           </button>
         </div>
         <div class="playback-speed" role="group" aria-label="Playback speed">
@@ -65,48 +65,48 @@ export function renderJourneyView({
         </div>
       </div>
       <div class="playback-meta">
-        <span id="journey-read-status">${state.isPlaying ? `Reading time: ~${readingSec}s (auto-pauses on scroll)` : `Manual pacing · ~${readingSec}s read`}</span>
+        <span id="journey-read-status">${state.isPlaying ? `${t('readingTime')} ~${readingSec}s ${t('autoPausesScroll')}` : `${t('manualPacing')} · ~${readingSec}s ${t('readWord')}`}</span>
       </div>
       <div class="playback-track"><div id="journey-progress-fill" class="playback-fill"></div></div>
       <div class="playback-stops" id="playback-stops"></div>
     </div>
-    <p class="dossier-kicker">Stop ${stop.step} of ${journey.stops.length} · ${stop.date}</p>
+    <p class="dossier-kicker">${t('stopLabel')} ${stop.step} ${t('ofWord')} ${journey.stops.length} · ${stop.date}</p>
     <h2 class="dossier-title">${stop.headline}</h2>
     <p class="dossier-subtitle">
-      Location: <strong>${loc ? loc.name : ''}</strong>
-      ${linkedEvent ? ` · Event: <span>${linkedEvent.title}</span>` : ''}
+      ${t('locationPrefix')} <strong>${loc ? loc.name : ''}</strong>
+      ${linkedEvent ? ` · ${t('eventPrefix')} <span>${linkedEvent.title}</span>` : ''}
     </p>
     ${loc ? renderArchivalPlate(loc.image, `Historical view of ${loc.name}`) : ''}
     <div class="badge-row">
       ${renderEvidenceBadge(stop.certaintyLevel)}
-      ${renderEvidenceBadge(stop.routeCertaintyLevel, `Route: ${EVIDENCE_LEVELS[stop.routeCertaintyLevel]?.label || 'Estimate'}`)}
+      ${renderEvidenceBadge(stop.routeCertaintyLevel, `${t('routePrefix')} ${getEvidenceLabel(stop.routeCertaintyLevel)}`)}
     </div>
     <p class="certainty-note">${stop.certaintyNote} · ${stop.routeCertainty}</p>
     <div class="scene-callout">${stop.scene}</div>
     <p class="dossier-body">${stop.narrative}</p>
-    <p class="section-label">Why It Mattered</p>
+    <p class="section-label">${t('whyItMattered')}</p>
     <p class="dossier-body">${stop.whyItMattered}</p>
     <details class="archival-details">
-      <summary>Competing Perspectives &amp; Deep Context</summary>
-      <p><strong>Competing Views:</strong> ${stop.competingViews}</p>
-      <p><strong>Context:</strong> ${stop.deepContext}</p>
+      <summary>${t('competingContext')}</summary>
+      <p><strong>${t('competingViewsLabel')}</strong> ${stop.competingViews}</p>
+      <p><strong>${t('contextLabel')}</strong> ${stop.deepContext}</p>
       ${renderSourcesList(stop.sources)}
     </details>
     ${
       stop.quote
         ? `<figure class="source-figure">
       <blockquote>${stop.quote}</blockquote>
-      <figcaption>Source: <cite>${stop.quoteSource || stop.sources?.[0]?.title || ''}</cite></figcaption>
+      <figcaption>${t('sourcePrefix')} <cite>${stop.quoteSource || stop.sources?.[0]?.title || ''}</cite></figcaption>
     </figure>`
         : ''
     }
     <div class="pill-list" id="stop-actions"></div>
-    <p class="section-label">Figures at This Stop (${stop.figureIds.length})</p>
+    <p class="section-label">${t('figuresAtStop')} (${stop.figureIds.length})</p>
     <div id="stop-figures-slot"></div>
     <div class="journey-controls">
-      <button type="button" class="atlas-btn atlas-btn-outline" id="journey-prev" ${state.journeyStopIndex === 0 ? 'disabled' : ''}>← Previous</button>
+      <button type="button" class="atlas-btn atlas-btn-outline" id="journey-prev" ${state.journeyStopIndex === 0 ? 'disabled' : ''}>${t('prevStop')}</button>
       <span class="journey-progress">${state.journeyStopIndex + 1} / ${journey.stops.length}</span>
-      <button type="button" class="atlas-btn atlas-btn-primary" id="journey-next" ${state.journeyStopIndex === journey.stops.length - 1 ? 'disabled' : ''}>Next Stop →</button>
+      <button type="button" class="atlas-btn atlas-btn-primary" id="journey-next" ${state.journeyStopIndex === journey.stops.length - 1 ? 'disabled' : ''}>${t('nextStop')}</button>
     </div>
   `;
 
@@ -135,7 +135,7 @@ export function renderJourneyView({
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'stop-dot';
-    dot.textContent = `Stop ${s.step}`;
+    dot.textContent = `${t('stopLabel')} ${s.step}`;
     if (idx === state.journeyStopIndex) dot.setAttribute('aria-current', 'step');
     dot.addEventListener('click', () => onSelectStop(idx));
     stopsContainer.appendChild(dot);
@@ -145,7 +145,7 @@ export function renderJourneyView({
   if (loc) {
     actions.appendChild(
       createEntityPill({
-        label: `Pause & Inspect ${loc.name}`,
+        label: `${t('pauseInspect')} ${loc.name}`,
         imageUrl: loc.image?.url,
         onClick: () => onInspectLocation(loc)
       })

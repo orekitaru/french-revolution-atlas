@@ -1,10 +1,11 @@
 import { createEntityPill } from './components.js';
+import { t } from '../data/i18n.js';
 
 const CITY_THEMES = [
-  { key: 'all', label: 'All Sites' },
-  { key: 'press', label: 'Press & Cafés' },
-  { key: 'markets', label: 'Bread & Markets' },
-  { key: 'power', label: 'Royal & Citizen Power' }
+  { key: 'all', labelKey: 'themeAll' },
+  { key: 'press', labelKey: 'themePress' },
+  { key: 'markets', labelKey: 'themeMarkets' },
+  { key: 'power', labelKey: 'themePower' }
 ];
 
 export function renderCityView({
@@ -17,7 +18,7 @@ export function renderCityView({
   onSelectLocation
 }) {
   container.innerHTML = `
-    <p class="dossier-kicker">Urban Snapshot · Paris, 1789</p>
+    <p class="dossier-kicker">${t('urbanSnapshot')}</p>
     <h2 class="dossier-title">${cityContext.title}</h2>
     <p class="dossier-body">${cityContext.summary}</p>
     <div class="city-gazetteer">
@@ -33,7 +34,7 @@ export function renderCityView({
         .join('')}
     </div>
     <details class="archival-details">
-      <summary>Revolutionary Institutions &amp; Bodies (${institutions.length})</summary>
+      <summary>${t('revolutionaryInstitutions')} (${institutions.length})</summary>
       <ul class="perspectives-list">
         ${institutions
           .map(
@@ -47,8 +48,8 @@ export function renderCityView({
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
       ${CITY_THEMES
         .map(
-          (t) =>
-            `<button type="button" class="filter-pill" data-theme="${t.key}" aria-pressed="${cityTheme === t.key}">${t.label}</button>`
+          (item) =>
+            `<button type="button" class="filter-pill" data-theme="${item.key}" aria-pressed="${cityTheme === item.key}">${t(item.labelKey)}</button>`
         )
         .join('')}
     </div>
@@ -58,8 +59,8 @@ export function renderCityView({
   function updateFilteredLandmarks(activeTheme) {
     const filteredLocs =
       activeTheme === 'all' ? locations : locations.filter((l) => l.theme === activeTheme);
-    const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
-    container.querySelector('#city-theme-heading').textContent = `Filter Locations by Category (${filteredLocs.length} ${siteNoun})`;
+    const siteNoun = filteredLocs.length === 1 ? t('siteSingular') : t('sitePlural');
+    container.querySelector('#city-theme-heading').textContent = `${t('filterByCategory')} (${filteredLocs.length} ${siteNoun})`;
 
     container.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.theme === activeTheme));

@@ -13,17 +13,19 @@ export function createTimelineController({
   onSelectMoment,
   onYearFilterChange
 }) {
+  let activeMoments = moments;
+
   function getFilteredMoments() {
     const { yearFilter } = getState();
-    if (!yearFilter || yearFilter === 'all') return moments;
-    return moments.filter((m) => m.year === yearFilter);
+    if (!yearFilter || yearFilter === 'all') return activeMoments;
+    return activeMoments.filter((m) => m.year === yearFilter);
   }
 
   function rebuildTicks() {
     const filtered = getFilteredMoments();
     ticksEl.innerHTML = '';
     filtered.forEach((m) => {
-      const globalIdx = moments.indexOf(m);
+      const globalIdx = activeMoments.indexOf(m);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tick-btn';
@@ -36,7 +38,7 @@ export function createTimelineController({
 
   function sync() {
     const { momentIndex } = getState();
-    const currentMoment = moments[momentIndex];
+    const currentMoment = activeMoments[momentIndex];
     const filtered = getFilteredMoments();
     const filteredIdx = Math.max(0, filtered.indexOf(currentMoment));
 
@@ -64,7 +66,7 @@ export function createTimelineController({
     const filtered = getFilteredMoments();
     const target = filtered[Number(sliderEl.value)];
     if (target) {
-      onSelectMoment(moments.indexOf(target));
+      onSelectMoment(activeMoments.indexOf(target));
     }
   });
 
@@ -75,20 +77,29 @@ export function createTimelineController({
       onYearFilterChange(nextYear);
       rebuildTicks();
       const filtered = getFilteredMoments();
-      const currentMoment = moments[getState().momentIndex];
+      const currentMoment = activeMoments[getState().momentIndex];
       if (filtered.length > 0 && !filtered.includes(currentMoment)) {
-        onSelectMoment(moments.indexOf(filtered[0]));
+        onSelectMoment(activeMoments.indexOf(filtered[0]));
       } else {
         sync();
       }
     });
   });
 
+  function setMoments(nextMoments) {
+    if (nextMoments && nextMoments.length) {
+      activeMoments = nextMoments;
+      rebuildTicks();
+      sync();
+    }
+  }
+
   rebuildTicks();
 
   return {
     sync,
     rebuildTicks,
-    getFilteredMoments
+    getFilteredMoments,
+    setMoments
   };
 }

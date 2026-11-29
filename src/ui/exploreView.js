@@ -5,6 +5,7 @@ import {
   createEntityPill,
   createPortraitGrid
 } from './components.js';
+import { t } from '../data/i18n.js';
 
 export function renderExploreView({
   container,
@@ -34,12 +35,12 @@ export function renderExploreView({
       : '';
     const portraitBlock = fig.image?.url ? renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`) : '';
     container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">${t('backTo')} ${currentMoment.label}</button>
       <hr class="divider">
       <div class="figure-folio-header${portraitBlock ? ' has-portrait' : ''}">
         ${portraitBlock}
         <div>
-          <p class="dossier-kicker">Biographical Folio · ${fig.dates}</p>
+          <p class="dossier-kicker">${t('biographicalFolio')} · ${fig.dates}</p>
           <h2 class="dossier-title">${fig.name}</h2>
           <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
           <div class="badge-row">
@@ -51,16 +52,16 @@ export function renderExploreView({
       <p class="dossier-body">${fig.bio}</p>
       <div class="scene-callout">${fig.turningPoint1789}</div>
       <details class="archival-details" open>
-        <summary>Ideas, Writings &amp; Relationships</summary>
-        <p><strong>Ideas:</strong> ${fig.ideas}</p>
-        <p><strong>Key Writings:</strong> ${fig.writings}</p>
-        <p><strong>Context:</strong> ${fig.relationships}</p>
+        <summary>${t('ideasWritingsRels')}</summary>
+        <p><strong>${t('ideasLabel')}</strong> ${fig.ideas}</p>
+        <p><strong>${t('keyWritingsLabel')}</strong> ${fig.writings}</p>
+        <p><strong>${t('contextLabel')}</strong> ${fig.relationships}</p>
         ${relHtml}
       </details>
-      <p class="section-label" style="margin-top:0.85rem;">Documented Locations</p>
+      <p class="section-label" style="margin-top:0.85rem;">${t('documentedLocations')}</p>
       <div class="pill-list" id="fig-locations"></div>
       <details class="archival-details">
-        <summary>Primary &amp; Historical Sources</summary>
+        <summary>${t('primaryHistoricalSources')}</summary>
         ${renderSourcesList(fig.sources)}
       </details>
     `;
@@ -82,18 +83,18 @@ export function renderExploreView({
 
   if (state.selectedLocationId) {
     const loc = locById.get(state.selectedLocationId);
-    const scaleLabel = loc.scale === 'national' ? 'National France' : loc.scale === 'versailles' ? 'Versailles' : 'Paris';
-    const precisionLabel = loc.geoPrecision === 'city_center' ? 'City center' : 'Exact site';
+    const scaleLabel = loc.scale === 'national' ? t('scaleNational') : loc.scale === 'versailles' ? t('scaleVersailles') : t('scaleParis');
+    const precisionLabel = loc.geoPrecision === 'city_center' ? t('precisionCityCenter') : t('precisionExact');
     container.innerHTML = `
-      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
+      <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">${t('backTo')} ${currentMoment.label}</button>
       <hr class="divider">
       ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
-      <p class="dossier-kicker">Cartographic Plate · ${loc.category}</p>
+      <p class="dossier-kicker">${t('cartographicPlate')} · ${loc.category}</p>
       <h2 class="dossier-title">${loc.name}</h2>
       <div class="spec-strip">
-        <div class="spec-cell"><strong>Scale</strong>${scaleLabel}</div>
-        <div class="spec-cell"><strong>Precision</strong>${precisionLabel}</div>
-        <div class="spec-cell"><strong>District</strong>${loc.district}</div>
+        <div class="spec-cell"><strong>${t('scaleLabel')}</strong>${scaleLabel}</div>
+        <div class="spec-cell"><strong>${t('precisionLabel')}</strong>${precisionLabel}</div>
+        <div class="spec-cell"><strong>${t('districtLabel')}</strong>${loc.district}</div>
       </div>
       <div class="badge-row">
         ${renderEvidenceBadge(loc.certaintyLevel)}
@@ -102,16 +103,16 @@ export function renderExploreView({
       ${loc.certaintyNote ? `<p class="certainty-note">${loc.certaintyNote}</p>` : ''}
       <div class="scene-callout">${loc.atmosphere}</div>
       <p class="dossier-body">${loc.significance}</p>
-      <p class="section-label">Key Events</p>
+      <p class="section-label">${t('keyEvents')}</p>
       <ol class="folio-chronology">
         ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
       </ol>
       <details class="archival-details">
-        <summary>Deep Context &amp; Archival Sources</summary>
+        <summary>${t('deepContextArchival')}</summary>
         <p>${loc.deepContext}</p>
         ${renderSourcesList(loc.sources)}
       </details>
-      <p class="section-label" style="margin-top:0.9rem;">People Documented Here (${loc.figureIds.length})</p>
+      <p class="section-label" style="margin-top:0.9rem;">${t('peopleDocumentedHere')} (${loc.figureIds.length})</p>
       <div id="loc-figures-slot"></div>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
@@ -122,7 +123,7 @@ export function renderExploreView({
 
     const figSlot = container.querySelector('#loc-figures-slot');
     if (loc.figureIds.length === 0) {
-      figSlot.innerHTML = '<span class="dossier-subtitle">Collective crowd action (unnamed citizens)</span>';
+      figSlot.innerHTML = `<span class="dossier-subtitle">${t('collectiveCrowd')}</span>`;
     } else {
       figSlot.appendChild(createPortraitGrid(loc.figureIds, figById, loc.figureRoles, onSelectFigure));
     }
@@ -135,7 +136,7 @@ export function renderExploreView({
   const competingHtml = currentMoment.competingViews?.length
     ? `
       <details class="archival-details">
-        <summary>Competing Perspectives &amp; Tensions</summary>
+        <summary>${t('competingPerspectives')}</summary>
         <ul class="perspectives-list">
           ${currentMoment.competingViews.map((v) => `<li><strong>${v.actor}</strong>${v.stance}</li>`).join('')}
         </ul>
@@ -144,9 +145,9 @@ export function renderExploreView({
     : '';
 
   container.innerHTML = `
-    <p class="dossier-kicker">${currentMoment.label} · Turning Point</p>
+    <p class="dossier-kicker">${currentMoment.label} · ${t('turningPoint')}</p>
     <h2 class="dossier-title">${currentMoment.title}</h2>
-    <p class="dossier-subtitle">Political climate: ${currentMoment.climate}</p>
+    <p class="dossier-subtitle">${t('politicalClimate')} ${currentMoment.climate}</p>
     <div class="badge-row">
       ${renderEvidenceBadge(currentMoment.certaintyLevel)}
     </div>
@@ -155,15 +156,15 @@ export function renderExploreView({
     <p class="dossier-body">${currentMoment.summary}</p>
     ${competingHtml}
     <details class="archival-details">
-      <summary>Deep Context &amp; Primary Sources</summary>
+      <summary>${t('deepContextPrimary')}</summary>
       <p>${currentMoment.deepContext}</p>
       ${renderSourcesList(currentMoment.sources)}
     </details>
-    <p class="section-label" style="margin-top:0.9rem;">Active Locations</p>
+    <p class="section-label" style="margin-top:0.9rem;">${t('activeLocations')}</p>
     <div class="pill-list" id="moment-locations"></div>
-    <p class="section-label">Direct Participants (${currentMoment.activeFigureIds.length})</p>
+    <p class="section-label">${t('directParticipants')} (${currentMoment.activeFigureIds.length})</p>
     <div id="moment-figures-slot"></div>
-    ${associatedIds.length ? `<p class="section-label" style="margin-top:0.85rem;">Associated Figures (${associatedIds.length})</p><div id="moment-associated-slot"></div>` : ''}
+    ${associatedIds.length ? `<p class="section-label" style="margin-top:0.85rem;">${t('associatedFigures')} (${associatedIds.length})</p><div id="moment-associated-slot"></div>` : ''}
   `;
 
   const locList = container.querySelector('#moment-locations');
@@ -181,7 +182,7 @@ export function renderExploreView({
 
   const figSlot = container.querySelector('#moment-figures-slot');
   if (currentMoment.activeFigureIds.length === 0) {
-    figSlot.innerHTML = '<span class="dossier-subtitle">Collective / regional mobilization (no single named leader at site)</span>';
+    figSlot.innerHTML = `<span class="dossier-subtitle">${t('collectiveMobilization')}</span>`;
   } else {
     figSlot.appendChild(
       createPortraitGrid(currentMoment.activeFigureIds, figById, null, onSelectFigure)

@@ -16,7 +16,7 @@ import { renderCityView } from './ui/cityView.js';
 import { renderIdeasView } from './ui/ideasView.js';
 import { renderJourneyView } from './ui/journeyView.js';
 import { createTimelineController } from './ui/timelineController.js';
-import { applyLanguage, getLang, t } from './data/i18n.js';
+import { applyLanguage, getLang, getLocalizedAtlasData, t } from './data/i18n.js';
 import {
   createPlaybackEngine,
   getJourneyRouteSegments
@@ -40,10 +40,23 @@ const state = {
   cameraFollow: true
 };
 
-const locById = new Map(LOCATIONS.map((l) => [l.id, l]));
-const figById = new Map(FIGURES.map((f) => [f.id, f]));
-const eventById = new Map(MOMENTS_1789.map((e) => [e.id, e]));
-const journeyById = new Map(JOURNEYS.map((j) => [j.id, j]));
+const BASE_STORE = {
+  MOMENTS_1789,
+  LOCATIONS,
+  FIGURES,
+  INSTITUTIONS: atlasStore.institutions,
+  IDEAS: atlasStore.ideas,
+  JOURNEYS,
+  CITY_CONTEXT_1789,
+  locById: new Map(LOCATIONS.map((l) => [l.id, l])),
+  figById: new Map(FIGURES.map((f) => [f.id, f])),
+  eventById: new Map(MOMENTS_1789.map((e) => [e.id, e])),
+  journeyById: new Map(JOURNEYS.map((j) => [j.id, j]))
+};
+const locById = BASE_STORE.locById;
+const figById = BASE_STORE.figById;
+const eventById = BASE_STORE.eventById;
+const journeyById = BASE_STORE.journeyById;
 
 function getLocationZoom(loc, defaultZoom = 13.5) {
   return loc?.zoomHint || defaultZoom;
@@ -381,6 +394,8 @@ scaleBtn?.addEventListener('click', () => {
 document.querySelectorAll('.lang-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
     applyLanguage(btn.dataset.lang);
+    const data = getLocalizedAtlasData(BASE_STORE);
+    timeline.setMoments(data.MOMENTS_1789);
     if (scaleBtn) {
       scaleBtn.textContent = state.viewScale === 'national' ? t('parisView') : t('franceView');
     }
@@ -409,32 +424,34 @@ function handleLocationSelect(loc) {
 }
 
 function render() {
-  const moment = MOMENTS_1789[state.momentIndex];
+  const data = getLocalizedAtlasData(BASE_STORE);
+  const moment = data.MOMENTS_1789[state.momentIndex];
   timeline.sync();
   if (yearWatermarkEl) yearWatermarkEl.textContent = moment.year || '1789';
   if (atlasShellEl) atlasShellEl.dataset.year = moment.year || '1789';
   if (cinemaDateEl) cinemaDateEl.textContent = moment.label;
   if (cinemaTitleEl) cinemaTitleEl.textContent = moment.title;
+  atlasMap.updateMarkerLabels(data.LOCATIONS);
 
   let activeLocationIds = moment.activeLocationIds;
   let selectedLocationId = state.selectedLocationId;
   if (state.mode === 'journey') {
-    const journey = journeyById.get(state.journeyId);
+    const journey = data.journeyById.get(state.journeyId);
     const stop = journey.stops[state.journeyStopIndex];
     activeLocationIds = journey.stops.slice(0, state.journeyStopIndex + 1).map((s) => s.locationId);
     selectedLocationId = stop.locationId;
-    atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, locById));
-    const stopLoc = locById.get(stop.locationId);
+    atlasMap.setJourneySegments(getJourneyRouteSegments(journey, state.journeyStopIndex, data.locById));
+    const stopLoc = data.locById.get(stop.locationId);
     if (stopLoc) atlasMap.setTravelerPosition(stopLoc.coords);
   } else if (state.mode === 'ideas') {
-    const idea = atlasStore.getIdea(state.selectedIdeaId) || atlasStore.ideas[0];
-    const linkedEvents = (idea.eventIds || []).map((id) => eventById.get(id)).filter(Boolean);
+    const idea = data.IDEAS.find((i) => i.id === state.selectedIdeaId) || data.IDEAS[0];
+    const linkedEvents = (idea.eventIds || []).map((id) => data.eventById.get(id)).filter(Boolean);
     activeLocationIds = [...new Set(linkedEvents.flatMap((ev) => ev.locationIds || []))];
   } else if (state.mode === 'city') {
     activeLocationIds =
       state.cityTheme === 'all'
-        ? LOCATIONS.map((l) => l.id)
-        : LOCATIONS.filter((l) => l.theme === state.cityTheme).map((l) => l.id);
+        ? data.LOCATIONS.map((l) => l.id)
+        : data.LOCATIONS.filter((l) => l.theme === state.cityTheme).map((l) => l.id);
   }
 
   atlasMap.updateHighlights({ activeLocationIds, selectedLocationId });
@@ -443,9 +460,9 @@ function render() {
     renderExploreView({
       container: panels.explore,
       state,
-      moments: MOMENTS_1789,
-      locById,
-      figById,
+      moments: data.MOMENTS_1789,
+      locById: data.locById,
+      figById: data.figById,
       getRelationshipsForFigure: atlasStore.getRelationshipsForFigure,
       onClearSelection: () => {
         state.selectedFigureId = null;
@@ -461,9 +478,9 @@ function render() {
     renderCityView({
       container: panels.city,
       cityTheme: state.cityTheme,
-      cityContext: CITY_CONTEXT_1789,
-      locations: LOCATIONS,
-      institutions: atlasStore.institutions,
+      cityContext: data.CITY_CONTEXT_1789,
+      locations: data.LOCATIONS,
+      institutions: data.INSTITUTIONS,
       onThemeChange: (theme) => {
         state.cityTheme = theme;
         render();
@@ -474,11 +491,11 @@ function render() {
   if (state.mode === 'ideas') {
     renderIdeasView({
       container: panels.ideas,
-      ideas: atlasStore.ideas,
+      ideas: data.IDEAS,
       selectedIdeaId: state.selectedIdeaId,
-      figById,
-      eventById,
-      locById,
+      figById: data.figById,
+      eventById: data.eventById,
+      locById: data.locById,
       hydrateSources: atlasStore.hydrateSources,
       onSelectIdea: (ideaId) => {
         state.selectedIdeaId = ideaId;
@@ -498,11 +515,11 @@ function render() {
   if (state.mode === 'journey') {
     renderJourneyView({
       container: panels.journey,
-      journeys: JOURNEYS,
+      journeys: data.JOURNEYS,
       state,
-      locById,
-      figById,
-      eventById,
+      locById: data.locById,
+      figById: data.figById,
+      eventById: data.eventById,
       onSelectJourney: (id) => {
         pausePlayback();
         state.journeyId = id;

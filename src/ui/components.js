@@ -1,4 +1,5 @@
 import { EVIDENCE_LEVELS } from '../data/atlasStore.js';
+import { getEvidenceLabel } from '../data/i18n.js';
 
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -26,7 +27,7 @@ export function attachLightDismissFallback(dialog) {
 
 export function renderEvidenceBadge(levelKey, customLabel = null) {
   const info = EVIDENCE_LEVELS[levelKey] || EVIDENCE_LEVELS.documented;
-  return `<span class="badge ${info.badgeClass}" title="${info.description}">${info.symbol} ${customLabel || info.label}</span>`;
+  return `<span class="badge ${info.badgeClass}" title="${info.description}">${info.symbol} ${customLabel || getEvidenceLabel(levelKey)}</span>`;
 }
 
 export function renderSourcesList(sources) {

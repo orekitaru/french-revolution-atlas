@@ -1,4 +1,5 @@
 import { renderSourcesList, createEntityPill, createPortraitGrid } from './components.js';
+import { t } from '../data/i18n.js';
 
 export function renderIdeasView({
   container,
@@ -19,9 +20,9 @@ export function renderIdeasView({
   const sources = hydrateSources(idea.sourceIds || []);
 
   container.innerHTML = `
-    <p class="dossier-kicker">Political Thought &amp; Debates · 1789–1792</p>
-    <h2 class="dossier-title">Ideas &amp; Movements</h2>
-    <p class="dossier-subtitle">Select an idea to trace its supporters, opponents, events, and geography across 1789–1792.</p>
+    <p class="dossier-kicker">${t('politicalThought')}</p>
+    <h2 class="dossier-title">${t('ideasMovements')}</h2>
+    <p class="dossier-subtitle">${t('ideasIntro')}</p>
     <div class="city-filters" role="group" aria-label="Revolutionary Ideas">
       ${ideas
         .map(
@@ -37,23 +38,23 @@ export function renderIdeasView({
       idea.opponentIds && idea.opponentIds.length > 0
         ? `<div class="ledger-grid">
             <div class="ledger-col">
-              <p class="section-label">Proponents (${idea.proponentIds.length})</p>
+              <p class="section-label">${t('proponents')} (${idea.proponentIds.length})</p>
               <div id="idea-proponents-slot"></div>
             </div>
             <div class="ledger-col">
-              <p class="section-label">Opponents / Critics (${idea.opponentIds.length})</p>
+              <p class="section-label">${t('opponents')} (${idea.opponentIds.length})</p>
               <div id="idea-opponents-slot"></div>
             </div>
           </div>`
-        : `<p class="section-label">Key Proponents (${idea.proponentIds.length})</p>
+        : `<p class="section-label">${t('keyProponents')} (${idea.proponentIds.length})</p>
            <div id="idea-proponents-slot"></div>`
     }
-    <p class="section-label">Events Where This Idea Played Out</p>
+    <p class="section-label">${t('eventsIdeaPlayedOut')}</p>
     <div class="pill-list" id="idea-events"></div>
-    <p class="section-label">Locations Linked to These Events</p>
+    <p class="section-label">${t('locationsLinkedEvents')}</p>
     <div class="pill-list" id="idea-locations"></div>
     <details class="archival-details">
-      <summary>Supporting Sources (${sources.length})</summary>
+      <summary>${t('supportingSources')} (${sources.length})</summary>
       ${renderSourcesList(sources)}
     </details>
   `;

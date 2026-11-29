@@ -527,6 +527,16 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
   }
 
+  function updateMarkerLabels(locs) {
+    for (const loc of locs) {
+      const entry = markers.get(loc.id);
+      if (!entry) continue;
+      const labelEl = entry.el.querySelector('.atlas-marker-label');
+      if (labelEl) labelEl.textContent = loc.name;
+      entry.el.setAttribute('aria-label', `${loc.name} (${loc.category})`);
+    }
+  }
+
   return {
     map,
     updateHighlights,
@@ -538,6 +548,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     focusLocation,
     easeToPoint,
     fitLocations,
-    toggleCassini
+    toggleCassini,
+    updateMarkerLabels
   };
 }
