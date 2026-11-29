@@ -121,17 +121,36 @@ export const FIGURES = figures.map((fig) => {
   };
 });
 
+const YEAR_CLIMATE_FALLBACK = {
+  '1789': 'Revolutionary Mobilization (1789)',
+  '1790': 'Constitutional Reorganization (1790)',
+  '1791': 'Crisis of Constitutional Monarchy (1791)',
+  '1792': 'War & Birth of the Republic (1792)'
+};
+
 export const MOMENTS_1789 = events.map((ev) => {
   const primaryClaim = ev.claims?.[0];
+  const isoStart = ev.date?.start || '';
+  const year = isoStart.slice(0, 4);
   return {
     ...ev,
-    date: ev.date?.start || '',
+    date: isoStart,
+    year,
+    label: ev.label || ev.date?.display || isoStart,
+    climate: ev.climate || YEAR_CLIMATE_FALLBACK[year] || 'French Revolution',
+    scene: ev.scene || ev.summary,
+    competingViews: ev.competingViews || [],
+    deepContext: ev.deepContext || (ev.claims || []).map((c) => c.statement).join(' '),
     activeLocationIds: ev.locationIds || [],
     activeFigureIds: ev.figureIds || [],
-    certaintyLevel: primaryClaim?.certainty || 'documented',
+    associatedFigureIds: ev.associatedFigureIds || [],
+    certaintyLevel: ev.certainty || primaryClaim?.certainty || 'documented',
     certaintyNote: primaryClaim?.uncertaintyNote || '',
     sources: hydrateSources(
-      [...new Set((ev.claims || []).flatMap((c) => c.sourceIds || []))]
+      [...new Set([
+        ...(ev.sourceIds || []),
+        ...(ev.claims || []).flatMap((c) => c.sourceIds || [])
+      ])]
     )
   };
 });
