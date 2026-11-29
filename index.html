@@ -59,6 +59,7 @@
     <main class="atlas-main">
       <div class="map-stage">
         <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris, Versailles, and France (1789–1792)"></div>
+        <div class="map-year-watermark" id="map-year-watermark" aria-hidden="true">1789</div>
         <div class="atlas-neatline" aria-hidden="true"></div>
         <button type="button" id="toggle-folio" class="folio-toggle-btn" aria-expanded="true" title="Toggle reading folio">
           Hide Folio →
@@ -118,55 +119,62 @@
     </footer>
   </div>
 
-  <!-- Editorial Broadsheet Opening -->
+  <!-- Full-Screen Exhibition Opening -->
   <section id="landing-overlay" class="landing-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
-    <div class="landing-broadsheet">
+    <div class="landing-exhibition">
+      <div class="landing-monolith">
+        <div class="monolith-top">
+          <span class="monolith-kicker">EXPOSITION CARTOGRAPHIQUE · PARIS &amp; FRANCE</span>
+          <span class="monolith-years" aria-hidden="true">1789<br>1792</span>
+        </div>
+        <div class="monolith-bottom">
+          <h2 id="landing-title" class="landing-title">The French<br>Revolution</h2>
+          <p class="landing-lead">
+            From royal authority at Versailles to popular insurrection and the birth of the Republic—an interactive historical atlas built from <strong>27 dated turning points</strong> and <strong>56 primary &amp; scholarly sources</strong>.
+          </p>
+          <div class="landing-actions">
+            <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas →</button>
+            <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-plate">Documentary Journeys</button>
+            <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-plate">Sites &amp; Institutions</button>
+          </div>
+        </div>
+      </div>
+
       <div class="landing-folio">
         <div class="landing-dateline">
-          <span>ATLAS HISTORIQUE DE FRANCE</span>
-          <span>1789 — 1792</span>
+          <span>FOUR ACTS OF RUPTURE</span>
+          <span>ARCHIVE &amp; CARTOGRAPHY</span>
         </div>
-        <h2 id="landing-title" class="landing-title">The French Revolution</h2>
-        <p class="landing-lead">
-          From the Estates-General at Versailles to the proclamation of the Republic in Paris: trace four years of constitutional upheaval, urban insurrection, and provincial transformation across <strong>27 dated turning points</strong> and <strong>56 archival &amp; scholarly sources</strong>.
-        </p>
         <div class="landing-chapters" aria-label="Chronological chapters">
           <button type="button" class="landing-chapter-row" data-jump-year="1789">
-            <span class="chapter-num">I · 1789</span>
+            <span class="chapter-num">ACT I · 1789</span>
             <strong>Collapse of the Ancien Régime</strong>
             <span class="chapter-desc">Estates-General, Bastille, Great Fear, Night of August 4, Women’s March</span>
           </button>
           <button type="button" class="landing-chapter-row" data-jump-year="1790">
-            <span class="chapter-num">II · 1790</span>
+            <span class="chapter-num">ACT II · 1790</span>
             <strong>Reorganizing France</strong>
             <span class="chapter-desc">83 Départements, Civil Constitution of the Clergy, Fête de la Fédération, Nancy</span>
           </button>
           <button type="button" class="landing-chapter-row" data-jump-year="1791">
-            <span class="chapter-num">III · 1791</span>
+            <span class="chapter-num">ACT III · 1791</span>
             <strong>Constitutional Monarchy in Crisis</strong>
             <span class="chapter-desc">Flight to Varennes, Champ de Mars, Constitution of 1791, Avignon</span>
           </button>
           <button type="button" class="landing-chapter-row" data-jump-year="1792">
-            <span class="chapter-num">IV · 1792</span>
+            <span class="chapter-num">ACT IV · 1792</span>
             <strong>War &amp; Birth of the Republic</strong>
             <span class="chapter-desc">War with Austria, August 10, September Massacres, Valmy, Year I</span>
           </button>
         </div>
-      </div>
 
-      <aside class="landing-plate-col">
-        <span class="plate-kicker">Archival Specimen · 26 August 1789</span>
         <blockquote class="plate-excerpt">
+          <span class="plate-kicker">Archival Specimen · 26 August 1789</span>
           <p class="plate-french">« Les hommes naissent et demeurent libres et égaux en droits… Le principe de toute Souveraineté réside essentiellement dans la Nation. »</p>
           <p class="plate-english">“Men are born and remain free and equal in rights… The principle of all Sovereignty resides essentially in the Nation.”</p>
           <cite>Déclaration des droits de l’homme et du citoyen, Arts. I &amp; III</cite>
         </blockquote>
-        <div class="landing-actions">
-          <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas →</button>
-          <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-plate">Start Documentary Journey</button>
-          <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-plate">Sites &amp; Institutions</button>
-        </div>
-      </aside>
+      </div>
     </div>
   </section>
 

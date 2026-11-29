@@ -65,6 +65,8 @@ const cassiniBtn = document.getElementById('toggle-cassini');
 const quartiersBtn = document.getElementById('toggle-quartiers');
 const scaleBtn = document.getElementById('toggle-scale');
 const yearPills = [...document.querySelectorAll('.year-pill')];
+const yearWatermarkEl = document.getElementById('map-year-watermark');
+const atlasShellEl = document.querySelector('.atlas-shell');
 const sourcesDialog = document.getElementById('sources-dialog');
 const openSourcesBtn = document.getElementById('open-sources-modal');
 const landingOverlay = document.getElementById('landing-overlay');
@@ -368,6 +370,8 @@ function handleLocationSelect(loc) {
 function render() {
   const moment = MOMENTS_1789[state.momentIndex];
   timeline.sync();
+  if (yearWatermarkEl) yearWatermarkEl.textContent = moment.year || '1789';
+  if (atlasShellEl) atlasShellEl.dataset.year = moment.year || '1789';
 
   let activeLocationIds = moment.activeLocationIds;
   let selectedLocationId = state.selectedLocationId;

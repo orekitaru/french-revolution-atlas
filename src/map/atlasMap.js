@@ -326,6 +326,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       el.className = 'atlas-marker';
       el.dataset.locId = loc.id;
       el.dataset.scale = loc.scale || 'paris';
+      el.dataset.theme = loc.theme || 'power';
       el.setAttribute('aria-label', `${loc.name} (${loc.category})`);
       if (loc.image?.url) {
         el.style.backgroundImage = `url("${loc.image.url}")`;
