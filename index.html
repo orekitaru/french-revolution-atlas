@@ -13,42 +13,46 @@
 <body>
   <div class="atlas-shell">
     <header class="atlas-header">
-      <div class="brand">
-        <span class="brand-kicker">Interactive Historical Atlas · Archive &amp; Documentary</span>
-        <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789–1792</span></h1>
+      <div class="masthead-utility">
+        <span class="brand-kicker">Atlas Historique · Paris, Versailles &amp; France (1789–1792)</span>
+        <div class="header-actions">
+          <button type="button" id="toggle-scale" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+            France View
+          </button>
+          <button type="button" id="toggle-quartiers" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+            1789 Quartiers
+          </button>
+          <button type="button" id="toggle-cassini" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
+            Cassini 1750s
+          </button>
+          <button type="button" id="open-sources-modal" class="atlas-btn atlas-btn-outline">
+            Sources
+          </button>
+          <button type="button" id="open-intro-btn" class="atlas-btn atlas-btn-outline">
+            Guide
+          </button>
+        </div>
       </div>
 
-      <nav class="mode-tabs" role="tablist" aria-label="Atlas modes">
-        <button type="button" role="tab" id="tab-explore" class="mode-tab" aria-selected="true" data-mode="explore">
-          Explore
-        </button>
-        <button type="button" role="tab" id="tab-city" class="mode-tab" aria-selected="false" data-mode="city">
-          Sites &amp; Institutions
-        </button>
-        <button type="button" role="tab" id="tab-ideas" class="mode-tab" aria-selected="false" data-mode="ideas">
-          Ideas
-        </button>
-        <button type="button" role="tab" id="tab-journey" class="mode-tab" aria-selected="false" data-mode="journey">
-          Journey
-        </button>
-      </nav>
+      <div class="masthead-main">
+        <div class="brand">
+          <h1 class="brand-title">The French Revolution <span class="brand-year">· 1789–1792</span></h1>
+        </div>
 
-      <div class="header-actions">
-        <button type="button" id="toggle-scale" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
-          France View
-        </button>
-        <button type="button" id="toggle-quartiers" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
-          1789 Quartiers
-        </button>
-        <button type="button" id="toggle-cassini" class="atlas-btn atlas-btn-ghost" aria-pressed="false">
-          Cassini 1750s
-        </button>
-        <button type="button" id="open-sources-modal" class="atlas-btn atlas-btn-outline">
-          Sources
-        </button>
-        <button type="button" id="open-intro-btn" class="atlas-btn atlas-btn-outline">
-          Guide
-        </button>
+        <nav class="mode-tabs" role="tablist" aria-label="Atlas modes">
+          <button type="button" role="tab" id="tab-explore" class="mode-tab" aria-selected="true" data-mode="explore">
+            I. Explore
+          </button>
+          <button type="button" role="tab" id="tab-city" class="mode-tab" aria-selected="false" data-mode="city">
+            II. Sites &amp; Institutions
+          </button>
+          <button type="button" role="tab" id="tab-ideas" class="mode-tab" aria-selected="false" data-mode="ideas">
+            III. Ideas
+          </button>
+          <button type="button" role="tab" id="tab-journey" class="mode-tab" aria-selected="false" data-mode="journey">
+            IV. Journey
+          </button>
+        </nav>
       </div>
     </header>
 
@@ -56,6 +60,9 @@
       <div class="map-stage">
         <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris, Versailles, and France (1789–1792)"></div>
         <div class="atlas-neatline" aria-hidden="true"></div>
+        <button type="button" id="toggle-folio" class="folio-toggle-btn" aria-expanded="true" title="Toggle reading folio">
+          Hide Folio →
+        </button>
         <div class="compass-rose" aria-hidden="true" title="North">
           <svg viewBox="0 0 48 48" width="38" height="38">
             <circle cx="24" cy="24" r="21" fill="rgba(253,250,243,0.9)" stroke="#8c724c" stroke-width="1.2"/>
@@ -100,41 +107,66 @@
       </div>
 
       <div class="timeline-control">
-        <label for="moment-slider" class="sr-only">Select historical turning point</label>
-        <input type="range" id="moment-slider" min="0" max="22" step="1" value="0" aria-valuetext="May 5, 1789">
+        <div class="timeline-slider-row">
+          <button type="button" id="timeline-prev" class="timeline-step-btn" aria-label="Previous event">‹</button>
+          <label for="moment-slider" class="sr-only">Select historical turning point</label>
+          <input type="range" id="moment-slider" min="0" max="26" step="1" value="0" aria-valuetext="May 5, 1789">
+          <button type="button" id="timeline-next" class="timeline-step-btn" aria-label="Next event">›</button>
+        </div>
         <div id="timeline-ticks" class="timeline-ticks" role="group" aria-label="Key historical dates"></div>
       </div>
     </footer>
   </div>
 
-  <!-- Editorial Landing / Introduction Overlay -->
+  <!-- Editorial Broadsheet Opening -->
   <section id="landing-overlay" class="landing-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
-    <div class="landing-card">
-      <span class="dossier-kicker">Interactive Historical Atlas · 1789–1792</span>
-      <h2 id="landing-title" class="landing-title">The French Revolution</h2>
-      <p class="landing-lead">
-        Explore how constitutional debates, bread crises, popular uprisings, and war reshaped
-        <strong>Paris, Versailles, and France from 1789 to 1792</strong>—backed by primary sources and explicit historical certainty.
-      </p>
-      <div class="landing-guide">
-        <div class="landing-guide-item">
-          <strong>Explore &amp; Timeline</strong>
-          <span>Filter across 1789–1792, switch between Paris and France views, and inspect sourced dossiers.</span>
+    <div class="landing-broadsheet">
+      <div class="landing-folio">
+        <div class="landing-dateline">
+          <span>ATLAS HISTORIQUE DE FRANCE</span>
+          <span>1789 — 1792</span>
         </div>
-        <div class="landing-guide-item">
-          <strong>Sites, Institutions &amp; Ideas</strong>
-          <span>Filter locations by theme, examine revolutionary bodies, or trace political ideas (1789–1792).</span>
-        </div>
-        <div class="landing-guide-item">
-          <strong>Journey Documentary</strong>
-          <span>Follow the July 1789 uprising, the Women’s March, or the 1789–1792 arc from Versailles to the Republic.</span>
+        <h2 id="landing-title" class="landing-title">The French Revolution</h2>
+        <p class="landing-lead">
+          From the Estates-General at Versailles to the proclamation of the Republic in Paris: trace four years of constitutional upheaval, urban insurrection, and provincial transformation across <strong>27 dated turning points</strong> and <strong>56 archival &amp; scholarly sources</strong>.
+        </p>
+        <div class="landing-chapters" aria-label="Chronological chapters">
+          <button type="button" class="landing-chapter-row" data-jump-year="1789">
+            <span class="chapter-num">I · 1789</span>
+            <strong>Collapse of the Ancien Régime</strong>
+            <span class="chapter-desc">Estates-General, Bastille, Great Fear, Night of August 4, Women’s March</span>
+          </button>
+          <button type="button" class="landing-chapter-row" data-jump-year="1790">
+            <span class="chapter-num">II · 1790</span>
+            <strong>Reorganizing France</strong>
+            <span class="chapter-desc">83 Départements, Civil Constitution of the Clergy, Fête de la Fédération, Nancy</span>
+          </button>
+          <button type="button" class="landing-chapter-row" data-jump-year="1791">
+            <span class="chapter-num">III · 1791</span>
+            <strong>Constitutional Monarchy in Crisis</strong>
+            <span class="chapter-desc">Flight to Varennes, Champ de Mars, Constitution of 1791, Avignon</span>
+          </button>
+          <button type="button" class="landing-chapter-row" data-jump-year="1792">
+            <span class="chapter-num">IV · 1792</span>
+            <strong>War &amp; Birth of the Republic</strong>
+            <span class="chapter-desc">War with Austria, August 10, September Massacres, Valmy, Year I</span>
+          </button>
         </div>
       </div>
-      <div class="landing-actions">
-        <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas</button>
-        <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-outline">Start Documentary Journey</button>
-        <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-outline">Sites &amp; Institutions</button>
-      </div>
+
+      <aside class="landing-plate-col">
+        <span class="plate-kicker">Archival Specimen · 26 August 1789</span>
+        <blockquote class="plate-excerpt">
+          <p class="plate-french">« Les hommes naissent et demeurent libres et égaux en droits… Le principe de toute Souveraineté réside essentiellement dans la Nation. »</p>
+          <p class="plate-english">“Men are born and remain free and equal in rights… The principle of all Sovereignty resides essentially in the Nation.”</p>
+          <cite>Déclaration des droits de l’homme et du citoyen, Arts. I &amp; III</cite>
+        </blockquote>
+        <div class="landing-actions">
+          <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas →</button>
+          <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-plate">Start Documentary Journey</button>
+          <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-plate">Sites &amp; Institutions</button>
+        </div>
+      </aside>
     </div>
   </section>
 

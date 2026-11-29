@@ -36,7 +36,7 @@ export function renderExploreView({
     container.innerHTML = `
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
-      <div class="${portraitBlock ? 'figure-folio-header' : ''}">
+      <div class="figure-folio-header${portraitBlock ? ' has-portrait' : ''}">
         ${portraitBlock}
         <div>
           <p class="dossier-kicker">Biographical Folio · ${fig.dates}</p>

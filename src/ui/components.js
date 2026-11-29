@@ -42,8 +42,8 @@ export function renderArchivalPlate(image, alt) {
   if (!image?.url) return '';
   return `
     <figure class="archival-plate">
-      <img src="${image.url}" alt="${alt}" loading="lazy" onerror="this.closest('.archival-plate').classList.add('is-fallback')">
-      <figcaption>${image.caption}</figcaption>
+      <img src="${image.url}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" onerror="const fig=this.closest('figure'); if(fig){fig.style.display='none'; fig.closest('.figure-folio-header')?.classList.remove('has-portrait');}">
+      ${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ''}
     </figure>
   `;
 }

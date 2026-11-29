@@ -92,6 +92,34 @@ try {
 document.getElementById('landing-enter-explore')?.addEventListener('click', () => dismissLanding('explore'));
 document.getElementById('landing-enter-journey')?.addEventListener('click', () => dismissLanding('journey'));
 document.getElementById('landing-enter-city')?.addEventListener('click', () => dismissLanding('city'));
+document.querySelectorAll('.landing-chapter-row').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const yr = btn.dataset.jumpYear;
+    dismissLanding('explore');
+    const pill = document.querySelector(`.year-pill[data-year="${yr}"]`);
+    if (pill) pill.click();
+  });
+});
+
+const toggleFolioBtn = document.getElementById('toggle-folio');
+const atlasMainEl = document.querySelector('.atlas-main');
+toggleFolioBtn?.addEventListener('click', () => {
+  const collapsed = atlasMainEl?.classList.toggle('is-folio-collapsed');
+  toggleFolioBtn.setAttribute('aria-expanded', String(!collapsed));
+  toggleFolioBtn.textContent = collapsed ? '← Open Folio' : 'Hide Folio →';
+  setTimeout(() => atlasMap.map.resize(), 180);
+});
+
+document.getElementById('timeline-prev')?.addEventListener('click', () => {
+  const filtered = timeline.getFilteredMoments();
+  const idx = filtered.indexOf(MOMENTS_1789[state.momentIndex]);
+  if (idx > 0) setMoment(MOMENTS_1789.indexOf(filtered[idx - 1]));
+});
+document.getElementById('timeline-next')?.addEventListener('click', () => {
+  const filtered = timeline.getFilteredMoments();
+  const idx = filtered.indexOf(MOMENTS_1789[state.momentIndex]);
+  if (idx >= 0 && idx < filtered.length - 1) setMoment(MOMENTS_1789.indexOf(filtered[idx + 1]));
+});
 openIntroBtn?.addEventListener('click', () => {
   if (landingOverlay) landingOverlay.hidden = false;
 });

@@ -34,16 +34,25 @@ export function renderJourneyView({
   const readingSec = estimateStopReadingSec(stop);
 
   container.innerHTML = `
-    <p class="dossier-kicker">Interactive Historical Documentary</p>
-    <div class="journey-selector" id="journey-selector"></div>
+    <div class="journey-header-bar">
+      <label for="journey-select" class="dossier-kicker" style="margin:0;">Documentary Route</label>
+      <select id="journey-select" class="journey-select" aria-label="Select documentary journey">
+        ${journeys
+          .map(
+            (j) =>
+              `<option value="${j.id}" ${j.id === state.journeyId ? 'selected' : ''}>${j.title} (${j.durationLabel})</option>`
+          )
+          .join('')}
+      </select>
+    </div>
     <div class="journey-playback-bar">
       <div class="playback-row">
         <div class="header-actions">
           <button type="button" class="atlas-btn atlas-btn-primary" id="journey-play-toggle">
-            ${state.isPlaying ? '⏸ Pause Documentary' : '▶ Play Documentary'}
+            ${state.isPlaying ? '⏸ Pause' : '▶ Play'}
           </button>
           <button type="button" class="atlas-btn atlas-btn-outline" id="journey-recenter" ${state.cameraFollow ? 'hidden' : ''}>
-            Re-center Map
+            Re-center
           </button>
         </div>
         <div class="playback-speed" role="group" aria-label="Playback speed">
@@ -56,7 +65,7 @@ export function renderJourneyView({
         </div>
       </div>
       <div class="playback-meta">
-        <span id="journey-read-status">${state.isPlaying ? `Reading time: ~${readingSec}s (auto-pauses if you scroll or inspect)` : `Manual pacing · ~${readingSec}s read`}</span>
+        <span id="journey-read-status">${state.isPlaying ? `Reading time: ~${readingSec}s (auto-pauses on scroll)` : `Manual pacing · ~${readingSec}s read`}</span>
       </div>
       <div class="playback-track"><div id="journey-progress-fill" class="playback-fill"></div></div>
       <div class="playback-stops" id="playback-stops"></div>
@@ -110,16 +119,10 @@ export function renderJourneyView({
     });
   });
 
-  const selector = container.querySelector('#journey-selector');
-  journeys.forEach((j) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'journey-option';
-    btn.setAttribute('aria-pressed', String(j.id === state.journeyId));
-    btn.innerHTML = `<strong>${j.title}</strong><span>${j.durationLabel}</span>`;
-    btn.addEventListener('click', () => onSelectJourney(j.id));
-    selector.appendChild(btn);
-  });
+  const journeySelect = container.querySelector('#journey-select');
+  if (journeySelect) {
+    journeySelect.addEventListener('change', () => onSelectJourney(journeySelect.value));
+  }
 
   container.querySelector('#journey-play-toggle').addEventListener('click', onTogglePlay);
   container.querySelector('#journey-recenter').addEventListener('click', onRecenter);

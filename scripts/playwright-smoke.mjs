@@ -64,7 +64,7 @@ try {
 
   // 6. Journey (7-chapter 1789-1792, no undefined quotes)
   await page.click('#tab-journey');
-  await page.click('.journey-option:has-text("From Versailles to the Republic")');
+  await page.selectOption('#journey-select', 'versailles-to-republic');
   await page.click('.stop-dot:has-text("Stop 3")');
   let panelText = await page.locator('#panel-journey').innerText();
   assert.ok(!panelText.includes('undefined'), 'Journey Stop 3 rendered undefined');
