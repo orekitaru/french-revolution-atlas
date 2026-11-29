@@ -7,7 +7,8 @@ import {
   ROYAL_TROOP_CAMPS_1789,
   ROYAL_TROOPS_DATE_RANGE,
   GREAT_FEAR_REGIONS_1789,
-  GREAT_FEAR_DATE_RANGE
+  GREAT_FEAR_DATE_RANGE,
+  MAP_VIEW_PRESETS
 } from '../data/atlasLayers1789.js';
 
 function isIsoDateInRange(isoDate, range) {
@@ -64,8 +65,8 @@ const PARIS_WALL_1789_GEOJSON = {
 export function createAtlasMap({ containerId, locations, onSelectLocation, onUserMapInteract }) {
   const map = new MapLibreMap({
     container: containerId,
-    center: [2.339, 48.858],
-    zoom: 12.6,
+    center: MAP_VIEW_PRESETS.paris.center,
+    zoom: MAP_VIEW_PRESETS.paris.zoom,
     minZoom: 4.5,
     maxZoom: 16,
     attributionControl: true,
@@ -322,6 +323,7 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'atlas-marker';
+      el.dataset.locId = loc.id;
       el.dataset.scale = loc.scale || 'paris';
       el.setAttribute('aria-label', `${loc.name} (${loc.category})`);
       if (loc.image?.url) {
@@ -458,11 +460,8 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
   }
 
   function setViewScale(scale) {
-    if (scale === 'national') {
-      map.flyTo({ center: [2.4, 46.6], zoom: 5.4, duration: 900, essential: true });
-    } else {
-      map.flyTo({ center: [2.339, 48.858], zoom: 12.6, duration: 900, essential: true });
-    }
+    const preset = MAP_VIEW_PRESETS[scale] || MAP_VIEW_PRESETS.paris;
+    map.flyTo({ center: preset.center, zoom: preset.zoom, duration: 900, essential: true });
   }
 
   function toggleQuartiers(visible) {

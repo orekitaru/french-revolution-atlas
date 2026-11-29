@@ -15,6 +15,7 @@ import { renderExploreView } from './ui/exploreView.js';
 import { renderCityView } from './ui/cityView.js';
 import { renderIdeasView } from './ui/ideasView.js';
 import { renderJourneyView } from './ui/journeyView.js';
+import { createTimelineController } from './ui/timelineController.js';
 import {
   createPlaybackEngine,
   getJourneyRouteSegments
@@ -253,61 +254,18 @@ if (dossierPanelEl) {
   );
 }
 
-function getFilteredMoments() {
-  if (state.yearFilter === 'all') return MOMENTS_1789;
-  return MOMENTS_1789.filter((m) => m.year === state.yearFilter);
-}
-
-function rebuildTicks() {
-  const filtered = getFilteredMoments();
-  ticksEl.innerHTML = '';
-  filtered.forEach((m) => {
-    const globalIdx = MOMENTS_1789.indexOf(m);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tick-btn';
-    btn.dataset.globalIdx = String(globalIdx);
-    btn.textContent = m.label;
-    btn.addEventListener('click', () => setMoment(globalIdx));
-    ticksEl.appendChild(btn);
-  });
-}
-
-rebuildTicks();
-
-function syncSlider() {
-  const filtered = getFilteredMoments();
-  const currentMoment = MOMENTS_1789[state.momentIndex];
-  const filteredIdx = Math.max(0, filtered.indexOf(currentMoment));
-  slider.min = '0';
-  slider.max = String(Math.max(0, filtered.length - 1));
-  slider.value = String(filteredIdx);
-  slider.style.setProperty('--attr-min', slider.min);
-  slider.style.setProperty('--attr-max', slider.max);
-  slider.style.setProperty('--control-value', slider.value);
-  slider.setAttribute('aria-valuetext', `${currentMoment.label}: ${currentMoment.title}`);
-}
-
-slider.addEventListener('input', () => {
-  const filtered = getFilteredMoments();
-  const target = filtered[Number(slider.value)];
-  if (target) {
-    setMoment(MOMENTS_1789.indexOf(target));
+const timeline = createTimelineController({
+  sliderEl: slider,
+  dateEl: timelineDateEl,
+  climateEl: timelineClimateEl,
+  ticksEl,
+  yearPillEls: yearPills,
+  moments: MOMENTS_1789,
+  getState: () => state,
+  onSelectMoment: (idx) => setMoment(idx),
+  onYearFilterChange: (year) => {
+    state.yearFilter = year;
   }
-});
-
-yearPills.forEach((pill) => {
-  pill.addEventListener('click', () => {
-    state.yearFilter = pill.dataset.year || 'all';
-    yearPills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
-    const filtered = getFilteredMoments();
-    rebuildTicks();
-    if (filtered.length > 0 && !filtered.includes(MOMENTS_1789[state.momentIndex])) {
-      setMoment(MOMENTS_1789.indexOf(filtered[0]));
-    } else {
-      render();
-    }
-  });
 });
 
 function setMoment(idx) {
@@ -381,17 +339,7 @@ function handleLocationSelect(loc) {
 
 function render() {
   const moment = MOMENTS_1789[state.momentIndex];
-  timelineDateEl.textContent = moment.label;
-  timelineClimateEl.textContent = moment.climate;
-  syncSlider();
-
-  [...ticksEl.children].forEach((btn) => {
-    if (Number(btn.dataset.globalIdx) === state.momentIndex) {
-      btn.setAttribute('aria-current', 'step');
-    } else {
-      btn.removeAttribute('aria-current');
-    }
-  });
+  timeline.sync();
 
   let activeLocationIds = moment.activeLocationIds;
   let selectedLocationId = state.selectedLocationId;

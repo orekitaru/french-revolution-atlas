@@ -543,6 +543,18 @@ body {
   display: none;
 }
 
+.is-national-zoom .atlas-marker[data-loc-id="valmy"] .atlas-marker-label {
+  top: calc(100% + 4px);
+  bottom: auto;
+  transform: translateX(-65%);
+}
+
+.is-national-zoom .atlas-marker[data-loc-id="varennes-en-argonne"] .atlas-marker-label {
+  bottom: calc(100% + 4px);
+  top: auto;
+  transform: translateX(-35%);
+}
+
 .portrait-card-body {
   padding: 0.45rem 0.55rem 0.55rem;
 }

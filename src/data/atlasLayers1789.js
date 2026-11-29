@@ -150,3 +150,8 @@ export const GREAT_FEAR_REGIONS_1789 = {
     }
   ]
 };
+
+export const MAP_VIEW_PRESETS = {
+  paris: { center: [2.339, 48.858], zoom: 12.6 },
+  national: { center: [2.4, 46.6], zoom: 5.4 }
+};
