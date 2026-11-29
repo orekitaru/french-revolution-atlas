@@ -355,6 +355,11 @@ function render() {
     const idea = atlasStore.getIdea(state.selectedIdeaId) || atlasStore.ideas[0];
     const linkedEvents = (idea.eventIds || []).map((id) => eventById.get(id)).filter(Boolean);
     activeLocationIds = [...new Set(linkedEvents.flatMap((ev) => ev.locationIds || []))];
+  } else if (state.mode === 'city') {
+    activeLocationIds =
+      state.cityTheme === 'all'
+        ? LOCATIONS.map((l) => l.id)
+        : LOCATIONS.filter((l) => l.theme === state.cityTheme).map((l) => l.id);
   }
 
   atlasMap.updateHighlights({ activeLocationIds, selectedLocationId });
@@ -385,6 +390,7 @@ function render() {
       institutions: atlasStore.institutions,
       onThemeChange: (theme) => {
         state.cityTheme = theme;
+        render();
       },
       onSelectLocation: handleLocationSelect
     });

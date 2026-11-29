@@ -33,7 +33,7 @@ export function renderCityView({
         .join('')}
     </div>
     <details class="archival-details">
-      <summary>1789 Institutions &amp; Bodies (${institutions.length})</summary>
+      <summary>Revolutionary Institutions &amp; Bodies (${institutions.length})</summary>
       <ul class="perspectives-list">
         ${institutions
           .map(
@@ -59,7 +59,7 @@ export function renderCityView({
     const filteredLocs =
       activeTheme === 'all' ? locations : locations.filter((l) => l.theme === activeTheme);
     const siteNoun = filteredLocs.length === 1 ? 'site' : 'sites';
-    container.querySelector('#city-theme-heading').textContent = `Explore Paris by Theme (${filteredLocs.length} ${siteNoun})`;
+    container.querySelector('#city-theme-heading').textContent = `Filter Locations by Category (${filteredLocs.length} ${siteNoun})`;
 
     container.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.theme === activeTheme));
