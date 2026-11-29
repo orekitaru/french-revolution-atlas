@@ -31,14 +31,22 @@ export function renderIdeasView({
         .join('')}
     </div>
     <hr class="divider">
-    <h3 class="dossier-title" style="font-size:1.35rem;">${idea.name}</h3>
+    <h3 class="dossier-title">${idea.name}</h3>
     <p class="dossier-body">${idea.summary}</p>
-    <p class="section-label">Key Proponents (${idea.proponentIds.length})</p>
-    <div id="idea-proponents-slot"></div>
     ${
       idea.opponentIds && idea.opponentIds.length > 0
-        ? `<p class="section-label">Documented Opponents / Critics (${idea.opponentIds.length})</p><div id="idea-opponents-slot"></div>`
-        : ''
+        ? `<div class="ledger-grid">
+            <div class="ledger-col">
+              <p class="section-label">Proponents (${idea.proponentIds.length})</p>
+              <div id="idea-proponents-slot"></div>
+            </div>
+            <div class="ledger-col">
+              <p class="section-label">Opponents / Critics (${idea.opponentIds.length})</p>
+              <div id="idea-opponents-slot"></div>
+            </div>
+          </div>`
+        : `<p class="section-label">Key Proponents (${idea.proponentIds.length})</p>
+           <div id="idea-proponents-slot"></div>`
     }
     <p class="section-label">Events Where This Idea Played Out</p>
     <div class="pill-list" id="idea-events"></div>

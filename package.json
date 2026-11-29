@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "validate-data": "node scripts/validate-data.mjs",
     "test": "node --test scripts/test-atlas.mjs",
+    "test:e2e": "node scripts/playwright-smoke.mjs",
     "qa": "node scripts/validate-data.mjs && node --test scripts/test-atlas.mjs && vite build"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "playwright": "^1.65.1",
     "vite": "^6.0.0"
   }
 }

@@ -20,12 +20,12 @@ export function renderCityView({
     <p class="dossier-kicker">Urban Snapshot · Paris, 1789</p>
     <h2 class="dossier-title">${cityContext.title}</h2>
     <p class="dossier-body">${cityContext.summary}</p>
-    <div class="city-grid">
+    <div class="city-gazetteer">
       ${cityContext.pillars
         .map(
-          (p) => `
-          <div class="city-card">
-            <h3>${p.label}</h3>
+          (p, i) => `
+          <div class="gazetteer-entry">
+            <h3>${['I', 'II', 'III', 'IV'][i] || i + 1}. ${p.label}</h3>
             <p>${p.detail}</p>
           </div>
         `

@@ -32,15 +32,20 @@ export function renderExploreView({
           })
           .join('')}</ul>`
       : '';
+    const portraitBlock = fig.image?.url ? renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`) : '';
     container.innerHTML = `
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
-      ${renderArchivalPlate(fig.image, `Historical portrait of ${fig.name}`)}
-      <p class="dossier-kicker">Historical Figure · ${fig.dates}</p>
-      <h2 class="dossier-title">${fig.name}</h2>
-      <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
-      <div class="badge-row">
-        ${renderEvidenceBadge(fig.certaintyLevel)}
+      <div class="${portraitBlock ? 'figure-folio-header' : ''}">
+        ${portraitBlock}
+        <div>
+          <p class="dossier-kicker">Biographical Folio · ${fig.dates}</p>
+          <h2 class="dossier-title">${fig.name}</h2>
+          <p class="dossier-subtitle">${fig.role} · ${fig.faction1789}</p>
+          <div class="badge-row">
+            ${renderEvidenceBadge(fig.certaintyLevel)}
+          </div>
+        </div>
       </div>
       ${fig.certaintyNote ? `<p class="certainty-note">${fig.certaintyNote}</p>` : ''}
       <p class="dossier-body">${fig.bio}</p>
@@ -83,9 +88,13 @@ export function renderExploreView({
       <button type="button" class="atlas-btn atlas-btn-outline" id="back-to-moment">← Back to ${currentMoment.label}</button>
       <hr class="divider">
       ${renderArchivalPlate(loc.image, `18th-century view of ${loc.name}`)}
-      <p class="dossier-kicker">${loc.category} · ${scaleLabel} (${precisionLabel})</p>
+      <p class="dossier-kicker">Cartographic Plate · ${loc.category}</p>
       <h2 class="dossier-title">${loc.name}</h2>
-      <p class="dossier-subtitle">${loc.district}</p>
+      <div class="spec-strip">
+        <div class="spec-cell"><strong>Scale</strong>${scaleLabel}</div>
+        <div class="spec-cell"><strong>Precision</strong>${precisionLabel}</div>
+        <div class="spec-cell"><strong>District</strong>${loc.district}</div>
+      </div>
       <div class="badge-row">
         ${renderEvidenceBadge(loc.certaintyLevel)}
         ${loc.media3D ? `<button type="button" class="atlas-btn atlas-btn-primary" id="open-3d-btn">${loc.media3D.label}</button>` : ''}
@@ -94,9 +103,9 @@ export function renderExploreView({
       <div class="scene-callout">${loc.atmosphere}</div>
       <p class="dossier-body">${loc.significance}</p>
       <p class="section-label">Key Events</p>
-      <ul class="dossier-body">
+      <ol class="folio-chronology">
         ${loc.events1789.map((ev) => `<li>${ev}</li>`).join('')}
-      </ul>
+      </ol>
       <details class="archival-details">
         <summary>Deep Context &amp; Archival Sources</summary>
         <p>${loc.deepContext}</p>

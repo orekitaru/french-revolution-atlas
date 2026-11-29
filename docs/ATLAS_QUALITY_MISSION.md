@@ -64,3 +64,20 @@
   - Audited `journeys.json` (`spark-of-july` & `march-to-versailles`): removed unverified synthetic quotes, fixed `Nearly 100` -> `98 killed / 73 wounded`, qualified `~5:00 PM` -> `late afternoon`, and removed unsupported physical-presence entries (`georges-danton` on Hôtel de Ville Stop 5, `marat`/`theroigne` at Les Halles).
 - [x] **Priority 2 (1789–1792 UI Scope):** Updated `<title>`, `#tab-city` (`Sites & Institutions`), map `aria-label`, legend (`Atlas site`), and `#landing-overlay` copy to reflect the full 1789–1792 scope.
 - [x] **Priority 4 (Technical Safety & Mobile):** Added `escapeHtml()` in `components.js` (used in `atlasMap.js` popups), DOM-safe `textContent` nodes in `searchBar.js`, `try/catch` WebGL fallback in `modal3d.js`, `resize` & `error` handlers in `atlasMap.js`, and responsive `clamp(280px, 44dvh, 380px)` mobile map height in `atlas.css`.
+
+---
+
+## Art Direction & Playwright E2E Milestone
+- [x] **Copperplate Editorial Design System (`src/styles/atlas.css`):**
+  - Replaced rounded SaaS cards/pills (`10px`/`16px`/`999px`) with sharp `2px–3px` folio geometry, copperplate double-hairline frames, `--font-display` (`Cormorant Garamond`) headings, small-caps kickers, and darkened `--ink-muted` (`#5f5243`) for WCAG AA contrast.
+  - Transformed `.entity-pill` into ruled folio index rows and `.filter-pill` into engraved hairline tabs.
+  - Made the map primary (`1fr clamp(360px, 31vw, 430px)`), moved `.map-legend` to a compact bottom-left key, and removed glassmorphism blur from `#landing-overlay`.
+- [x] **Differentiated Entity Layouts:**
+  - Figures (`exploreView.js`): `.figure-folio-header` (portrait beside title/dates/faction).
+  - Locations (`exploreView.js`): `.spec-strip` (`Scale | Precision | District`) + `ol.folio-chronology`.
+  - Moments (`exploreView.js`): drop-cap `.scene-callout` broadsheet lead.
+  - Sites & Institutions (`cityView.js`): Roman-numeral `.city-gazetteer` instead of boxed `.city-card`s.
+  - Ideas (`ideasView.js`): 2-column `.ledger-grid` (Proponents vs. Opponents).
+- [x] **Playwright E2E Suite (`scripts/playwright-smoke.mjs`):**
+  - Installed Playwright Chromium (`v1255`) and added `npm.cmd run test:e2e`.
+  - Verified landing dismissal, all 5 year filters, scale toggle, Figure/Location/3D Bastille, Sites & Institutions map sync, Ideas `.ledger-grid`, Journey Stop 3 & 7, desktop (`1440×900`), and mobile (`390×844`) with 0 console/page errors.
