@@ -403,6 +403,8 @@ function setMoment(idx) {
   state.momentIndex = idx;
   state.selectedLocationId = null;
   state.selectedFigureId = null;
+  state.selectedInstitutionId = null;
+  state.selectedActYear = null;
   const moment = MOMENTS_1789[idx];
   const coordsList = moment.activeLocationIds.map((id) => locById.get(id)?.coords).filter(Boolean);
   atlasMap.fitLocations(coordsList);
