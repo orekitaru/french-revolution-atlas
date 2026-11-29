@@ -262,6 +262,23 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
       }
     });
 
+    // Act geographic axis line (e.g. Versailles->Paris, Paris->Departements, Paris->Varennes/Valmy)
+    map.addSource('act-axis', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: [] }
+    });
+    map.addLayer({
+      id: 'act-axis-line',
+      type: 'line',
+      source: 'act-axis',
+      paint: {
+        'line-color': '#263445',
+        'line-width': 2.2,
+        'line-opacity': 0.55,
+        'line-dasharray': [4, 3]
+      }
+    });
+
     // Journey route layers (solid for documented corridors, dashed for estimated/unknown)
     map.addSource('journey-route-documented', {
       type: 'geojson',
@@ -539,10 +556,30 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     }
   }
 
+  function setActGeography(coords = []) {
+    if (!isLoaded) return;
+    const src = map.getSource('act-axis');
+    if (!src) return;
+    if (!coords || coords.length < 2) {
+      src.setData({ type: 'FeatureCollection', features: [] });
+      return;
+    }
+    src.setData({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: { type: 'LineString', coordinates: coords }
+        }
+      ]
+    });
+  }
+
   return {
     map,
     updateHighlights,
     setJourneySegments,
+    setActGeography,
     setTravelerPosition,
     updateTemporalContext,
     setViewScale,

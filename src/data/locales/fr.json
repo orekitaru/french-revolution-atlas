@@ -1,342 +1,454 @@
 {
   "events": {
     "may-05": {
-      "date": { "display": "5 mai 1789" },
+      "date": {
+        "display": "5 mai 1789"
+      },
       "title": "Ouverture des États généraux",
       "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
       "summary": "Louis XVI convoque les États généraux à Versailles pour résoudre la crise de la dette royale, déclenchant involontairement une révolution constitutionnelle.",
       "claims": {
         "claim-may05-session": {
           "statement": "Louis XVI ouvrit les États généraux à Versailles le 5 mai 1789 devant les députés du Clergé, de la Noblesse et du Tiers État.",
-          "date": { "display": "5 mai 1789" }
+          "date": {
+            "display": "5 mai 1789"
+          }
         },
         "claim-may05-voting": {
           "statement": "Le blocage sur le vote par ordre ou par tête poussa le Tiers État à contester l'ancienne structure constitutionnelle.",
-          "date": { "display": "Mai–juin 1789" }
+          "date": {
+            "display": "Mai–juin 1789"
+          }
         }
       }
     },
     "jun-20": {
-      "date": { "display": "20 juin 1789" },
+      "date": {
+        "display": "20 juin 1789"
+      },
       "title": "Le Serment du Jeu de paume",
       "locationLabel": "Jeu de paume, Versailles",
       "summary": "Trouvant leur salle fermée, les députés de la toute nouvelle Assemblée nationale jurent dans la salle du Jeu de paume de ne jamais se séparer avant d'avoir donné une constitution à la France.",
       "claims": {
         "claim-jun20-oath": {
           "statement": "Les députés se réunirent dans la salle du Jeu de paume à Versailles le 20 juin 1789 et jurèrent de ne pas se séparer avant qu'une constitution ne soit établie.",
-          "date": { "display": "20 juin 1789" }
+          "date": {
+            "display": "20 juin 1789"
+          }
         }
       }
     },
     "jul-12-palais-royal": {
-      "date": { "display": "12 juillet 1789 (après-midi)" },
+      "date": {
+        "display": "12 juillet 1789 (après-midi)"
+      },
       "title": "L'appel aux armes de Desmoulins au Palais-Royal",
       "locationLabel": "Palais-Royal",
       "summary": "À l'annonce du renvoi de Jacques Necker, Camille Desmoulins monte sur une table devant le Café de Foy pour alerter contre les troupes étrangères et exhorter les Parisiens à prendre les armes.",
       "claims": {
         "claim-jul12-speech": {
           "statement": "Camille Desmoulins harangua la foule devant le Café de Foy dans l'après-midi du 12 juillet, exhortant les Parisiens à s'armer et à adopter des feuilles vertes comme cocardes de ralliement.",
-          "date": { "display": "12 juillet, après-midi (~15 h 30)" },
+          "date": {
+            "display": "12 juillet, après-midi (~15 h 30)"
+          },
           "uncertaintyNote": "Corroboré par des témoins et les lettres de Desmoulins ; l'heure exacte (~15 h 30) est approximative."
         }
       }
     },
     "jul-12-tuileries": {
-      "date": { "display": "12 juillet 1789 (soir)" },
+      "date": {
+        "display": "12 juillet 1789 (soir)"
+      },
       "title": "Charge de cavalerie aux Tuileries",
       "locationLabel": "Tuileries & place Louis-XV",
       "summary": "Des manifestants portant les bustes de Necker et du duc d'Orléans se heurtent place Louis-XV et dans le jardin des Tuileries au régiment de cavalerie Royal-Allemand du prince de Lambesc, déclenchant l'alarme dans toute la ville.",
       "claims": {
         "claim-jul12-tuileries": {
           "statement": "Le prince de Lambesc mena le régiment Royal-Allemand dans le jardin des Tuileries le soir du 12 juillet pour disperser les manifestants ; le nombre de victimes et de participants reste estimatif.",
-          "date": { "display": "12 juillet 1789 (soir)" }
+          "date": {
+            "display": "12 juillet 1789 (soir)"
+          }
         }
       }
     },
     "jul-14-invalides": {
-      "date": { "display": "14 juillet 1789 (matin)" },
+      "date": {
+        "display": "14 juillet 1789 (matin)"
+      },
       "title": "Prise d'armes à l'Hôtel des Invalides",
       "locationLabel": "Hôtel des Invalides",
       "summary": "Les insurgés parisiens envahissent l'Hôtel des Invalides au matin du 14 juillet et s'emparent d'environ 28 000 à 32 000 fusils et de canons, tandis que les troupes royales stationnées au Champ-de-Mars n'interviennent pas.",
       "claims": {
         "claim-jul14-invalides": {
           "statement": "Les Parisiens prirent d'assaut l'Hôtel des Invalides au matin du 14 juillet, saisissant environ 28 000 à 32 000 fusils et des canons, mais trouvèrent peu de poudre.",
-          "date": { "display": "14 juillet 1789 (matin)" },
+          "date": {
+            "display": "14 juillet 1789 (matin)"
+          },
           "uncertaintyNote": "Le raid est attesté par le témoignage du gouverneur Sombreuil ; les chiffres exacts de fusils proviennent d'estimations postérieures."
         }
       }
     },
     "jul-14-bastille": {
-      "date": { "display": "14 juillet 1789 (après-midi)" },
+      "date": {
+        "display": "14 juillet 1789 (après-midi)"
+      },
       "title": "Siège et capitulation de la Bastille",
       "locationLabel": "La Bastille",
       "summary": "Des foules armées et des Gardes-Françaises ralliés assiègent la forteresse de la Bastille pour s'emparer de la poudre ; le gouverneur de Launay capitule en fin d'après-midi après que 98 assaillants ont été tués ou mortellement blessés et 73 blessés.",
       "claims": {
         "claim-jul14-bastille": {
           "statement": "Le gouverneur de Launay rendit la Bastille en fin d'après-midi du 14 juillet ; 98 assaillants furent tués ou mortellement blessés et 73 blessés.",
-          "date": { "display": "14 juillet 1789 (après-midi)" }
+          "date": {
+            "display": "14 juillet 1789 (après-midi)"
+          }
         }
       }
     },
     "jul-14-hotel-de-ville": {
-      "date": { "display": "14 juillet 1789 (fin d'après-midi)" },
+      "date": {
+        "display": "14 juillet 1789 (fin d'après-midi)"
+      },
       "title": "Meurtres de de Launay et Flesselles à l'Hôtel de Ville",
       "locationLabel": "Hôtel de Ville (place de Grève)",
       "summary": "Escortés vers l'Hôtel de Ville après la reddition, le gouverneur de Launay et le prévôt des marchands Jacques de Flesselles sont tués par la foule ; le lendemain, les électeurs nomment Bailly maire et Lafayette commandant de la Garde nationale.",
       "claims": {
         "claim-jul14-killings": {
           "statement": "Le marquis de Launay et Jacques de Flesselles furent tués près de la place de Grève le 14 juillet 1789 ; Bailly et Lafayette furent nommés le 15 juillet.",
-          "date": { "display": "14–15 juillet 1789" }
+          "date": {
+            "display": "14–15 juillet 1789"
+          }
         }
       }
     },
     "jul-20-great-fear": {
-      "date": { "display": "20 juillet – 6 août 1789" },
+      "date": {
+        "display": "20 juillet – 6 août 1789"
+      },
       "title": "La Grande Peur",
       "locationLabel": "Régions rurales (Normandie, Franche-Comté, Bourgogne, Dauphiné)",
       "summary": "Des rumeurs de complot aristocratique et de « brigands » errants déclenchent des vagues de mobilisation paysanne dans les provinces françaises, entraînant des attaques contre les châteaux et la destruction des terriers féodaux.",
       "claims": {
         "claim-great-fear-spread": {
           "statement": "Entre la fin juillet et le début août 1789, des courants de panique traversèrent plusieurs régions rurales — dont la Normandie, la Franche-Comté, la Bourgogne et le Dauphiné — poussant les paysans à s'armer et à brûler les chartes seigneuriales.",
-          "date": { "display": "20 juillet – 6 août 1789" },
+          "date": {
+            "display": "20 juillet – 6 août 1789"
+          },
           "uncertaintyNote": "Les paniques régionales se produisirent par vagues superposées plutôt qu'en un point urbain unique."
         }
       }
     },
     "aug-04": {
-      "date": { "display": "Nuit du 4 août 1789" },
+      "date": {
+        "display": "Nuit du 4 août 1789"
+      },
       "title": "Abolition des privilèges féodaux",
       "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
       "summary": "En réponse aux troubles ruraux de la Grande Peur, nobles libéraux et députés renoncent aux droits féodaux, aux dîmes, aux exemptions fiscales et aux privilèges provinciaux lors d'une séance nocturne.",
       "claims": {
         "claim-aug04-decree": {
           "statement": "Dans la nuit du 4 au 5 août 1789, l'Assemblée nationale constituante vota l'abolition du régime féodal, ensuite codifiée dans les décrets des 4–11 août.",
-          "date": { "display": "4–11 août 1789" }
+          "date": {
+            "display": "4–11 août 1789"
+          }
         }
       }
     },
     "aug-26": {
-      "date": { "display": "26 août 1789" },
+      "date": {
+        "display": "26 août 1789"
+      },
       "title": "Déclaration des droits de l'homme et du citoyen",
       "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
       "summary": "L'Assemblée nationale proclame les droits naturels universels, l'égalité devant la loi et la liberté d'expression et de la presse.",
       "claims": {
         "claim-aug26-text": {
           "statement": "L'Assemblée nationale constituante adopta les 17 articles de la Déclaration des droits de l'homme et du citoyen le 26 août 1789.",
-          "date": { "display": "26 août 1789" }
+          "date": {
+            "display": "26 août 1789"
+          }
         },
         "claim-aug26-exclusion": {
           "statement": "Le texte de 1789 n'accordait pas de droits politiques aux femmes et n'abolissait pas l'esclavage colonial, suscitant la Déclaration des droits de la femme d'Olympe de Gouges en 1791.",
-          "date": { "display": "1789–1791" }
+          "date": {
+            "display": "1789–1791"
+          }
         }
       }
     },
     "oct-05": {
-      "date": { "display": "5 octobre 1789" },
+      "date": {
+        "display": "5 octobre 1789"
+      },
       "title": "La marche des femmes sur Versailles",
       "locationLabel": "Hôtel de Ville → Versailles",
       "summary": "Confrontées à une grave pénurie de pain, des femmes des marchés parcourent une vingtaine de kilomètres sous une pluie battante de Paris à Versailles, contraignant le Roi à sanctionner les décrets d'août et à assurer l'approvisionnement en blé.",
       "claims": {
         "claim-oct05-march": {
           "statement": "Des milliers de Parisiennes marchèrent de l'Hôtel de Ville à Versailles le 5 octobre 1789, suivies le soir même par Lafayette et la Garde nationale.",
-          "date": { "display": "5 octobre 1789" }
+          "date": {
+            "display": "5 octobre 1789"
+          }
         }
       }
     },
     "oct-06": {
-      "date": { "display": "6 octobre 1789" },
+      "date": {
+        "display": "6 octobre 1789"
+      },
       "title": "Transfert du Roi et de l'Assemblée à Paris",
       "locationLabel": "Versailles → Tuileries",
       "summary": "Après que la foule a forcé les grilles du château à l'aube, Louis XVI accepte de s'installer au palais des Tuileries à Paris, suivi peu après par l'Assemblée nationale.",
       "claims": {
         "claim-oct06-transfer": {
           "statement": "Le 6 octobre 1789, la famille royale fut escortée de Versailles au palais des Tuileries à Paris sous la protection de la Garde nationale.",
-          "date": { "display": "6 octobre 1789" }
+          "date": {
+            "display": "6 octobre 1789"
+          }
         }
       }
     },
     "1790-02-26-departements": {
-      "date": { "display": "Janvier – mars 1790" },
+      "date": {
+        "display": "Janvier – mars 1790"
+      },
       "title": "Création des 83 départements",
       "locationLabel": "Salle du Manège & France provinciale",
       "summary": "L'Assemblée constituante abolit les provinces historiques de France et réorganise le royaume en 83 départements administratifs approximativement égaux.",
       "claims": {
         "claim-1790-depts": {
           "statement": "Les décrets de janvier à mars 1790 remplacèrent les anciennes provinces, parlements et circonscriptions douanières intérieures par 83 départements.",
-          "date": { "display": "15 janvier – 4 mars 1790" }
+          "date": {
+            "display": "15 janvier – 4 mars 1790"
+          }
         }
       }
     },
     "1790-07-12-clergy": {
-      "date": { "display": "12 juillet 1790" },
+      "date": {
+        "display": "12 juillet 1790"
+      },
       "title": "Constitution civile du clergé",
       "locationLabel": "Salle du Manège, Paris",
       "summary": "L'Assemblée réorganise l'Église catholique de France selon le découpage départemental, réduisant le nombre de diocèses à 83 et faisant des prêtres et évêques des fonctionnaires élus et salariés de l'État.",
       "claims": {
         "claim-1790-clergy": {
           "statement": "Adoptée le 12 juillet 1790, la Constitution civile du clergé aligna les diocèses catholiques sur les 83 départements et instaura l'élection du clergé.",
-          "date": { "display": "12 juillet 1790" }
+          "date": {
+            "display": "12 juillet 1790"
+          }
         }
       }
     },
     "1790-11-27-clergy-oath": {
-      "date": { "display": "27 novembre 1790" },
+      "date": {
+        "display": "27 novembre 1790"
+      },
       "title": "Le décret sur le serment du clergé",
       "locationLabel": "Salle du Manège, Paris",
       "summary": "Exaspérée par la résistance cléricale, l'Assemblée impose à tous les prêtres salariés de prêter serment de fidélité à la Constitution, divisant la France entre clergé « constitutionnel » et clergé « réfractaire ».",
       "claims": {
         "claim-1790-oath": {
           "statement": "Le 27 novembre 1790, l'Assemblée constituante décréta que le clergé salarié par l'État devait prêter un serment civique sous peine de perdre ses fonctions ; Louis XVI le sanctionna à contrecœur le 26 décembre.",
-          "date": { "display": "27 novembre 1790" }
+          "date": {
+            "display": "27 novembre 1790"
+          }
         }
       }
     },
     "1790-07-14-federation": {
-      "date": { "display": "14 juillet 1790" },
+      "date": {
+        "display": "14 juillet 1790"
+      },
       "title": "Fête de la Fédération",
       "locationLabel": "Champ-de-Mars, Paris",
       "summary": "Pour le premier anniversaire de la prise de la Bastille, des délégués de la Garde nationale venus de toute la France se rassemblent au Champ-de-Mars tandis que Lafayette et Louis XVI prêtent serment de fidélité à la nation et à la loi.",
       "claims": {
         "claim-1790-federation": {
           "statement": "Des fédérés de la Garde nationale issus des 83 départements se rassemblèrent au Champ-de-Mars le 14 juillet 1790 pour une cérémonie de serment civique.",
-          "date": { "display": "14 juillet 1790" }
+          "date": {
+            "display": "14 juillet 1790"
+          }
         }
       }
     },
     "1790-08-31-nancy": {
-      "date": { "display": "31 août 1790" },
+      "date": {
+        "display": "31 août 1790"
+      },
       "title": "L'affaire de Nancy",
       "locationLabel": "Nancy",
       "summary": "Une mutinerie de régiments de garnison impayés à Nancy est violemment réprimée par le commandant royaliste Bouillé avec l'aval de l'Assemblée, brisant le consensus révolutionnaire sur la discipline militaire.",
       "claims": {
         "claim-1790-nancy": {
           "statement": "Le 31 août 1790, les forces du général Bouillé écrasèrent la mutinerie de la garnison de Nancy dans de sanglants combats de rue, suivis de sévères conseils de guerre.",
-          "date": { "display": "31 août 1790" },
+          "date": {
+            "display": "31 août 1790"
+          },
           "uncertaintyNote": "La répression du 31 août 1790 et les conseils de guerre ultérieurs sont attestés ; le bilan exact des combats de rue varie selon les récits contemporains."
         }
       }
     },
     "1791-06-20-varennes": {
-      "date": { "display": "20–25 juin 1791" },
+      "date": {
+        "display": "20–25 juin 1791"
+      },
       "title": "La fuite à Varennes",
       "locationLabel": "Tuileries → Varennes-en-Argonne",
       "summary": "Louis XVI et la famille royale fuient Paris déguisés vers la frontière de l'Est, mais sont reconnus par le maître de poste Drouet et arrêtés à Varennes.",
       "claims": {
         "claim-1791-varennes": {
           "statement": "La famille royale s'échappa des Tuileries dans la nuit du 20 au 21 juin 1791, fut arrêtée à Varennes-en-Argonne les 21–22 juin et ramenée sous escorte à Paris le 25 juin.",
-          "date": { "display": "20–25 juin 1791" }
+          "date": {
+            "display": "20–25 juin 1791"
+          }
         }
       }
     },
     "1791-07-17-champ-de-mars": {
-      "date": { "display": "17 juillet 1791" },
+      "date": {
+        "display": "17 juillet 1791"
+      },
       "title": "Fusillade du Champ-de-Mars",
       "locationLabel": "Champ-de-Mars, Paris",
       "summary": "La foule venue signer une pétition soutenue par les Cordeliers demandant le remplacement de Louis XVI essuie les tirs de la Garde nationale de Bailly et Lafayette sous le régime de la loi martiale, consommant la rupture entre modérés et radicaux.",
       "claims": {
         "claim-1791-champ-de-mars": {
           "statement": "Sous la loi martiale proclamée par le maire Bailly le 17 juillet 1791, la Garde nationale ouvrit le feu sur les pétitionnaires au Champ-de-Mars, faisant des dizaines de morts.",
-          "date": { "display": "17 juillet 1791" },
+          "date": {
+            "display": "17 juillet 1791"
+          },
           "uncertaintyNote": "La fusillade sous loi martiale est attestée ; les estimations contemporaines du bilan oscillent entre environ 12 et 50 morts."
         }
       }
     },
     "1791-09-03-constitution": {
-      "date": { "display": "3 septembre – 1er octobre 1791" },
+      "date": {
+        "display": "3 septembre – 1er octobre 1791"
+      },
       "title": "Constitution de 1791 & Assemblée législative",
       "locationLabel": "Salle du Manège, Paris",
       "summary": "La première constitution écrite de la France établit une monarchie constitutionnelle limitée ; l'Assemblée constituante se dissout et l'Assemblée législative nouvellement élue se réunit le 1er octobre.",
       "claims": {
         "claim-1791-constitution": {
           "statement": "Adoptée le 3 septembre 1791 et acceptée par Louis XVI les 13–14 septembre, la Constitution créa une Assemblée législative monocamérale élue par les citoyens « actifs » acquittant un cens.",
-          "date": { "display": "Septembre–octobre 1791" }
+          "date": {
+            "display": "Septembre–octobre 1791"
+          }
         }
       }
     },
     "1791-09-14-avignon": {
-      "date": { "display": "14 septembre 1791" },
+      "date": {
+        "display": "14 septembre 1791"
+      },
       "title": "Réunion d'Avignon à la France",
       "locationLabel": "Avignon",
       "summary": "À la suite de troubles révolutionnaires locaux et d'un plébiscite contesté, l'Assemblée nationale annexe l'ancienne enclave pontificale d'Avignon et le Comtat Venaissin.",
       "claims": {
         "claim-1791-avignon": {
           "statement": "Le 14 septembre 1791, l'Assemblée nationale constituante décréta l'incorporation d'Avignon et du Comtat Venaissin à la France au nom du consentement populaire.",
-          "date": { "display": "14 septembre 1791" },
+          "date": {
+            "display": "14 septembre 1791"
+          },
           "uncertaintyNote": "Le décret d'annexion du 14 septembre 1791 est attesté ; le déroulement et la légitimité des scrutins locaux préalables à Avignon et dans le Comtat Venaissin furent contestés."
         }
       }
     },
     "1792-04-20-war": {
-      "date": { "display": "20 avril 1792" },
+      "date": {
+        "display": "20 avril 1792"
+      },
       "title": "Déclaration de guerre à l'Autriche",
       "locationLabel": "Salle du Manège & Club des Jacobins",
       "summary": "Malgré les avertissements de Robespierre selon lesquels la guerre mettrait la liberté en péril, les brissotins et le ministère de Louis XVI obtiennent un vote quasi unanime de l'Assemblée législative en faveur de la guerre contre l'Autriche.",
       "claims": {
         "claim-1792-war-vote": {
           "statement": "Le 20 avril 1792, Louis XVI proposa et l'Assemblée législative vota presque à l'unanimité la déclaration de guerre au roi de Bohême et de Hongrie (Autriche).",
-          "date": { "display": "20 avril 1792" }
+          "date": {
+            "display": "20 avril 1792"
+          }
         }
       }
     },
     "1792-07-25-brunswick": {
-      "date": { "display": "25 juillet – début août 1792" },
+      "date": {
+        "display": "25 juillet – début août 1792"
+      },
       "title": "Manifeste de Brunswick & mobilisation des fédérés",
       "locationLabel": "Paris & Marseille",
       "summary": "Publié à Coblence le 25 juillet et diffusé à Paris début août, l'ultimatum allié menaçant Paris d'une « vengeance exemplaire » produit l'effet inverse, unissant les sections parisiennes et les fédérés marseillais dans la préparation de l'insurrection.",
       "claims": {
         "claim-1792-brunswick": {
           "statement": "Publié le 25 juillet 1792 et connu à Paris début août, le manifeste de Brunswick convainquit les militants que Louis XVI était de connivence avec les armées d'invasion.",
-          "date": { "display": "25 juillet – début août 1792" }
+          "date": {
+            "display": "25 juillet – début août 1792"
+          }
         }
       }
     },
     "1792-08-10-insurrection": {
-      "date": { "display": "10 août 1792" },
+      "date": {
+        "display": "10 août 1792"
+      },
       "title": "Prise des Tuileries & chute de la monarchie",
       "locationLabel": "Tuileries, Salle du Manège & Hôtel de Ville",
       "summary": "Les sections parisiennes et les fédérés de province prennent d'assaut le palais des Tuileries sous l'impulsion d'une nouvelle Commune insurrectionnelle ; l'Assemblée législative suspend Louis XVI et convoque une Convention nationale.",
       "claims": {
         "claim-1792-aug10": {
           "statement": "Le 10 août 1792, des Parisiens armés et des fédérés prirent d'assaut les Tuileries, tuant environ 600 gardes suisses ; Louis XVI se réfugia à l'Assemblée et fut suspendu.",
-          "date": { "display": "10 août 1792" },
+          "date": {
+            "display": "10 août 1792"
+          },
           "uncertaintyNote": "La prise des Tuileries et la suspension du Roi sont attestées ; les bilans exacts (souvent estimés à environ 600 gardes suisses et 300–400 insurgés) varient selon les sources contemporaines."
         }
       }
     },
     "1792-09-02-september": {
-      "date": { "display": "2–6 septembre 1792" },
+      "date": {
+        "display": "2–6 septembre 1792"
+      },
       "title": "Les massacres de Septembre",
       "locationLabel": "Prison de l'Abbaye & prisons de Paris",
       "summary": "Alors que les troupes prussiennes s'emparent de Verdun, la panique face à de prétendus complots dans les prisons pousse des foules armées à improviser des tribunaux sommaires dans neuf prisons parisiennes, tuant entre 1 100 et 1 400 détenus selon les estimations.",
       "claims": {
         "claim-1792-september": {
           "statement": "Entre le 2 et le 6 septembre 1792, des tribunaux sommaires dans les prisons de Paris exécutèrent entre 1 090 et 1 395 détenus selon les estimations ; le degré de responsabilité de Danton et de Marat demeure débattu.",
-          "date": { "display": "2–6 septembre 1792" },
+          "date": {
+            "display": "2–6 septembre 1792"
+          },
           "uncertaintyNote": "Les lieux et les dates sont attestés ; le nombre total de victimes et la responsabilité ministérielle sont estimatifs ou disputés."
         }
       }
     },
     "1792-09-20-valmy": {
-      "date": { "display": "20 septembre 1792" },
+      "date": {
+        "display": "20 septembre 1792"
+      },
       "title": "Bataille de Valmy",
       "locationLabel": "Valmy (Champagne)",
       "summary": "L'artillerie française et les soldats-citoyens commandés par Kellermann et Dumouriez arrêtent l'avance prussienne à Valmy, sauvant Paris et renversant le cours de la campagne de 1792.",
       "claims": {
         "claim-1792-valmy": {
           "statement": "Le 20 septembre 1792, les forces françaises tinrent bon sous une intense canonnade à Valmy, contraignant le duc de Brunswick à battre en retraite.",
-          "date": { "display": "20 septembre 1792" }
+          "date": {
+            "display": "20 septembre 1792"
+          }
         }
       }
     },
     "1792-09-21-republic": {
-      "date": { "display": "21–22 septembre 1792" },
+      "date": {
+        "display": "21–22 septembre 1792"
+      },
       "title": "Proclamation de la République française",
       "locationLabel": "Salle du Manège (Convention nationale)",
       "summary": "La Convention nationale nouvellement réunie abolit à l'unanimité la monarchie en France et ordonne que les actes publics soient datés de l'An I de la République française.",
       "claims": {
         "claim-1792-republic": {
           "statement": "Le 21 septembre 1792, la Convention nationale décréta l'abolition de la royauté et, le 22 septembre, ordonna de dater tous les actes publics de l'An I de la République.",
-          "date": { "display": "21–22 septembre 1792" }
+          "date": {
+            "display": "21–22 septembre 1792"
+          }
         }
       }
     }
@@ -344,10 +456,14 @@
   "figures": {
     "camille-desmoulins": {
       "name": "Camille Desmoulins",
-      "dates": { "display": "1760–1794" },
+      "dates": {
+        "display": "1760–1794"
+      },
       "role": "Journaliste & orateur révolutionnaire",
       "faction1789": "Patriote / Publiciste radical",
-      "image": { "caption": "Portrait de Camille Desmoulins (Musée Carnavalet / Wikimedia Commons)." },
+      "image": {
+        "caption": "Portrait de Camille Desmoulins (Musée Carnavalet / Wikimedia Commons)."
+      },
       "bio": "Avocat brillant et écrivain à la plume mordante, il contribua à déclencher le soulèvement de juillet 1789 au Palais-Royal et devint l'un des journalistes les plus influents de la Révolution.",
       "turningPoint1789": "Habituellement affligé d'un bégaiement, Desmoulins parla avec une clarté fulgurante le 12 juillet devant le Café de Foy, transformant la panique suscitée par le renvoi de Necker en un appel général aux armes.",
       "ideas": "Liberté radicale de la presse, vigilance populaire contre les complots royalistes, sympathies républicaines précoces.",
@@ -356,44 +472,60 @@
       "presences": [
         {
           "locationId": "palais-royal",
-          "date": { "display": "12 juillet, ~15 h 30" },
+          "date": {
+            "display": "12 juillet, ~15 h 30"
+          },
           "roleAtLocation": "Lança l'appel aux armes du 12 juillet devant le Café de Foy.",
           "uncertaintyNote": "Corroboré par des témoins et des lettres ; l'heure exacte (~15 h 30) est approximative."
         },
         {
           "locationId": "tuileries",
-          "date": { "display": "12 juillet, soir" },
+          "date": {
+            "display": "12 juillet, soir"
+          },
           "roleAtLocation": "Relata la charge de cavalerie du 12 juillet comme la preuve d'un complot royaliste."
         },
         {
           "locationId": "bastille",
-          "date": { "display": "Juillet 1789" },
+          "date": {
+            "display": "Juillet 1789"
+          },
           "roleAtLocation": "Célébra la chute de la forteresse et interrogea des participants dans La France libre."
         },
         {
           "locationId": "pont-neuf",
-          "date": { "display": "Été–automne 1789" },
+          "date": {
+            "display": "Été–automne 1789"
+          },
           "roleAtLocation": "Ses pamphlets étaient criés sur le pont quelques heures après leur impression."
         },
         {
           "locationId": "place-louis-xv",
-          "date": { "display": "12 juillet 1789" },
+          "date": {
+            "display": "12 juillet 1789"
+          },
           "roleAtLocation": "Invoqua l'affrontement survenu ici pour appeler les Parisiens aux armes le 12 juillet."
         }
       ],
       "claims": {
         "claim-desmoulins-france-libre": {
           "statement": "Publia La France libre en juillet 1789, défendant une liberté de la presse radicale et des idées républicaines précoces.",
-          "date": { "display": "Juillet 1789" }
+          "date": {
+            "display": "Juillet 1789"
+          }
         }
       }
     },
     "marquis-de-lafayette": {
       "name": "Marquis de Lafayette",
-      "dates": { "display": "1757–1834" },
+      "dates": {
+        "display": "1757–1834"
+      },
       "role": "Commandant de la Garde nationale",
       "faction1789": "Monarchiste constitutionnel",
-      "image": { "caption": "Portrait de Gilbert du Motier, marquis de Lafayette (années 1790)." },
+      "image": {
+        "caption": "Portrait de Gilbert du Motier, marquis de Lafayette (années 1790)."
+      },
       "bio": "Héros de la guerre d'indépendance américaine qui œuvra pour une monarchie constitutionnelle en France, cherchant à concilier l'ordre à Paris et les réformes révolutionnaires.",
       "turningPoint1789": "Nommé commandant de la Garde nationale parisienne le 15 juillet ; associa le blanc royal au rouge et au bleu de Paris pour populariser la cocarde tricolore.",
       "ideas": "Liberté constitutionnelle, séparation des pouvoirs, milice citoyenne soumise à l'autorité de la loi.",
@@ -402,39 +534,53 @@
       "presences": [
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "15 juillet 1789" },
+          "date": {
+            "display": "15 juillet 1789"
+          },
           "roleAtLocation": "Nommé commandant de la Garde nationale parisienne ici le 15 juillet."
         },
         {
           "locationId": "versailles",
-          "date": { "display": "5–6 octobre 1789" },
+          "date": {
+            "display": "5–6 octobre 1789"
+          },
           "roleAtLocation": "Arriva avec environ 15 000 gardes nationaux dans la nuit du 5 octobre.",
           "uncertaintyNote": "La présence est attestée ; l'effectif de la Garde (~15 000 hommes) est une estimation."
         },
         {
           "locationId": "tuileries",
-          "date": { "display": "À partir du 6 octobre 1789" },
+          "date": {
+            "display": "À partir du 6 octobre 1789"
+          },
           "roleAtLocation": "Commanda la Garde nationale chargée de protéger — et de surveiller — la famille royale."
         },
         {
           "locationId": "bastille",
-          "date": { "display": "Juillet 1789" },
+          "date": {
+            "display": "Juillet 1789"
+          },
           "roleAtLocation": "Envoya une clé de la Bastille à George Washington comme symbole de liberté."
         }
       ],
       "claims": {
         "claim-lafayette-guard": {
           "statement": "Nommé commandant de la Garde nationale parisienne le 15 juillet 1789.",
-          "date": { "display": "15 juillet 1789" }
+          "date": {
+            "display": "15 juillet 1789"
+          }
         }
       }
     },
     "maximilien-robespierre": {
       "name": "Maximilien Robespierre",
-      "dates": { "display": "1758–1794" },
+      "dates": {
+        "display": "1758–1794"
+      },
       "role": "Député du Tiers État (Artois)",
       "faction1789": "Constitutionnel égalitaire",
-      "image": { "caption": "Portrait de Maximilien Robespierre, vers 1790 (Musée Carnavalet)." },
+      "image": {
+        "caption": "Portrait de Maximilien Robespierre, vers 1790 (Musée Carnavalet)."
+      },
       "bio": "En 1789, Robespierre était un avocat de province originaire d'Arras, plaidant avec ténacité à Versailles pour le suffrage universel masculin et la liberté de la presse.",
       "turningPoint1789": "Souvent raillé par les députés nobles pour sa raideur, il refusa tout compromis sur le droit de vote des pauvres lors des débats d'août à octobre.",
       "ideas": "Souveraineté populaire, opposition au suffrage censitaire, défense des pauvres.",
@@ -443,23 +589,31 @@
       "presences": [
         {
           "locationId": "versailles",
-          "date": { "display": "Mai–octobre 1789" },
+          "date": {
+            "display": "Mai–octobre 1789"
+          },
           "roleAtLocation": "Intervint sans relâche à l'Assemblée en faveur du suffrage universel."
         }
       ],
       "claims": {
         "claim-robespierre-suffrage": {
           "statement": "S'opposa au cens électoral à l'Assemblée nationale en 1789.",
-          "date": { "display": "Août–octobre 1789" }
+          "date": {
+            "display": "Août–octobre 1789"
+          }
         }
       }
     },
     "georges-danton": {
       "name": "Georges Danton",
-      "dates": { "display": "1759–1794" },
+      "dates": {
+        "display": "1759–1794"
+      },
       "role": "Président du district des Cordeliers",
       "faction1789": "Démocrate de district parisien",
-      "image": { "caption": "Portrait de Georges Danton, anonyme du XVIIIe siècle (Musée Carnavalet)." },
+      "image": {
+        "caption": "Portrait de Georges Danton, anonyme du XVIIIe siècle (Musée Carnavalet)."
+      },
       "bio": "Avocat énergique de la rive gauche qui fit de son district parisien un modèle de démocratie directe de quartier en 1789.",
       "turningPoint1789": "Utilisa le district des Cordeliers pour contester la Commune modérée de l'Hôtel de Ville et protéger des journalistes radicaux comme Marat.",
       "ideas": "Autonomie des districts, mobilisation populaire, défense pragmatique de la Révolution.",
@@ -468,33 +622,45 @@
       "presences": [
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "Été–automne 1789" },
+          "date": {
+            "display": "Été–automne 1789"
+          },
           "roleAtLocation": "Représenta le district des Cordeliers dans les débats municipaux."
         },
         {
           "locationId": "palais-royal",
-          "date": { "display": "Juillet 1789" },
+          "date": {
+            "display": "Juillet 1789"
+          },
           "roleAtLocation": "Orateur fréquent et allié des militants du district du Palais-Royal."
         },
         {
           "locationId": "pont-neuf",
-          "date": { "display": "1789" },
+          "date": {
+            "display": "1789"
+          },
           "roleAtLocation": "Le traversait quotidiennement entre le district des Cordeliers et l'Hôtel de Ville."
         }
       ],
       "claims": {
         "claim-danton-cordeliers": {
           "statement": "Présida le district des Cordeliers et défendit l'autonomie des quartiers en 1789.",
-          "date": { "display": "1789" }
+          "date": {
+            "display": "1789"
+          }
         }
       }
     },
     "jean-paul-marat": {
       "name": "Jean-Paul Marat",
-      "dates": { "display": "1743–1793" },
+      "dates": {
+        "display": "1743–1793"
+      },
       "role": "Médecin & journaliste radical",
       "faction1789": "Radical indépendant",
-      "image": { "caption": "Portrait de Jean-Paul Marat par Joseph Boze, 1793 (Musée Carnavalet)." },
+      "image": {
+        "caption": "Portrait de Jean-Paul Marat par Joseph Boze, 1793 (Musée Carnavalet)."
+      },
       "bio": "Savant et médecin devenu un implacable scrutateur de la Révolution. En septembre 1789, il fonda L'Ami du peuple pour dénoncer les menées contre-révolutionnaires.",
       "turningPoint1789": "Accusa Lafayette et Bailly de trahir le peuple ; déjà contraint à la clandestinité par des mandats municipaux fin 1789.",
       "ideas": "Méfiance implacable envers les élites, action populaire directe, défense du peuple urbain.",
@@ -503,28 +669,38 @@
       "presences": [
         {
           "locationId": "pont-neuf",
-          "date": { "display": "Septembre–octobre 1789" },
+          "date": {
+            "display": "Septembre–octobre 1789"
+          },
           "roleAtLocation": "Vivait et imprimait à proximité sur la rive gauche ; L'Ami du peuple y circulait."
         },
         {
           "locationId": "les-halles",
-          "date": { "display": "Début octobre 1789" },
+          "date": {
+            "display": "Début octobre 1789"
+          },
           "roleAtLocation": "Dénonça les accapareurs de blé dans L'Ami du peuple quelques jours avant la marche."
         }
       ],
       "claims": {
         "claim-marat-paper": {
           "statement": "Fonda L'Ami du peuple en septembre 1789 et fut visé par des mandats d'arrêt municipaux fin 1789.",
-          "date": { "display": "Septembre–octobre 1789" }
+          "date": {
+            "display": "Septembre–octobre 1789"
+          }
         }
       }
     },
     "olympe-de-gouges": {
       "name": "Olympe de Gouges",
-      "dates": { "display": "1748–1793" },
+      "dates": {
+        "display": "1748–1793"
+      },
       "role": "Dramaturge & pamphlétaire politique",
       "faction1789": "Abolitionniste et féministe réformiste",
-      "image": { "caption": "Portrait au pastel d'Olympe de Gouges par Alexander Kucharsky, vers 1790." },
+      "image": {
+        "caption": "Portrait au pastel d'Olympe de Gouges par Alexander Kucharsky, vers 1790."
+      },
       "bio": "Déjà connue comme dramaturge et abolitionniste engagée en 1789, elle publia des brochures réclamant l'égalité civique et des réformes sociales dès la réunion des États généraux.",
       "turningPoint1789": "Alors que les députés débattaient des « Droits de l'homme », elle plaida pour des ateliers publics pour les chômeurs, des maternités et la fin de l'esclavage colonial.",
       "ideas": "Droits humains universels, abolition de l'esclavage, égalité civique et juridique des femmes.",
@@ -533,23 +709,31 @@
       "presences": [
         {
           "locationId": "palais-royal",
-          "date": { "display": "1789" },
+          "date": {
+            "display": "1789"
+          },
           "roleAtLocation": "Diffusa des brochures réformistes et abolitionnistes dans les salons et librairies des alentours."
         }
       ],
       "claims": {
         "claim-gouges-pamphlets": {
           "statement": "Publia les Remarques patriotiques en 1789, plaidant pour l'assistance sociale et l'égalité civique.",
-          "date": { "display": "1789" }
+          "date": {
+            "display": "1789"
+          }
         }
       }
     },
     "abbe-sieyes": {
       "name": "Abbé Emmanuel-Joseph Sieyès",
-      "dates": { "display": "1748–1836" },
+      "dates": {
+        "display": "1748–1836"
+      },
       "role": "Théoricien constitutionnel & député",
       "faction1789": "Théoricien de la souveraineté nationale",
-      "image": { "caption": "Portrait d'Emmanuel-Joseph Sieyès par Jacques-Louis David (1817)." },
+      "image": {
+        "caption": "Portrait d'Emmanuel-Joseph Sieyès par Jacques-Louis David (1817)."
+      },
       "bio": "Son pamphlet de janvier 1789 « Qu'est-ce que le Tiers-État ? » formula la rupture idéologique avec l'Ancien Régime et orienta la création de l'Assemblée nationale.",
       "turningPoint1789": "Proposa le titre d'« Assemblée nationale » le 17 juin, transformant un blocage sur le vote fiscal en une révolution constitutionnelle.",
       "ideas": "La nation comme source unique de légitimité, gouvernement représentatif, abolition des privilèges nobiliaires.",
@@ -558,28 +742,38 @@
       "presences": [
         {
           "locationId": "versailles",
-          "date": { "display": "Mai–octobre 1789" },
+          "date": {
+            "display": "Mai–octobre 1789"
+          },
           "roleAtLocation": "Rédigea les actes transformant le Tiers État en Assemblée nationale."
         },
         {
           "locationId": "palais-royal",
-          "date": { "display": "Printemps–été 1789" },
+          "date": {
+            "display": "Printemps–été 1789"
+          },
           "roleAtLocation": "Son pamphlet Qu'est-ce que le Tiers-État ? fut ardemment débattu et vendu sous les arcades."
         }
       ],
       "claims": {
         "claim-sieyes-pamphlet": {
           "statement": "Publia Qu'est-ce que le Tiers-État ? en janvier 1789 et proposa le titre d'« Assemblée nationale » en juin 1789.",
-          "date": { "display": "Janvier–juin 1789" }
+          "date": {
+            "display": "Janvier–juin 1789"
+          }
         }
       }
     },
     "louis-xvi": {
       "name": "Roi Louis XVI",
-      "dates": { "display": "1754–1793" },
+      "dates": {
+        "display": "1754–1793"
+      },
       "role": "Roi de France",
       "faction1789": "Monarchie absolue en crise",
-      "image": { "caption": "Portrait de Louis XVI, d'après Joseph-Siffred Duplessis." },
+      "image": {
+        "caption": "Portrait de Louis XVI, d'après Joseph-Siffred Duplessis."
+      },
       "bio": "Pris entre la résistance aristocratique aux réformes fiscales et la poussée des revendications populaires, Louis XVI perdit l'initiative au cours de l'été et de l'automne 1789.",
       "turningPoint1789": "Écrivit le célèbre mot « Rien » (à propos de sa chasse) dans son journal le 14 juillet, avant d'être réveillé dans la nuit pour apprendre la prise de la Bastille.",
       "ideas": "Monarchie paternaliste, réticence à céder le pouvoir exécutif et le droit de veto.",
@@ -588,33 +782,45 @@
       "presences": [
         {
           "locationId": "versailles",
-          "date": { "display": "Jusqu'au 6 octobre 1789" },
+          "date": {
+            "display": "Jusqu'au 6 octobre 1789"
+          },
           "roleAtLocation": "Tint sa cour ici jusqu'à son transfert forcé à Paris le 6 octobre."
         },
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "17 juillet 1789" },
+          "date": {
+            "display": "17 juillet 1789"
+          },
           "roleAtLocation": "Parut au balcon le 17 juillet en arborant la cocarde tricolore."
         },
         {
           "locationId": "tuileries",
-          "date": { "display": "À partir du 6 octobre 1789" },
+          "date": {
+            "display": "À partir du 6 octobre 1789"
+          },
           "roleAtLocation": "Installé ici sous surveillance le 6 octobre 1789."
         }
       ],
       "claims": {
         "claim-louis-rien": {
           "statement": "Écrivit « Rien » (à propos de sa chasse) dans son journal le 14 juillet 1789.",
-          "date": { "display": "14 juillet 1789" }
+          "date": {
+            "display": "14 juillet 1789"
+          }
         }
       }
     },
     "jacques-necker": {
       "name": "Jacques Necker",
-      "dates": { "display": "1732–1804" },
+      "dates": {
+        "display": "1732–1804"
+      },
       "role": "Directeur général des Finances",
       "faction1789": "Ministre royal réformateur",
-      "image": { "caption": "Portrait de Jacques Necker par Joseph-Siffred Duplessis (Château de Versailles)." },
+      "image": {
+        "caption": "Portrait de Jacques Necker par Joseph-Siffred Duplessis (Château de Versailles)."
+      },
       "bio": "Banquier protestant genevois extrêmement populaire auprès des Parisiens pour avoir soutenu le doublement du Tiers État et promis de résorber la dette de la France.",
       "turningPoint1789": "Son renvoi secret le 11 juillet — puis son rappel triomphal le 16 juillet — encadrèrent toute l'insurrection de la Bastille.",
       "ideas": "Transparence fiscale, monarchie constitutionnelle, stabilisation des importations de grains.",
@@ -623,28 +829,38 @@
       "presences": [
         {
           "locationId": "versailles",
-          "date": { "display": "Mai–11 juillet 1789" },
+          "date": {
+            "display": "Mai–11 juillet 1789"
+          },
           "roleAtLocation": "Renvoyé ici le 11 juillet et rappelé après la prise de la Bastille."
         },
         {
           "locationId": "palais-royal",
-          "date": { "display": "12 juillet 1789" },
+          "date": {
+            "display": "12 juillet 1789"
+          },
           "roleAtLocation": "Son buste fut porté en cortège depuis le Palais-Royal à travers Paris après son renvoi du 11 juillet."
         }
       ],
       "claims": {
         "claim-necker-dismissal": {
           "statement": "Renvoyé par Louis XVI le 11 juillet 1789 et rappelé le 16 juillet 1789.",
-          "date": { "display": "11–16 juillet 1789" }
+          "date": {
+            "display": "11–16 juillet 1789"
+          }
         }
       }
     },
     "jean-sylvain-bailly": {
       "name": "Jean-Sylvain Bailly",
-      "dates": { "display": "1736–1793" },
+      "dates": {
+        "display": "1736–1793"
+      },
       "role": "Président de l'Assemblée & premier maire de Paris",
       "faction1789": "Constitutionnel modéré",
-      "image": { "caption": "Portrait de Jean-Sylvain Bailly par Jean-Laurent Mosnier (Musée Carnavalet)." },
+      "image": {
+        "caption": "Portrait de Jean-Sylvain Bailly par Jean-Laurent Mosnier (Musée Carnavalet)."
+      },
       "bio": "Astronome renommé qui devint la voix calme et résolue du Tiers État lors du Serment du Jeu de paume et fut élu premier maire de Paris le 15 juillet.",
       "turningPoint1789": "Remit la cocarde tricolore à Louis XVI le 17 juillet, déclarant que le peuple avait reconquis son Roi.",
       "ideas": "Primauté du droit, autonomie municipale, monarchie constitutionnelle.",
@@ -653,33 +869,45 @@
       "presences": [
         {
           "locationId": "versailles",
-          "date": { "display": "20 juin 1789" },
+          "date": {
+            "display": "20 juin 1789"
+          },
           "roleAtLocation": "Présida le Serment du Jeu de paume le 20 juin."
         },
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "15 juillet 1789" },
+          "date": {
+            "display": "15 juillet 1789"
+          },
           "roleAtLocation": "Proclamé premier maire de Paris ici le 15 juillet."
         },
         {
           "locationId": "tuileries",
-          "date": { "display": "6 octobre 1789" },
+          "date": {
+            "display": "6 octobre 1789"
+          },
           "roleAtLocation": "Accueillit le Roi de retour à Paris en tant que maire le 6 octobre."
         }
       ],
       "claims": {
         "claim-bailly-mayor": {
           "statement": "Présida le Serment du Jeu de paume (20 juin) et devint premier maire de Paris (15 juillet).",
-          "date": { "display": "Juin–juillet 1789" }
+          "date": {
+            "display": "Juin–juillet 1789"
+          }
         }
       }
     },
     "marquis-de-launay": {
       "name": "Bernard-René Jourdan de Launay",
-      "dates": { "display": "1740–1789" },
+      "dates": {
+        "display": "1740–1789"
+      },
       "role": "Gouverneur de la Bastille",
       "faction1789": "Commandant de forteresse royale",
-      "image": { "caption": "Portrait présumé du marquis de Launay (attribution traditionnelle, Wikimedia Commons)." },
+      "image": {
+        "caption": "Portrait présumé du marquis de Launay (attribution traditionnelle, Wikimedia Commons)."
+      },
       "bio": "Né à l'intérieur même de la Bastille alors que son père en était gouverneur, de Launay commandait sa modeste garnison en juillet 1789.",
       "turningPoint1789": "Pris entre des ordres contradictoires de Versailles et une foule assiégeante de plusieurs milliers de personnes, il capitula vers 17 heures le 14 juillet et fut tué devant l'Hôtel de Ville.",
       "ideas": "Devoir militaire de tenir une forteresse royale sans instructions claires pour tirer ou céder.",
@@ -688,7 +916,9 @@
       "presences": [
         {
           "locationId": "bastille",
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "roleAtLocation": "Gouverneur de la Bastille ; capitula vers 17 heures et fut tué sur le chemin de l'Hôtel de Ville.",
           "uncertaintyNote": "La capitulation est attestée ; l'heure exacte de la reddition (~17 h) est approximative."
         }
@@ -696,26 +926,36 @@
       "claims": {
         "claim-launay-death": {
           "statement": "Rendit la Bastille et fut tué par la foule devant l'Hôtel de Ville le 14 juillet 1789.",
-          "date": { "display": "14 juillet 1789" }
+          "date": {
+            "display": "14 juillet 1789"
+          }
         },
         "claim-launay-first-shot": {
           "statement": "Responsabilité du premier tir meurtrier dans la cour extérieure de la Bastille.",
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "uncertaintyNote": "Défenseurs et assiégeants livrèrent des témoignages contradictoires sur l'auteur du premier coup de feu."
         },
         "claim-launay-portrait": {
           "statement": "Identification traditionnelle du portrait comme étant celui de Bernard-René Jourdan de Launay.",
-          "date": { "display": "Fin XVIIIe siècle (incertain)" },
+          "date": {
+            "display": "Fin XVIIIe siècle (incertain)"
+          },
           "uncertaintyNote": "Catalogué comme « Portrait présumé » ; l'identité du modèle n'est pas prouvée de manière concluante."
         }
       }
     },
     "jacques-de-flesselles": {
       "name": "Jacques de Flesselles",
-      "dates": { "display": "1730–1789" },
+      "dates": {
+        "display": "1730–1789"
+      },
       "role": "Prévôt des marchands de Paris",
       "faction1789": "Officier municipal d'Ancien Régime",
-      "image": { "caption": "Portrait de Jacques de Flesselles par Donat Nonotte (Wikimedia Commons)." },
+      "image": {
+        "caption": "Portrait de Jacques de Flesselles par Donat Nonotte (Wikimedia Commons)."
+      },
       "bio": "Chef nommé par le Roi de l'ancien corps de ville parisien, chargé de maintenir l'ordre alors que les citoyens réclamaient des armes.",
       "turningPoint1789": "Accusé d'envoyer la foule sur de fausses pistes pour trouver des fusils et de rassurer secrètement le gouverneur de Launay, il fut abattu sur les marches de l'Hôtel de Ville le 14 juillet.",
       "ideas": "Administration municipale traditionnelle prise en étau entre l'autorité royale et l'insurrection.",
@@ -724,29 +964,39 @@
       "presences": [
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "roleAtLocation": "Prévôt des marchands ; accusé de trahison et tué le 14 juillet."
         },
         {
           "locationId": "invalides",
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "roleAtLocation": "Incita la foule à chercher des armes ici et dans des maisons religieuses avant l'assaut de la Bastille."
         }
       ],
       "claims": {
         "claim-flesselles-note": {
           "statement": "Lettre interceptée de Flesselles au gouverneur de Launay promettant d'« amuser les Parisiens avec des cocardes et des promesses ».",
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "uncertaintyNote": "Son meurtre est attesté ; la formulation exacte et l'authenticité du billet intercepté restent débattues car l'original n'a pas survécu."
         }
       }
     },
     "stanislas-maillard": {
       "name": "Stanislas-Marie Maillard",
-      "dates": { "display": "1763–1794" },
+      "dates": {
+        "display": "1763–1794"
+      },
       "role": "Clerc d'huissier & meneur insurrectionnel",
       "faction1789": "Militant populaire",
-      "image": { "caption": "Portrait gravé de Stanislas-Marie Maillard (Wikimedia Commons)." },
+      "image": {
+        "caption": "Portrait gravé de Stanislas-Marie Maillard (Wikimedia Commons)."
+      },
       "bio": "Jeune clerc de justice devenu l'un des meneurs populaires les plus visibles de 1789 — tant à la Bastille que lors de la marche des femmes.",
       "turningPoint1789": "Traversa une étroite planche au-dessus du fossé de la Bastille sous les tirs le 14 juillet pour recevoir la capitulation de de Launay ; le 5 octobre, battit le tambour pour mener les femmes des marchés vers Versailles.",
       "ideas": "Action populaire directe pour obtenir du pain et briser la coercition royale.",
@@ -755,43 +1005,59 @@
       "presences": [
         {
           "locationId": "invalides",
-          "date": { "display": "14 juillet 1789 (matin)" },
+          "date": {
+            "display": "14 juillet 1789 (matin)"
+          },
           "roleAtLocation": "Parmi les insurgés parisiens qui s'armèrent avant de marcher vers l'est."
         },
         {
           "locationId": "bastille",
-          "date": { "display": "14 juillet 1789 (après-midi)" },
+          "date": {
+            "display": "14 juillet 1789 (après-midi)"
+          },
           "roleAtLocation": "Traversa l'étroite planche au-dessus du fossé pour recevoir les conditions de reddition de de Launay."
         },
         {
           "locationId": "les-halles",
-          "date": { "display": "5 octobre 1789 (matin)" },
+          "date": {
+            "display": "5 octobre 1789 (matin)"
+          },
           "roleAtLocation": "Rejoignit la marche des femmes des marchés de Paris vers Versailles le 5 octobre."
         },
         {
           "locationId": "hotel-de-ville",
-          "date": { "display": "5 octobre 1789 (midi)" },
+          "date": {
+            "display": "5 octobre 1789 (midi)"
+          },
           "roleAtLocation": "Organisa le départ de la marche des femmes depuis la place de Grève le 5 octobre."
         },
         {
           "locationId": "versailles",
-          "date": { "display": "5–6 octobre 1789" },
+          "date": {
+            "display": "5–6 octobre 1789"
+          },
           "roleAtLocation": "Parla au nom des Parisiennes devant l'Assemblée nationale le 5 octobre."
         }
       ],
       "claims": {
         "claim-maillard-leadership": {
           "statement": "Servit d'intermédiaire à la Bastille (14 juillet) et mena la marche des femmes sur Versailles (5 octobre).",
-          "date": { "display": "Juillet–octobre 1789" }
+          "date": {
+            "display": "Juillet–octobre 1789"
+          }
         }
       }
     },
     "theroigne-de-mericourt": {
       "name": "Théroigne de Méricourt",
-      "dates": { "display": "1762–1817" },
+      "dates": {
+        "display": "1762–1817"
+      },
       "role": "Oratrice & militante révolutionnaire",
       "faction1789": "Patriote radicale",
-      "image": { "caption": "Portrait de Théroigne de Méricourt (Musée Carnavalet / Wikimedia Commons)." },
+      "image": {
+        "caption": "Portrait de Théroigne de Méricourt (Musée Carnavalet / Wikimedia Commons)."
+      },
       "bio": "Chanteuse et femme de lettres d'origine liégeoise installée à Paris en 1789, vêtue d'un habit d'amazone rouge, qui devint une figure emblématique des tribunes de l'Assemblée et de la rue.",
       "turningPoint1789": "Présente à Paris lors du soulèvement de la Bastille et à Versailles pendant les Journées d'octobre, exhortant soldats et députés à se ranger du côté du peuple.",
       "ideas": "Égalité civique, participation politique des femmes, défense armée de la Révolution.",
@@ -800,22 +1066,30 @@
       "presences": [
         {
           "locationId": "palais-royal",
-          "date": { "display": "Été 1789" },
+          "date": {
+            "display": "Été 1789"
+          },
           "roleAtLocation": "Suivit les débats et noua des réseaux politiques durant l'été 1789."
         },
         {
           "locationId": "bastille",
-          "date": { "display": "Juillet 1789" },
+          "date": {
+            "display": "Juillet 1789"
+          },
           "roleAtLocation": "Assista à la chute de la forteresse et la célébra en juillet 1789."
         },
         {
           "locationId": "les-halles",
-          "date": { "display": "Octobre 1789" },
+          "date": {
+            "display": "Octobre 1789"
+          },
           "roleAtLocation": "Se joignit aux militantes en octobre 1789."
         },
         {
           "locationId": "versailles",
-          "date": { "display": "Octobre 1789" },
+          "date": {
+            "display": "Octobre 1789"
+          },
           "roleAtLocation": "Suivit les débats de l'Assemblée depuis les tribunes publiques.",
           "uncertaintyNote": "Sa présence à Versailles est corroborée ; les pamphlets royalistes exagérèrent ensuite son rôle armé."
         }
@@ -823,13 +1097,17 @@
       "claims": {
         "claim-theroigne-october": {
           "statement": "Présente à Paris et à Versailles lors des soulèvements de juillet et d'octobre 1789.",
-          "date": { "display": "Juillet–octobre 1789" }
+          "date": {
+            "display": "Juillet–octobre 1789"
+          }
         }
       }
     },
     "jacques-pierre-brissot": {
       "name": "Jacques-Pierre Brissot",
-      "dates": { "display": "1754–1793" },
+      "dates": {
+        "display": "1754–1793"
+      },
       "role": "Journaliste & député girondin",
       "faction1789": "Patriote / Futur chef girondin",
       "bio": "Fondateur du Patriote français et grande voix de l'Assemblée législative qui défendit la guerre révolutionnaire contre l'Autriche en 1791–1792.",
@@ -840,20 +1118,26 @@
       "presences": [
         {
           "locationId": "salle-du-manege",
-          "date": { "display": "Octobre 1791 – septembre 1792" },
+          "date": {
+            "display": "Octobre 1791 – septembre 1792"
+          },
           "roleAtLocation": "Siégea à la Salle du Manège comme député de Paris à l'Assemblée législative (1791–1792), puis d'Eure-et-Loir à la Convention nationale (septembre 1792)."
         }
       ],
       "claims": {
         "claim-brissot-war": {
           "statement": "Mena la campagne à l'Assemblée législative en faveur de la guerre contre l'Autriche en avril 1792.",
-          "date": { "display": "20 avril 1792" }
+          "date": {
+            "display": "20 avril 1792"
+          }
         }
       }
     },
     "jean-baptiste-drouet": {
       "name": "Jean-Baptiste Drouet",
-      "dates": { "display": "1763–1824" },
+      "dates": {
+        "display": "1763–1824"
+      },
       "role": "Maître de poste de Sainte-Menehould",
       "faction1789": "Patriote provincial / Futur conventionnel",
       "bio": "Maître de poste de province qui reconnut Louis XVI déguisé sur la route de l'Est en juin 1791 et chevaucha en avant pour alerter les autorités municipales de Varennes.",
@@ -864,14 +1148,18 @@
       "presences": [
         {
           "locationId": "varennes-en-argonne",
-          "date": { "display": "21–22 juin 1791" },
+          "date": {
+            "display": "21–22 juin 1791"
+          },
           "roleAtLocation": "Intercepta la berline royale au pont et à l'auberge de Varennes."
         }
       ],
       "claims": {
         "claim-drouet-varennes": {
           "statement": "Reconnut Louis XVI le 21 juin 1791 et alerta la municipalité de Varennes pour retenir le cortège royal.",
-          "date": { "display": "21–22 juin 1791" }
+          "date": {
+            "display": "21–22 juin 1791"
+          }
         }
       }
     }
@@ -881,7 +1169,9 @@
       "name": "Palais-Royal",
       "district": "District de Saint-Roch / Palais-Royal",
       "category": "Forum politique",
-      "image": { "caption": "Galeries et cour du Palais-Royal, Paris (Wikimedia Commons)." },
+      "image": {
+        "caption": "Galeries et cour du Palais-Royal, Paris (Wikimedia Commons)."
+      },
       "atmosphere": "Des arcades bondées retentissant des cris des colporteurs de pamphlets, du tintement des tasses au Café de Foy et de harangues improvisées sur des chaises de bois.",
       "significance": "Propriété du duc d'Orléans et interdit à la police royale, ses arcades, cafés et librairies servirent de parlement à ciel ouvert officieux à Paris en 1789.",
       "events1789": [
@@ -892,7 +1182,9 @@
       "claims": {
         "claim-pr-immunity": {
           "statement": "Interdites à la police royale, les galeries et les cafés du Palais-Royal servirent de fait de sanctuaire de liberté d'expression à Paris en 1789.",
-          "date": { "display": "Printemps–automne 1789" }
+          "date": {
+            "display": "Printemps–automne 1789"
+          }
         }
       }
     },
@@ -900,7 +1192,9 @@
       "name": "Palais & jardin des Tuileries",
       "district": "District des Feuillants",
       "category": "Résidence royale & lieu d'affrontement",
-      "image": { "caption": "Gravure historique du palais et du jardin des Tuileries (Wikimedia Commons)." },
+      "image": {
+        "caption": "Gravure historique du palais et du jardin des Tuileries (Wikimedia Commons)."
+      },
       "atmosphere": "Des promenades bordées de marronniers, passées de théâtre d'une charge de cavalerie le 12 juillet 1789 à palais royal surveillé — puis champ de bataille le 10 août 1792.",
       "significance": "Résidence parisienne gardée de Louis XVI du 6 octobre 1789 jusqu'à sa prise d'assaut par les Parisiens et les fédérés le 10 août 1792.",
       "events1789": [
@@ -913,12 +1207,16 @@
       "claims": {
         "claim-tuileries-charge": {
           "statement": "La cavalerie du Royal-Allemand du prince de Lambesc chargea des manifestants dans le jardin des Tuileries le 12 juillet 1789.",
-          "date": { "display": "12 juillet 1789" },
+          "date": {
+            "display": "12 juillet 1789"
+          },
           "uncertaintyNote": "L'entrée de la cavalerie est corroborée par des témoins ; l'intention meurtrière de Lambesc reste débattue."
         },
         "claim-tuileries-aug10": {
           "statement": "Insurgés et fédérés prirent d'assaut le palais des Tuileries le 10 août 1792, entraînant la suspension de Louis XVI.",
-          "date": { "display": "10 août 1792" }
+          "date": {
+            "display": "10 août 1792"
+          }
         }
       }
     },
@@ -926,7 +1224,9 @@
       "name": "Hôtel des Invalides",
       "district": "Gros-Caillou (Rive gauche)",
       "category": "Arsenal",
-      "image": { "caption": "L'Hôtel des Invalides et son dôme royal, Paris (Wikimedia Commons)." },
+      "image": {
+        "caption": "L'Hôtel des Invalides et son dôme royal, Paris (Wikimedia Commons)."
+      },
       "atmosphere": "Un vaste hôpital militaire de pierre sur la rive gauche occidentale, soudain envahi au matin du 14 juillet 1789 par des milliers de citoyens réclamant des armes.",
       "significance": "Hôpital des vétérans et dépôt d'armes royal sur la rive gauche dont la prise arma l'insurrection parisienne.",
       "events1789": [
@@ -936,7 +1236,9 @@
       "claims": {
         "claim-invalides-muskets": {
           "statement": "Les Parisiens saisirent environ 28 000 à 32 000 fusils et des canons dans les caves des Invalides au matin du 14 juillet 1789.",
-          "date": { "display": "14 juillet 1789 (matin)" },
+          "date": {
+            "display": "14 juillet 1789 (matin)"
+          },
           "uncertaintyNote": "Le raid est attesté ; les décomptes exacts de fusils varient selon les inventaires postérieurs."
         }
       }
@@ -945,8 +1247,12 @@
       "name": "La Bastille",
       "district": "Faubourg Saint-Antoine",
       "category": "Forteresse-prison",
-      "media3D": { "label": "Explorer la Bastille en 3D" },
-      "image": { "caption": "Prise de la Bastille, aquarelle de Jean-Pierre Houël, 1789 (BnF)." },
+      "media3D": {
+        "label": "Explorer la Bastille en 3D"
+      },
+      "image": {
+        "caption": "Prise de la Bastille, aquarelle de Jean-Pierre Houël, 1789 (BnF)."
+      },
       "atmosphere": "Épaisse fumée de poudre noire, tocsin sonnant dans tout le faubourg Saint-Antoine et tours de calcaire hautes de 24 mètres dominant les ateliers d'artisans.",
       "significance": "Symbole de l'arbitraire royal (lettres de cachet) et dépôt de poudre stratégique dominant l'est parisien.",
       "events1789": [
@@ -956,11 +1262,15 @@
       "claims": {
         "claim-bastille-garrison": {
           "statement": "Le 14 juillet 1789, la Bastille ne renfermait que 7 prisonniers, défendus par 82 soldats invalides et 32 gardes suisses, avec environ 250 barils de poudre.",
-          "date": { "display": "14 juillet 1789" }
+          "date": {
+            "display": "14 juillet 1789"
+          }
         },
         "claim-bastille-demolition": {
           "statement": "L'entrepreneur Pierre-François Palloy commença le démantèlement de la forteresse le 15 juillet 1789.",
-          "date": { "display": "15 juillet 1789" }
+          "date": {
+            "display": "15 juillet 1789"
+          }
         }
       }
     },
@@ -968,7 +1278,9 @@
       "name": "Hôtel de Ville",
       "district": "Place de Grève",
       "category": "Pouvoir municipal",
-      "image": { "caption": "La place de Grève et l'Hôtel de Ville, tableau de N.-J.-B. Raguenet, XVIIIe siècle." },
+      "image": {
+        "caption": "La place de Grève et l'Hôtel de Ville, tableau de N.-J.-B. Raguenet, XVIIIe siècle."
+      },
       "atmosphere": "Couloirs bondés éclairés aux chandelles de suif, motions criées depuis la salle des Électeurs et des milliers de personnes massées sur les pavés de la place de Grève.",
       "significance": "Siège de la Commune municipale de Paris à partir de juillet 1789 et de la Commune insurrectionnelle du 10 août 1792.",
       "events1789": [
@@ -981,7 +1293,9 @@
       "claims": {
         "claim-hdv-commune": {
           "statement": "Les élections municipales, la visite de Louis XVI le 17 juillet et le rassemblement du 5 octobre eurent lieu à l'Hôtel de Ville.",
-          "date": { "display": "Juillet–octobre 1789" }
+          "date": {
+            "display": "Juillet–octobre 1789"
+          }
         }
       }
     },
@@ -989,7 +1303,9 @@
       "name": "Pont-Neuf",
       "district": "Île de la Cité",
       "category": "Carrefour public",
-      "image": { "caption": "Le Pont-Neuf et la Samaritaine, tableau de N.-J.-B. Raguenet, 1755." },
+      "image": {
+        "caption": "Le Pont-Neuf et la Samaritaine, tableau de N.-J.-B. Raguenet, 1755."
+      },
       "atmosphere": "Un goulot d'étranglement de carrosses, de chanteurs de rue, de colporteurs de pamphlets et de foules arrêtant les cavaliers pour vérifier s'ils portaient la cocarde patriotique.",
       "significance": "Le pont le plus fréquenté de Paris, reliant la rive gauche et la rive droite — scène permanente des crieurs publics, des chansons et des affrontements politiques.",
       "events1789": [
@@ -999,7 +1315,9 @@
       "claims": {
         "claim-pontneuf-cockades": {
           "statement": "Les manifestants des 12–13 juillet obligèrent les passants du Pont-Neuf à saluer la statue d'Henri IV et à arborer des cocardes patriotiques.",
-          "date": { "display": "12–13 juillet 1789" }
+          "date": {
+            "display": "12–13 juillet 1789"
+          }
         }
       }
     },
@@ -1007,7 +1325,9 @@
       "name": "Place Louis-XV",
       "district": "Abord occidental",
       "category": "Place civique",
-      "image": { "caption": "La cavalerie du prince de Lambesc pénétrant aux Tuileries depuis la place Louis-XV, 12 juillet 1789." },
+      "image": {
+        "caption": "La cavalerie du prince de Lambesc pénétrant aux Tuileries depuis la place Louis-XV, 12 juillet 1789."
+      },
       "atmosphere": "Une vaste esplanade de gravier bordée de colonnades royales et dominée par la statue équestre de Louis XV — à l'endroit précis où les troupes royales se tenaient entre Paris et Versailles.",
       "significance": "Place monumentale entre les Tuileries et les Champs-Élysées où les troupes royales affrontèrent les foules parisiennes en juillet 1789 ; rebaptisée place de la Révolution en août 1792.",
       "events1789": [
@@ -1017,7 +1337,9 @@
       "claims": {
         "claim-placelouisxv-skirmish": {
           "statement": "Des échauffourées de cavalerie débordèrent des Tuileries sur la place Louis-XV le 12 juillet 1789.",
-          "date": { "display": "12 juillet 1789" }
+          "date": {
+            "display": "12 juillet 1789"
+          }
         }
       }
     },
@@ -1025,7 +1347,9 @@
       "name": "Les Halles",
       "district": "Saint-Eustache",
       "category": "Marchés & crise du pain",
-      "image": { "caption": "« À Versailles ! » — Les femmes des marchés quittant Paris, 5 octobre 1789 (BnF)." },
+      "image": {
+        "caption": "« À Versailles ! » — Les femmes des marchés quittant Paris, 5 octobre 1789 (BnF)."
+      },
       "atmosphere": "Des files d'attente avant l'aube devant les boulangeries, de vives disputes autour des sacs de farine et les Dames des Halles contrôlant le prix du grain.",
       "significance": "Marché central de Paris, où l'envolée du prix du pain en 1789 transforma la survie quotidienne en colère politique.",
       "events1789": [
@@ -1035,7 +1359,9 @@
       "claims": {
         "claim-leshalles-bread": {
           "statement": "Le prix du pain atteignit 14 à 15 sous pour une miche de 4 livres en 1789, déclenchant la mobilisation des femmes des marchés le 5 octobre.",
-          "date": { "display": "5 octobre 1789" }
+          "date": {
+            "display": "5 octobre 1789"
+          }
         }
       }
     },
@@ -1053,7 +1379,9 @@
       "claims": {
         "claim-champ-de-mars-events": {
           "statement": "Accueillit à la fois la Fête de la Fédération (14 juillet 1790) et la fusillade du Champ-de-Mars (17 juillet 1791).",
-          "date": { "display": "Juillet 1790 – juillet 1791" }
+          "date": {
+            "display": "Juillet 1790 – juillet 1791"
+          }
         }
       }
     },
@@ -1061,7 +1389,9 @@
       "name": "Château de Versailles",
       "district": "Cour royale (20 km au SO de Paris)",
       "category": "Siège de la monarchie & de l'Assemblée",
-      "image": { "caption": "Château de Versailles, tableau de Pierre-Denis Martin, XVIIIe siècle." },
+      "image": {
+        "caption": "Château de Versailles, tableau de Pierre-Denis Martin, XVIIIe siècle."
+      },
       "atmosphere": "Des salons royaux dorés isolés à 20 km des files d'attente du pain à Paris — jusqu'à ce que des milliers de Parisiennes trempées envahissent sa cour de marbre le 5 octobre 1789.",
       "significance": "Résidence de la cour royale et siège des États généraux puis de l'Assemblée nationale constituante jusqu'au 6 octobre 1789.",
       "events1789": [
@@ -1074,7 +1404,9 @@
       "claims": {
         "claim-versailles-seat": {
           "statement": "Versailles servit de siège à la cour royale et à l'Assemblée nationale du 5 mai au 6 octobre 1789.",
-          "date": { "display": "5 mai – 6 octobre 1789" }
+          "date": {
+            "display": "5 mai – 6 octobre 1789"
+          }
         }
       }
     },
@@ -1091,7 +1423,9 @@
       "claims": {
         "claim-jeudepaume-oath": {
           "statement": "Les députés prêtèrent le Serment du Jeu de paume à Versailles le 20 juin 1789.",
-          "date": { "display": "20 juin 1789" }
+          "date": {
+            "display": "20 juin 1789"
+          }
         }
       }
     },
@@ -1108,7 +1442,9 @@
       "claims": {
         "claim-varennes-capture": {
           "statement": "Louis XVI et la famille royale furent arrêtés à Varennes-en-Argonne dans la nuit du 21 juin 1791.",
-          "date": { "display": "21 juin 1791" }
+          "date": {
+            "display": "21 juin 1791"
+          }
         }
       }
     },
@@ -1125,7 +1461,9 @@
       "claims": {
         "claim-nancy-affair": {
           "statement": "Une mutinerie militaire à Nancy fut réprimée par la force par le général Bouillé le 31 août 1790.",
-          "date": { "display": "31 août 1790" },
+          "date": {
+            "display": "31 août 1790"
+          },
           "uncertaintyNote": "La répression du 31 août 1790 et les conseils de guerre ultérieurs sont attestés ; le bilan exact des combats de rue varie selon les récits contemporains."
         }
       }
@@ -1143,7 +1481,9 @@
       "claims": {
         "claim-lyon-dept": {
           "statement": "Lyon devint le chef-lieu administratif du nouveau département de Rhône-et-Loire au début de 1790.",
-          "date": { "display": "Début 1790" }
+          "date": {
+            "display": "Début 1790"
+          }
         }
       }
     },
@@ -1160,7 +1500,9 @@
       "claims": {
         "claim-marseille-federes": {
           "statement": "Des fédérés armés venus de Marseille marchèrent sur Paris en juillet 1792 et prirent part à l'assaut des Tuileries le 10 août.",
-          "date": { "display": "Juillet – 10 août 1792" }
+          "date": {
+            "display": "Juillet – 10 août 1792"
+          }
         }
       }
     },
@@ -1177,7 +1519,9 @@
       "claims": {
         "claim-bordeaux-girondins": {
           "statement": "Bordeaux et le département de la Gironde élurent les principaux porte-parole de l'Assemblée législative de 1791–1792.",
-          "date": { "display": "1791–1792" }
+          "date": {
+            "display": "1791–1792"
+          }
         }
       }
     },
@@ -1194,7 +1538,9 @@
       "claims": {
         "claim-nantes-clergy": {
           "statement": "L'Ouest de la France autour de la Loire-Inférieure connut un refus massif du serment à la Constitution civile du clergé de 1790.",
-          "date": { "display": "Fin 1790–1791" },
+          "date": {
+            "display": "Fin 1790–1791"
+          },
           "uncertaintyNote": "Les taux élevés de refus en Loire-Inférieure sont attestés ; les pourcentages exacts par paroisse varient légèrement selon les enquêtes départementales."
         }
       }
@@ -1212,7 +1558,9 @@
       "claims": {
         "claim-avignon-union": {
           "statement": "L'Assemblée nationale constituante décréta l'annexion d'Avignon et du Comtat Venaissin le 14 septembre 1791.",
-          "date": { "display": "14 septembre 1791" },
+          "date": {
+            "display": "14 septembre 1791"
+          },
           "uncertaintyNote": "Le décret d'annexion du 14 septembre 1791 est attesté ; le déroulement et la légitimité des scrutins locaux préalables à Avignon et dans le Comtat Venaissin furent contestés."
         }
       }
@@ -1230,7 +1578,9 @@
       "claims": {
         "claim-valmy-battle": {
           "statement": "Les troupes françaises commandées par Kellermann et Dumouriez arrêtèrent l'avance prussienne à Valmy le 20 septembre 1792.",
-          "date": { "display": "20 septembre 1792" }
+          "date": {
+            "display": "20 septembre 1792"
+          }
         }
       }
     },
@@ -1249,7 +1599,9 @@
       "claims": {
         "claim-menus-plaisirs-assembly": {
           "statement": "Les États généraux et l'Assemblée nationale constituante siégèrent dans la salle des États à l'Hôtel des Menus-Plaisirs de mai à octobre 1789.",
-          "date": { "display": "Mai–octobre 1789" }
+          "date": {
+            "display": "Mai–octobre 1789"
+          }
         }
       }
     },
@@ -1269,7 +1621,9 @@
       "claims": {
         "claim-manege-seat": {
           "statement": "Les assemblées nationales de France siégèrent dans la Salle du Manège de novembre 1789 à mai 1793.",
-          "date": { "display": "Novembre 1789 – mai 1793" }
+          "date": {
+            "display": "Novembre 1789 – mai 1793"
+          }
         }
       }
     },
@@ -1286,7 +1640,9 @@
       "claims": {
         "claim-jacobin-convent": {
           "statement": "Le Club des Jacobins siégea dans l'ancien couvent dominicain de la rue Saint-Honoré près de la place Vendôme.",
-          "date": { "display": "Octobre 1789 – novembre 1794" }
+          "date": {
+            "display": "Octobre 1789 – novembre 1794"
+          }
         }
       }
     },
@@ -1304,7 +1660,9 @@
       "claims": {
         "claim-cordeliers-convent": {
           "statement": "Le district des Cordeliers (1789–1790) puis le Club des Cordeliers (à partir de 1790) se réunirent tous deux au couvent des Cordeliers sur la rive gauche.",
-          "date": { "display": "1789–1794" }
+          "date": {
+            "display": "1789–1794"
+          }
         }
       }
     },
@@ -1321,7 +1679,9 @@
       "claims": {
         "claim-abbaye-massacres": {
           "statement": "Les exécutions sommaires commencèrent le 2 septembre 1792 aux prisons des Carmes et de l'Abbaye et s'étendirent à d'autres geôles parisiennes jusqu'au 6 septembre.",
-          "date": { "display": "2–6 septembre 1792" },
+          "date": {
+            "display": "2–6 septembre 1792"
+          },
           "uncertaintyNote": "Les lieux et les dates sont attestés ; le bilan total (~1 100–1 400 morts) repose sur des estimations d'historiens."
         }
       }
@@ -1330,111 +1690,166 @@
   "institutions": {
     "estates-general": {
       "name": "États généraux de 1789",
-      "activeRange": { "display": "5 mai – 17 juin 1789" },
+      "activeRange": {
+        "display": "5 mai – 17 juin 1789"
+      },
       "description": "Assemblée consultative des trois ordres (Clergé, Noblesse, Tiers État) convoquée par Louis XVI à l'Hôtel des Menus-Plaisirs à Versailles pour la première fois depuis 1614.",
       "claims": {
         "claim-eg-convocation": {
           "statement": "Convoqués à l'Hôtel des Menus-Plaisirs à Versailles le 5 mai 1789 avec plus de 1 100 députés issus des trois ordres.",
-          "date": { "display": "5 mai 1789" }
+          "date": {
+            "display": "5 mai 1789"
+          }
         }
       }
     },
     "national-constituent-assembly": {
       "name": "Assemblée nationale constituante",
-      "activeRange": { "display": "Juin 1789 – sept. 1791" },
+      "activeRange": {
+        "display": "Juin 1789 – sept. 1791"
+      },
       "description": "Formée lorsque le Tiers État se proclama Assemblée nationale le 17 juin 1789 ; siégea à Versailles (Menus-Plaisirs) jusqu'en octobre 1789, puis à la Salle du Manège à Paris.",
       "claims": {
         "claim-nca-oath": {
           "statement": "Prêta le Serment du Jeu de paume le 20 juin 1789, adopta la Déclaration des droits de l'homme le 26 août 1789 et acheva la Constitution de 1791 avant de se dissoudre le 30 septembre 1791.",
-          "date": { "display": "Juin 1789 – sept. 1791" }
+          "date": {
+            "display": "Juin 1789 – sept. 1791"
+          }
         }
       }
     },
     "paris-commune": {
       "name": "Commune légale de Paris (1789 – août 1792)",
-      "activeRange": { "display": "Juillet 1789 – 9 août 1792" },
+      "activeRange": {
+        "display": "Juillet 1789 – 9 août 1792"
+      },
       "description": "Municipalité formée par les électeurs de Paris à l'Hôtel de Ville en juillet 1789 sous l'autorité du maire Jean-Sylvain Bailly (puis de Jérôme Pétion), renversée par la Commune insurrectionnelle le 10 août 1792.",
       "claims": {
         "claim-commune-formation": {
           "statement": "Les électeurs de Paris organisèrent un comité municipal permanent les 13–15 juillet 1789 et élurent Bailly comme premier maire de Paris.",
-          "date": { "display": "13–15 juillet 1789" }
+          "date": {
+            "display": "13–15 juillet 1789"
+          }
         }
       }
     },
     "insurrectionary-commune": {
       "name": "Commune insurrectionnelle du 10 août 1792",
-      "activeRange": { "display": "10 août 1792 – 1794" },
+      "activeRange": {
+        "display": "10 août 1792 – 1794"
+      },
       "description": "Autorité municipale révolutionnaire formée par les délégués des 48 sections de Paris dans la nuit du 9 au 10 août 1792, évinçant le conseil municipal légal pour diriger l'assaut des Tuileries.",
       "claims": {
         "claim-insurrectionary-commune": {
           "statement": "Les commissaires des sections prirent le contrôle de l'Hôtel de Ville le 10 août 1792, suspendirent le conseil légal de Pétion et pressèrent l'Assemblée législative de suspendre Louis XVI.",
-          "date": { "display": "10 août 1792" }
+          "date": {
+            "display": "10 août 1792"
+          }
         }
       }
     },
     "national-guard": {
       "name": "Garde nationale parisienne",
-      "activeRange": { "display": "Formée en juillet 1789" },
+      "activeRange": {
+        "display": "Formée en juillet 1789"
+      },
       "description": "Milice citoyenne levée par les districts de Paris et placée sous le commandement du marquis de Lafayette le 15 juillet 1789 (ouverte ensuite aux citoyens passifs à l'été 1792).",
       "claims": {
         "claim-ng-command": {
           "statement": "Lafayette fut nommé commandant de la Garde nationale parisienne le 15 juillet 1789.",
-          "date": { "display": "15 juillet 1789" }
+          "date": {
+            "display": "15 juillet 1789"
+          }
         }
       }
     },
     "cordeliers-district": {
       "name": "District des Cordeliers (1789–1790)",
-      "activeRange": { "display": "Avril 1789 – mai 1790" },
+      "activeRange": {
+        "display": "Avril 1789 – mai 1790"
+      },
       "description": "L'un des 60 districts électoraux de Paris, réuni au couvent des Cordeliers sous la présidence de Georges Danton comme modèle de démocratie directe de quartier jusqu'à la réorganisation de Paris en 48 sections en 1790.",
       "claims": {
         "claim-cordeliers-autonomy": {
           "statement": "Affirma l'autonomie du district et protégea des écrivains radicaux tels que Jean-Paul Marat en 1789–1790.",
-          "date": { "display": "1789–1790" }
+          "date": {
+            "display": "1789–1790"
+          }
         }
       }
     },
     "cordeliers-club": {
       "name": "Club des Cordeliers (Société des Amis des droits de l'homme)",
-      "activeRange": { "display": "1790–1794" },
+      "activeRange": {
+        "display": "1790–1794"
+      },
       "description": "Club démocratique populaire fondé en 1790 après la suppression des 60 districts ; il admettait les citoyens passifs moyennant une faible cotisation et fut à la pointe de la pétition républicaine de juillet 1791.",
       "claims": {
         "claim-cordeliers-club-1791": {
           "statement": "Co-parraina la pétition du Champ-de-Mars du 17 juillet 1791 demandant le remplacement de Louis XVI.",
-          "date": { "display": "17 juillet 1791" }
+          "date": {
+            "display": "17 juillet 1791"
+          }
         }
       }
     },
     "jacobin-club": {
       "name": "Club des Jacobins (Société des Amis de la Constitution)",
-      "activeRange": { "display": "Oct. 1789 – nov. 1794" },
+      "activeRange": {
+        "display": "Oct. 1789 – nov. 1794"
+      },
       "description": "Club politique siégeant dans l'ancien couvent des Dominicains (« Jacobins ») rue Saint-Honoré, relié à un réseau national de sociétés provinciales affiliées.",
       "claims": {
         "claim-jacobin-network": {
           "statement": "Passa d'un groupe parlementaire à un réseau national de clubs provinciaux débattant de la politique constitutionnelle, religieuse et militaire (1790–1792).",
-          "date": { "display": "1790–1792" }
+          "date": {
+            "display": "1790–1792"
+          }
         }
       }
     },
     "legislative-assembly": {
       "name": "Assemblée législative",
-      "activeRange": { "display": "1er oct. 1791 – 20 sept. 1792" },
+      "activeRange": {
+        "display": "1er oct. 1791 – 20 sept. 1792"
+      },
       "description": "Législature monocamérale de la France sous la Constitution de 1791, siégeant à la Salle du Manège ; elle vota la guerre en avril 1792 et suspendit le Roi le 10 août 1792.",
       "claims": {
         "claim-la-war-suspension": {
           "statement": "Déclara la guerre à l'Autriche le 20 avril 1792 et suspendit Louis XVI à la suite de l'insurrection du 10 août.",
-          "date": { "display": "Avril–août 1792" }
+          "date": {
+            "display": "Avril–août 1792"
+          }
         }
       }
     },
     "national-convention": {
       "name": "Convention nationale",
-      "activeRange": { "display": "20 sept. 1792 – oct. 1795" },
+      "activeRange": {
+        "display": "20 sept. 1792 – oct. 1795"
+      },
       "description": "Élue au suffrage universel masculin après le 10 août 1792 ; elle siégea à la Salle du Manège jusqu'en mai 1793 (avant de s'installer aux Tuileries) et proclama la République française les 21–22 septembre 1792.",
       "claims": {
         "claim-convention-republic": {
           "statement": "Abolit la monarchie française le 21 septembre 1792 et data les actes publics de l'An I de la République.",
-          "date": { "display": "21–22 septembre 1792" }
+          "date": {
+            "display": "21–22 septembre 1792"
+          }
+        }
+      }
+    },
+    "feuillants-club": {
+      "name": "Club des Feuillants (scission constitutionnelle)",
+      "activeRange": {
+        "display": "Juillet 1791 – Août 1792"
+      },
+      "description": "Club monarchiste constitutionnel modéré fondé le 16 juillet 1791 lorsque Lafayette, Bailly, Barnave, Lameth et Sieyès quittèrent le Club des Jacobins après Varennes et la pétition du Champ-de-Mars.",
+      "claims": {
+        "claim-feuillants-split": {
+          "statement": "Des constitutionnels modérés rompirent avec les Jacobins le 16 juillet 1791 pour défendre la Constitution de 1791 face aux pétitions républicaines.",
+          "date": {
+            "display": "16 juillet 1791"
+          }
         }
       }
     }
@@ -1476,7 +1891,9 @@
       "durationLabel": "5 étapes · 12–14 juillet 1789",
       "stops": {
         "1": {
-          "date": { "display": "12 juillet, ~15 h 30" },
+          "date": {
+            "display": "12 juillet, ~15 h 30"
+          },
           "headline": "« Aux armes ! » devant le Café de Foy",
           "scene": "Chaleur étouffante de dimanche. Sous les arcades de pierre du Palais-Royal, la foule emplit le jardin à l'annonce que Louis XVI vient de renvoyer le ministre des Finances Jacques Necker.",
           "narrative": "Camille Desmoulins monte sur une table devant le Café de Foy, pistolet au poing, avertissant que les régiments étrangers qui encerclent Paris préparent une « Saint-Barthélemy des patriotes ». Il cueille une feuille verte de marronnier en guise de cocarde de ralliement.",
@@ -1484,11 +1901,15 @@
           "competingViews": "Tandis que Desmoulins voyait dans l'insurrection immédiate la seule voie de survie, des dirigeants de district comme Danton s'efforçaient de canaliser la colère de la rue vers des patrouilles de quartier organisées.",
           "deepContext": "En deux heures, la foule fait fermer les théâtres de Paris en signe de deuil et porte en cortège des bustes en cire de Necker et du duc d'Orléans vers les places de l'Ouest.",
           "uncertaintyNote": "Le discours de Desmoulins est corroboré par des témoins ; l'heure exacte (~15 h 30) est une estimation.",
-          "route": { "note": "Point de départ attesté au Café de Foy." },
+          "route": {
+            "note": "Point de départ attesté au Café de Foy."
+          },
           "quote": "« Citoyens, il n'y a pas un moment à perdre ! Le renvoi de Necker est le tocsin d'une Saint-Barthélemy des patriotes ! »"
         },
         "2": {
-          "date": { "display": "12 juillet, soir" },
+          "date": {
+            "display": "12 juillet, soir"
+          },
           "headline": "Charge de cavalerie aux Tuileries",
           "scene": "Crépuscule sur la terrasse des Tuileries. Des manifestants portant les bustes de Necker se heurtent à des jeunes gens lançant des pierres et aux dragons royaux.",
           "narrative": "Le prince de Lambesc mène son régiment de cavalerie Royal-Allemand dans le jardin des Tuileries pour disperser la foule. Les sabres brillent près du pont tournant ; un promeneur âgé est blessé, et la panique gagne toute la ville.",
@@ -1496,10 +1917,14 @@
           "competingViews": "Lambesc témoigna n'avoir voulu que disperser des émeutiers sans ouvrir le feu ; les Parisiens le vécurent comme une attaque militaire injustifiée contre des civils.",
           "deepContext": "Cette nuit-là, des foules incendièrent environ 40 des 54 barrières d'octroi autour du mur d'enceinte de Paris, détruisant les registres fiscaux royaux et saisissant de la farine.",
           "uncertaintyNote": "La charge de cavalerie est corroborée par plusieurs témoins ; le nombre de victimes et l'effectif exact de la foule restent estimatifs.",
-          "route": { "note": "Itinéraire estimé par la rue Saint-Honoré ; les trajets des groupes de manifestants ont varié." }
+          "route": {
+            "note": "Itinéraire estimé par la rue Saint-Honoré ; les trajets des groupes de manifestants ont varié."
+          }
         },
         "3": {
-          "date": { "display": "14 juillet, matin" },
+          "date": {
+            "display": "14 juillet, matin"
+          },
           "headline": "Prise des fusils aux Invalides",
           "scene": "Matinée sur la rive gauche. Des milliers d'artisans, de clercs et de soldats ralliés franchissent la Seine vers l'arsenal royal.",
           "narrative": "Le gouverneur Sombreuil tente de temporiser, mais la foule escalade les grilles et vide les caves souterraines — emportant environ 28 000 à 32 000 fusils et plusieurs canons, sans toutefois trouver assez de poudre.",
@@ -1507,10 +1932,14 @@
           "competingViews": "Les régiments royaux campés tout près au Champ-de-Mars restèrent l'arme au pied, leurs officiers redoutant une mutinerie s'ils ordonnaient de tirer sur les Parisiens.",
           "deepContext": "Pendant ce temps, à l'Hôtel de Ville, le prévôt de Flesselles faisait lanterner les délégués réclamant de la poudre, renforçant les soupçons de trahison.",
           "uncertaintyNote": "Le raid du matin est attesté ; les estimations de fusils (~28 000–32 000) proviennent des inventaires postérieurs.",
-          "route": { "note": "Les itinéraires exacts à travers la Seine ont varié selon les colonnes de manifestants (non consignés)." }
+          "route": {
+            "note": "Les itinéraires exacts à travers la Seine ont varié selon les colonnes de manifestants (non consignés)."
+          }
         },
         "4": {
-          "date": { "display": "14 juillet, après-midi" },
+          "date": {
+            "display": "14 juillet, après-midi"
+          },
           "headline": "Prise de la Bastille",
           "scene": "Fumée et coups de feu retentissent dans le faubourg Saint-Antoine ; 98 assaillants sont tués ou mortellement blessés et 73 blessés au cours du siège.",
           "narrative": "Les Gardes-Françaises ralliés amènent des canons dans l'avant-cour et les pointent sur le grand pont-levis. Confronté à la mutinerie de sa garnison, le gouverneur de Launay capitule en fin d'après-midi ; Stanislas Maillard franchit une étroite planche au-dessus du fossé pour recevoir sa reddition.",
@@ -1518,10 +1947,14 @@
           "competingViews": "De Launay menaça de faire sauter le magasin à poudre plutôt que de se rendre, mais ses propres soldats invalides l'en empêchèrent — espérant que la reddition leur sauverait la vie.",
           "deepContext": "Bien qu'elle ne renfermât que 7 prisonniers, la forteresse incarnait l'arbitraire royal. Des mémorialistes ultérieurs attribuèrent au duc de La Rochefoucauld-Liancourt le célèbre échange (« C'est une révolte ? » — « Non, Sire, c'est une révolution »), bien qu'il ne soit pas vérifié dans les procès-verbaux contemporains.",
           "uncertaintyNote": "La reddition et le rôle des pertes (98 tués, 73 blessés) sont attestés ; la question de savoir qui tira le premier demeure débattue.",
-          "route": { "note": "Progression estimée vers l'est le long de la Seine et de la rue Saint-Antoine." }
+          "route": {
+            "note": "Progression estimée vers l'est le long de la Seine et de la rue Saint-Antoine."
+          }
         },
         "5": {
-          "date": { "display": "14–17 juillet 1789" },
+          "date": {
+            "display": "14–17 juillet 1789"
+          },
           "headline": "Meurtres place de Grève & nouvelle Commune",
           "scene": "La place de Grève est noire de monde. Le 14 juillet, le gouverneur de Launay et le prévôt de Flesselles sont tous deux tués dans la fureur de la foule.",
           "narrative": "Le lendemain (15 juillet), les électeurs de Paris forment une Commune autonome, élisent l'astronome Jean-Sylvain Bailly maire et nomment Lafayette commandant de la Garde nationale. Le 17 juillet, Louis XVI vient de Versailles recevoir la cocarde tricolore à l'Hôtel de Ville.",
@@ -1529,7 +1962,9 @@
           "competingViews": "Bailly et Lafayette cherchèrent à rétablir aussitôt l'ordre légal ; les districts radicaux comme les Cordeliers de Danton insistèrent pour que les citoyens armés restent vigilants.",
           "deepContext": "De nombreux nobles conservateurs — dont le frère du Roi, le comte d'Artois — quittèrent la France cette même semaine, devenant les premiers émigrés.",
           "uncertaintyNote": "Les meurtres du 14 juillet, les nominations du 15 juillet et la visite de Louis XVI le 17 juillet sont attestés.",
-          "route": { "note": "Marche attestée par la rue Saint-Antoine jusqu'à la place de Grève." }
+          "route": {
+            "note": "Marche attestée par la rue Saint-Antoine jusqu'à la place de Grève."
+          }
         }
       }
     },
@@ -1539,7 +1974,9 @@
       "durationLabel": "4 étapes · 5–6 octobre 1789",
       "stops": {
         "1": {
-          "date": { "display": "5 octobre, matin" },
+          "date": {
+            "display": "5 octobre, matin"
+          },
           "headline": "La crise du pain éclate dans les marchés",
           "scene": "Pluie froide à l'aube sur Les Halles. Des femmes attendant des heures devant les boulangeries entendent la rumeur selon laquelle des officiers royalistes à Versailles ont foulé aux pieds la cocarde tricolore.",
           "narrative": "Les femmes des marchés (Dames des Halles) et les ouvrières des faubourgs orientaux battent le tambour, font fermer les boutiques et entraînent des milliers de manifestantes vers l'Hôtel de Ville en réclamant du pain.",
@@ -1547,10 +1984,14 @@
           "competingViews": "Les journalistes radicaux comme Marat dénonçaient un sabotage ministériel ; les officiers municipaux invoquaient des engorgements de transport malgré une bonne récolte estivale.",
           "deepContext": "Un pain de 4 livres coûtait environ la moitié du salaire journalier d'un manœuvre — ne laissant aucune marge aux familles.",
           "uncertaintyNote": "La mobilisation des marchés est corroborée ; la rumeur de la cocarde lors du banquet du 1er octobre reste débattue par les historiens.",
-          "route": { "note": "Rassemblement attesté depuis Les Halles et le faubourg Saint-Antoine." }
+          "route": {
+            "note": "Rassemblement attesté depuis Les Halles et le faubourg Saint-Antoine."
+          }
         },
         "2": {
-          "date": { "display": "5 octobre, midi" },
+          "date": {
+            "display": "5 octobre, midi"
+          },
           "headline": "Affrontement à l'Hôtel de Ville",
           "scene": "Les femmes forcent les portes de l'Hôtel de Ville, s'emparant de piques, de fusils et de deux canons de bronze.",
           "narrative": "Vétéran de la Bastille, Stanislas Maillard dissuade la foule de brûler les archives municipales et mène environ 6 000 à 7 000 femmes vers l'ouest, en direction de Versailles. Quelques heures plus tard, les quelque 15 000 gardes nationaux de Lafayette exigent de suivre — contraignant Lafayette à chevaucher derrière elles.",
@@ -1558,10 +1999,14 @@
           "competingViews": "Lafayette plaidait pour la patience et des pétitions légales ; ses soldats lui répondirent sans détour que s'il refusait de marcher, ils marcheraient sans lui.",
           "deepContext": "Une pluie continue s'abattit tout au long des 20 kilomètres de marche, transformant la route de Sèvres en bourbier.",
           "uncertaintyNote": "Les événements à l'Hôtel de Ville sont attestés ; les estimations d'effectifs (6 000–7 000 femmes ; ~15 000 gardes nationaux) varient.",
-          "route": { "note": "Départ attesté de la place de Grève vers l'ouest le long de la Seine." }
+          "route": {
+            "note": "Départ attesté de la place de Grève vers l'ouest le long de la Seine."
+          }
         },
         "3": {
-          "date": { "display": "5–6 octobre" },
+          "date": {
+            "display": "5–6 octobre"
+          },
           "headline": "Siège du château de Versailles",
           "scene": "Crottés et trempés, des milliers de manifestants campent toute la nuit devant les grilles dorées de Versailles.",
           "narrative": "Maillard s'adresse à l'Assemblée nationale pour réclamer du pain et des décrets sur les grains ; Louis XVI reçoit une délégation de femmes et promet de la farine. À l'aube du 6 octobre, un heurt aux grilles du château coûte la vie à deux gardes du corps avant que la Garde de Lafayette ne dégage la cour et que le Roi n'accepte de s'installer à Paris.",
@@ -1569,10 +2014,14 @@
           "competingViews": "Les députés conservateurs y virent une intimidation de la populace ; les députés radicaux comme Robespierre saluèrent la pression populaire obligeant le Roi à ratifier les Droits de l'homme.",
           "deepContext": "L'Assemblée nationale vota ce jour-là qu'elle était « inséparable de la personne du Roi », transférant ses propres séances à Paris.",
           "uncertaintyNote": "Les discours à l'Assemblée et l'accord du Roi pour partir à Paris sont attestés ; l'origine exacte de l'irruption à l'aube reste débattue.",
-          "route": { "note": "Itinéraire de marche estimé par la route de Sèvres (20 km) jusqu'à Versailles." }
+          "route": {
+            "note": "Itinéraire de marche estimé par la route de Sèvres (20 km) jusqu'à Versailles."
+          }
         },
         "4": {
-          "date": { "display": "6 octobre, soir" },
+          "date": {
+            "display": "6 octobre, soir"
+          },
           "headline": "La famille royale entre aux Tuileries",
           "scene": "Un cortège long de plusieurs kilomètres — femmes des marchés, gardes nationaux, carrosses royaux et charrettes de farine — entre dans Paris à la lueur des torches.",
           "narrative": "Le maire Bailly accueille la famille royale aux barrières de la ville, et Louis XVI est installé dans le palais des Tuileries, longtemps délaissé, sous la garde de la Garde nationale.",
@@ -1580,7 +2029,9 @@
           "competingViews": "Les modérés espéraient que la présence du Roi à Paris calmerait la panique du pain et stabiliserait la monarchie constitutionnelle ; les radicaux y virent une cour captive.",
           "deepContext": "Peu après, le Club des Jacobins — issu des députés bretons à Versailles — loua un ancien monastère juste au nord des Tuileries, ancrant la vie politique parisienne.",
           "uncertaintyNote": "L'arrivée du convoi royal à Paris le 6 octobre 1789 est attestée dans les registres municipaux.",
-          "route": { "note": "Convoi de retour attesté jusqu'aux Tuileries." }
+          "route": {
+            "note": "Convoi de retour attesté jusqu'aux Tuileries."
+          }
         }
       }
     },
@@ -1590,49 +2041,67 @@
       "durationLabel": "7 chapitres · 1789–1792",
       "stops": {
         "1": {
-          "date": { "display": "20 juin 1789" },
+          "date": {
+            "display": "20 juin 1789"
+          },
           "headline": "I. Crise de l'Ancien Régime à Versailles",
           "scene": "Pluie dehors autour du jeu de paume royal à Versailles. Trouvant leur salle d'assemblée fermée, des centaines de députés s'entassent sur les galeries de bois.",
           "narrative": "Menés par Bailly et Sieyès, les députés prêtent le Serment du Jeu de paume : ne jamais se séparer avant que la France n'ait une constitution écrite. La souveraineté est passée de la personne du Roi aux représentants de la nation.",
           "whyItMattered": "Le serment transforma un différend fiscal en révolution constitutionnelle avant même qu'un seul coup de feu ne soit tiré à Paris.",
           "competingViews": "Les ministres royaux soutenaient que les États généraux demeuraient un corps consultatif soumis à la dissolution royale ; les députés affirmaient que la représentation nationale ne pouvait être prorogée.",
           "deepContext": "Trois semaines plus tard, le renvoi de Necker par Louis XVI et la concentration de troupes autour de Paris déclenchèrent le soulèvement de juillet.",
-          "route": { "note": "Court trajet à pied du quartier de l'Hôtel des Menus-Plaisirs et du château jusqu'à la salle du Jeu de paume." },
+          "route": {
+            "note": "Court trajet à pied du quartier de l'Hôtel des Menus-Plaisirs et du château jusqu'à la salle du Jeu de paume."
+          },
           "quote": "« Nous jurons de ne jamais nous séparer, et de nous rassembler partout où les circonstances l'exigeront, jusqu'à ce que la constitution du royaume soit établie. »"
         },
         "2": {
-          "date": { "display": "14 juillet 1789" },
+          "date": {
+            "display": "14 juillet 1789"
+          },
           "headline": "II. L'intervention populaire sauve l'Assemblée",
           "scene": "Fumée de poudre au-dessus de l'est parisien tandis qu'artisans, Gardes-Françaises et milices de district encerclent la Bastille.",
           "narrative": "En saisissant les fusils aux Invalides et en obtenant la reddition de la Bastille, les Parisiens brisèrent la force coercitive de la Couronne — obligeant Louis XVI à rappeler Necker et à reconnaître la Commune de Paris.",
           "whyItMattered": "L'insurrection urbaine sauva l'Assemblée nationale à Versailles et inspira des révolutions municipales dans les villes françaises ainsi que la Grande Peur rurale.",
           "competingViews": "Les députés modérés saluèrent le sauvetage de l'Assemblée tout en redoutant une violence de rue incontrôlée.",
           "deepContext": "En quelques semaines, les paniques rurales (la Grande Peur) contraignirent l'Assemblée à abolir les privilèges féodaux lors de la Nuit du 4 août.",
-          "route": { "note": "De Versailles à l'arc insurrectionnel parisien (Invalides → Bastille)." },
+          "route": {
+            "note": "De Versailles à l'arc insurrectionnel parisien (Invalides → Bastille)."
+          },
           "quote": "« C'est une révolte ? » — « Non, Sire, c'est une révolution. »"
         },
         "3": {
-          "date": { "display": "Début 1790" },
+          "date": {
+            "display": "Début 1790"
+          },
           "headline": "III. Réorganiser la France en 83 départements",
           "scene": "Les capitales provinciales, de Lyon à Bordeaux et Marseille, démantèlent les anciennes intendances royales et les parlements.",
           "narrative": "Au début de 1790, l'Assemblée constituante abolit les provinces historiques de France pour les remplacer par 83 départements approximativement égaux — avant d'adopter la Constitution civile du clergé en juillet 1790.",
           "whyItMattered": "L'unification administrative créa une citoyenneté nationale unique, tandis que le serment clérical divisa les paroisses rurales entre prêtres « constitutionnels » et « réfractaires ».",
           "competingViews": "Les réformateurs y voyaient une égalité rationnelle ; traditionalistes et catholiques fervents y dénonçaient une atteinte à l'identité locale et à l'autonomie de l'Église.",
           "deepContext": "Le 14 juillet 1790, des délégués des 83 départements se réunirent au Champ-de-Mars à Paris pour la Fête de la Fédération.",
-          "route": { "note": "Liaison nationale illustrative entre Paris et le grand pôle provincial de Lyon." }
+          "route": {
+            "note": "Liaison nationale illustrative entre Paris et le grand pôle provincial de Lyon."
+          }
         },
         "4": {
-          "date": { "display": "20–22 juin 1791" },
+          "date": {
+            "display": "20–22 juin 1791"
+          },
           "headline": "IV. La fuite à Varennes brise la confiance",
           "scene": "Minuit dans la bourgade argonnaise de Varennes. Gardes nationaux et habitants bloquent le pont tandis qu'une lourde berline est arrêtée.",
           "narrative": "La fuite secrète de Louis XVI hors des Tuileries vers les troupes royalistes de la frontière de l'Est prend fin lorsque le maître de poste Jean-Baptiste Drouet reconnaît le Roi et alerte Varennes.",
           "whyItMattered": "Le manifeste écrit du Roi dénonçant la Révolution détruisit la fiction d'un monarque constitutionnel consentant et plaça le républicanisme à l'ordre du jour national.",
           "competingViews": "Barnave et Lafayette prétendirent que le Roi avait été « enlevé » afin de préserver la Constitution de 1791 ; les Cordeliers et les radicaux exigèrent sa déchéance.",
           "deepContext": "Ramené sous escorte à Paris dans un silence glacial le 25 juin, Louis XVI devint un souverain suspect.",
-          "route": { "note": "Corridor approximatif de la route de poste de l'Est depuis les Tuileries vers Varennes-en-Argonne." }
+          "route": {
+            "note": "Corridor approximatif de la route de poste de l'Est depuis les Tuileries vers Varennes-en-Argonne."
+          }
         },
         "5": {
-          "date": { "display": "17 juillet 1791" },
+          "date": {
+            "display": "17 juillet 1791"
+          },
           "headline": "V. Crise au Champ-de-Mars",
           "scene": "L'autel de la Patrie au Champ-de-Mars, où un an plus tôt des milliers de personnes célébraient l'unité nationale — désormais cerné par les drapeaux rouges de la loi martiale.",
           "narrative": "Alors que la foule se rassemble pour signer une pétition républicaine rejetant le Roi rétabli, le maire Bailly proclame la loi martiale et la Garde nationale de Lafayette ouvre le feu.",
@@ -1640,27 +2109,37 @@
           "competingViews": "Les autorités municipales invoquèrent des violences de la foule survenues plus tôt le matin ; les clubs radicaux dénoncèrent un massacre contre-révolutionnaire.",
           "deepContext": "En septembre 1791, la Constitution fut néanmoins promulguée, transmettant le pouvoir à une nouvelle Assemblée législative.",
           "uncertaintyNote": "La fusillade sous loi martiale est attestée ; les estimations du bilan oscillent entre environ 12 et 50 morts.",
-          "route": { "note": "Retour de la crise politique de Varennes au Champ-de-Mars à Paris." }
+          "route": {
+            "note": "Retour de la crise politique de Varennes au Champ-de-Mars à Paris."
+          }
         },
         "6": {
-          "date": { "display": "10 août 1792" },
+          "date": {
+            "display": "10 août 1792"
+          },
           "headline": "VI. La guerre, Brunswick et la chute du trône",
           "scene": "Tirs de canon sur la place du Carrousel tandis que les sections parisiennes et les fédérés marseillais prennent d'assaut le palais des Tuileries.",
           "narrative": "À la suite de la guerre déclarée en avril 1792 à l'Autriche et du menaçant manifeste de Brunswick, une Commune insurrectionnelle renverse la monarchie le 10 août. Louis XVI est suspendu et emprisonné.",
           "whyItMattered": "Le 10 août mit fin à la monarchie constitutionnelle, ouvrit la voie au suffrage universel masculin pour la Convention nationale et déclencha la crise d'urgence de la fin de l'été 1792.",
           "competingViews": "Les insurgés voyaient une trahison à la cour ; les défenseurs de la Constitution de 1791 y voyaient un coup de force illégal des sections armées de Paris.",
           "deepContext": "Trois semaines plus tard, la panique suscitée par l'avance prussienne déclencha les massacres de Septembre dans les prisons de Paris.",
-          "route": { "note": "Mobilisation depuis l'Hôtel de Ville à travers le centre de Paris jusqu'aux Tuileries." }
+          "route": {
+            "note": "Mobilisation depuis l'Hôtel de Ville à travers le centre de Paris jusqu'aux Tuileries."
+          }
         },
         "7": {
-          "date": { "display": "20–22 septembre 1792" },
+          "date": {
+            "display": "20–22 septembre 1792"
+          },
           "headline": "VII. Valmy et la naissance de la République",
           "scene": "Crêtes brumeuses au-dessus de Valmy en Champagne le 20 septembre, suivies dès le lendemain par l'ouverture de la Convention nationale à Paris.",
           "narrative": "L'artillerie française et les volontaires-citoyens arrêtent l'armée prussienne à Valmy. Les 21–22 septembre 1792, la Convention nationale nouvellement élue abolit la monarchie et proclame la République française.",
           "whyItMattered": "La survie sur le champ de bataille et la naissance de la République ouvrirent une ère nouvelle de politique démocratique, de guerre et, à terme, de gouvernement jacobin.",
           "competingViews": "Girondins et Montagnards s'unirent pour proclamer la République, mais se divisèrent aussitôt sur le procès du Roi et le poids de Paris.",
           "deepContext": "Le 22 septembre 1792, la Convention nationale — siégeant à la Salle du Manège — ordonna que tous les actes publics soient datés de l'An I de la République française. Des décennies plus tard, Goethe (qui accompagnait l'armée prussienne) rapporta avoir dit à ses compagnons qu'une ère nouvelle de l'histoire du monde avait commencé.",
-          "route": { "note": "Axe stratégique reliant Paris (Salle du Manège / Convention nationale) au front de Champagne à Valmy." }
+          "route": {
+            "note": "Axe stratégique reliant Paris (Salle du Manège / Convention nationale) au front de Champagne à Valmy."
+          }
         }
       }
     }
@@ -1686,5 +2165,47 @@
         "detail": "Les 13–15 juillet 1789, les électeurs de Paris remplacèrent le prévôt royal à l'Hôtel de Ville par la Commune de Paris (maire Bailly) et levèrent la Garde nationale sous le commandement de Lafayette."
       }
     ]
+  },
+  "acts": {
+    "act-1789": {
+      "actLabel": "ACTE I · 1789",
+      "title": "Chute de l’Ancien Régime",
+      "centralQuestion": "Comment une crise fiscale royale à Versailles est-elle devenue une révolution populaire et constitutionnelle centrée sur Paris ?",
+      "context": "Face à la banqueroute de l’État, Louis XVI convoque les États généraux pour la première fois depuis 1614. En cinq mois, le blocage parlementaire à Versailles, la crise du pain à Paris et la crainte des troupes royales unissent réforme constitutionnelle et insurrection populaire.",
+      "contradiction": "L’Assemblée nationale proclame des droits universels le 26 août tout en s’appuyant sur la rue parisienne pour se protéger de la Cour — mais les modérés redoutent aussitôt cette force populaire qui les a sauvés.",
+      "geographySummary": "Le pouvoir bascule matériellement de Versailles (Menus-Plaisirs) vers Paris (Palais-Royal, Invalides, Bastille, Hôtel de Ville), tandis que la Grande Peur embrase les campagnes avant de ramener le Roi et l’Assemblée aux Tuileries en octobre.",
+      "transitionToNext": "Après avoir aboli le régime féodal et gagné Paris, l’Assemblée doit rebâtir un État constitutionnel unifié à partir de provinces et de biens ecclésiastiques morcelés.",
+      "axisLabel": "Axe 1789 : Versailles ↔ Insurrection parisienne"
+    },
+    "act-1790": {
+      "actLabel": "ACTE II · 1790",
+      "title": "Réorganiser la France",
+      "centralQuestion": "La réforme administrative et religieuse rationnelle pouvait-elle unifier la France, ou creusait-elle de nouvelles fractures nationales ?",
+      "context": "Installée aux Tuileries, l’Assemblée constituante supprime les provinces, les parlements et les titres nobiliaires, redécoupant le royaume en 83 départements et nationalisant les biens du clergé pour gager l’assignat.",
+      "contradiction": "La même Assemblée qui célèbre l’unité nationale lors de la Fête de la Fédération (14 juillet 1790) impose le serment civique au clergé en novembre et approuve la répression sanglante de Nancy en août.",
+      "geographySummary": "La vie politique rayonne depuis les clubs parisiens (Jacobins, Cordeliers) vers les 83 départements — de Lyon, Nantes et Marseille jusqu’aux mutineries de garnison comme Nancy.",
+      "transitionToNext": "Le serment ecclésiastique divise les paroisses de France et convainc Louis XVI qu’il ne peut plus régner en conscience sous les décrets de l’Assemblée.",
+      "axisLabel": "Axe 1790 : Paris ↔ 83 Départements & Garnisons"
+    },
+    "act-1791": {
+      "actLabel": "ACTE III · 1791",
+      "title": "La monarchie en crise",
+      "centralQuestion": "Une monarchie constitutionnelle pouvait-elle survivre après la tentative de fuite du Roi ?",
+      "context": "Dans la nuit du 20 juin 1791, Louis XVI et la famille royale fuient les Tuileries vers l’est en laissant un manifeste qui désavoue la Révolution. Arrêté à Varennes, le Roi est ramené à Paris sous escorte.",
+      "contradiction": "Les constitutionnels modérés inventent la fiction de l’« enlèvement » du Roi et font tirer sur les pétitionnaires républicains au Champ-de-Mars le 17 juillet — promulguant la Constitution de 1791 pour un monarque qui vient de la rejeter.",
+      "geographySummary": "La route de poste vers Varennes-en-Argonne révèle la vulnérabilité des frontières, tandis qu’à Paris les Jacobins se scindent (naissance des Feuillants) et qu’Avignon vote son rattachement à la France.",
+      "transitionToNext": "La nouvelle Assemblée législative siège dès octobre 1791 dans une défiance mutuelle entre le Roi, les Feuillants, les partisans brissotins de la guerre et les sections parisiennes.",
+      "axisLabel": "Axe 1791 : Tuileries ↔ Frontière de Varennes"
+    },
+    "act-1792": {
+      "actLabel": "ACTE IV · 1792",
+      "title": "Guerre & République",
+      "centralQuestion": "Comment la guerre étrangère a-t-elle transformé une monarchie constitutionnelle chancelante en République démocratique ?",
+      "context": "En avril 1792, les députés brissotins comme Louis XVI poussent à la guerre contre l’Autriche pour des raisons opposées. Les premiers revers militaires et le manifeste de Brunswick convainquent Paris que la Cour trahit la nation.",
+      "contradiction": "L’insurrection du 10 août renverse le trône et instaure le suffrage universel masculin, mais la panique de l’invasion déclenche les massacres de septembre dans les prisons juste avant que les volontaires n’arrêtent les Prussiens à Valmy.",
+      "geographySummary": "La pression sur la frontière du nord-est (Verdun, Valmy) se répercute directement sur Paris (Tuileries, Hôtel de Ville, prison de l’Abbaye, Salle du Manège), unissant fédérés provinciaux et sans-culottes parisiens.",
+      "transitionToNext": "Les 21–22 septembre 1792, la Convention nationale abolit la monarchie et proclame l’An I de la République française.",
+      "axisLabel": "Axe 1792 : Paris ↔ Valmy & Front du Nord-Est"
+    }
   }
 }

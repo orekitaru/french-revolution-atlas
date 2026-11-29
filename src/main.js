@@ -5,6 +5,7 @@ import {
   FIGURES,
   JOURNEYS,
   CITY_CONTEXT_1789,
+  ACTS,
   atlasStore
 } from './data/atlasStore.js';
 import { createAtlasMap } from './map/atlasMap.js';
@@ -29,6 +30,8 @@ const state = {
   viewScale: 'paris', // 'paris' | 'national'
   selectedLocationId: null,
   selectedFigureId: null,
+  selectedInstitutionId: null,
+  selectedActYear: null,
   selectedIdeaId: atlasStore.ideas[0]?.id || null,
   cityTheme: 'all', // 'all' | 'press' | 'markets' | 'power'
   journeyId: JOURNEYS[0].id,
@@ -48,10 +51,13 @@ const BASE_STORE = {
   IDEAS: atlasStore.ideas,
   JOURNEYS,
   CITY_CONTEXT_1789,
+  ACTS,
   locById: new Map(LOCATIONS.map((l) => [l.id, l])),
   figById: new Map(FIGURES.map((f) => [f.id, f])),
   eventById: new Map(MOMENTS_1789.map((e) => [e.id, e])),
-  journeyById: new Map(JOURNEYS.map((j) => [j.id, j]))
+  journeyById: new Map(JOURNEYS.map((j) => [j.id, j])),
+  instById: new Map(atlasStore.institutions.map((i) => [i.id, i])),
+  ideaById: new Map(atlasStore.ideas.map((i) => [i.id, i]))
 };
 const locById = BASE_STORE.locById;
 const figById = BASE_STORE.figById;
@@ -148,7 +154,8 @@ document.querySelectorAll('.scroll-chapter-btn').forEach((btn) => {
     dismissLanding('explore');
     const pill = document.querySelector(`.year-pill[data-year="${yr}"]`);
     if (pill) pill.click();
-    setFolioOpen(false);
+    handleSelectAct(yr);
+    setFolioOpen(true);
   });
 });
 
@@ -475,16 +482,68 @@ applyLanguage(getLang()).then(() => {
 
 function handlePortraitSelect(figId) {
   pausePlayback();
+  state.selectedActYear = null;
+  state.selectedInstitutionId = null;
+  state.selectedLocationId = null;
   state.selectedFigureId = figId;
+  setFolioOpen(true);
   setMode('explore');
 }
 
 function handleLocationSelect(loc) {
   pausePlayback();
+  state.selectedActYear = null;
+  state.selectedInstitutionId = null;
   state.selectedFigureId = null;
   state.selectedLocationId = loc.id;
+  setFolioOpen(true);
   setMode('explore');
   atlasMap.focusLocation(loc.coords, getLocationZoom(loc, 13.6));
+}
+
+function handleSelectInstitution(instId) {
+  pausePlayback();
+  state.selectedActYear = null;
+  state.selectedFigureId = null;
+  state.selectedLocationId = null;
+  state.selectedInstitutionId = instId;
+  setFolioOpen(true);
+  setMode('explore');
+  const inst = atlasStore.getInstitution(instId);
+  const hq = inst ? locById.get(inst.headquartersLocationId) : null;
+  if (hq) atlasMap.focusLocation(hq.coords, getLocationZoom(hq, 13.6));
+}
+
+function handleSelectAct(year) {
+  pausePlayback();
+  state.selectedFigureId = null;
+  state.selectedLocationId = null;
+  state.selectedInstitutionId = null;
+  state.selectedActYear = year;
+  setFolioOpen(true);
+  setMode('explore');
+  const act = ACTS.find((a) => a.year === year);
+  if (act?.recommendedScale && act.recommendedScale !== state.viewScale) {
+    state.viewScale = act.recommendedScale;
+    if (scaleBtn) {
+      scaleBtn.setAttribute('aria-pressed', String(state.viewScale === 'national'));
+      scaleBtn.textContent = state.viewScale === 'national' ? t('parisView') : t('franceView');
+    }
+    atlasMap.setViewScale(state.viewScale);
+  }
+}
+
+function handleSelectEventById(eventId) {
+  const idx = MOMENTS_1789.findIndex((m) => m.id === eventId);
+  if (idx >= 0) {
+    state.selectedActYear = null;
+    state.selectedInstitutionId = null;
+    state.selectedFigureId = null;
+    state.selectedLocationId = null;
+    setFolioOpen(true);
+    setMode('explore');
+    setMoment(idx);
+  }
 }
 
 function render() {
@@ -503,7 +562,9 @@ function render() {
 
   let activeLocationIds = moment.activeLocationIds;
   let selectedLocationId = state.selectedLocationId;
+  const activeAct = data.ACTS.find((a) => a.year === (state.selectedActYear || yr));
   if (state.mode === 'journey') {
+    atlasMap.setActGeography([]);
     const journey = data.journeyById.get(state.journeyId);
     const stop = journey.stops[state.journeyStopIndex];
     activeLocationIds = journey.stops.slice(0, state.journeyStopIndex + 1).map((s) => s.locationId);
@@ -512,14 +573,18 @@ function render() {
     const stopLoc = data.locById.get(stop.locationId);
     if (stopLoc) atlasMap.setTravelerPosition(stopLoc.coords);
   } else if (state.mode === 'ideas') {
+    atlasMap.setActGeography([]);
     const idea = data.IDEAS.find((i) => i.id === state.selectedIdeaId) || data.IDEAS[0];
     const linkedEvents = (idea.eventIds || []).map((id) => data.eventById.get(id)).filter(Boolean);
     activeLocationIds = [...new Set(linkedEvents.flatMap((ev) => ev.locationIds || []))];
   } else if (state.mode === 'city') {
+    atlasMap.setActGeography([]);
     activeLocationIds =
       state.cityTheme === 'all'
         ? data.LOCATIONS.map((l) => l.id)
         : data.LOCATIONS.filter((l) => l.theme === state.cityTheme).map((l) => l.id);
+  } else {
+    atlasMap.setActGeography(activeAct?.axisCoords || []);
   }
 
   atlasMap.updateHighlights({ activeLocationIds, selectedLocationId });
@@ -529,16 +594,31 @@ function render() {
       container: panels.explore,
       state,
       moments: data.MOMENTS_1789,
+      acts: data.ACTS,
       locById: data.locById,
       figById: data.figById,
+      eventById: data.eventById,
+      instById: data.instById,
+      ideaById: data.ideaById,
+      hydrateSources: atlasStore.hydrateSources,
       getRelationshipsForFigure: atlasStore.getRelationshipsForFigure,
       onClearSelection: () => {
         state.selectedFigureId = null;
         state.selectedLocationId = null;
+        state.selectedInstitutionId = null;
+        state.selectedActYear = null;
         render();
       },
+      onSelectAct: handleSelectAct,
+      onSelectEvent: handleSelectEventById,
       onSelectLocation: handleLocationSelect,
       onSelectFigure: handlePortraitSelect,
+      onSelectInstitution: handleSelectInstitution,
+      onSelectIdea: (ideaId) => {
+        state.selectedIdeaId = ideaId;
+        setFolioOpen(true);
+        setMode('ideas');
+      },
       onOpen3D: (media3D) => modal3d.open(media3D)
     });
   }
@@ -553,7 +633,8 @@ function render() {
         state.cityTheme = theme;
         render();
       },
-      onSelectLocation: handleLocationSelect
+      onSelectLocation: handleLocationSelect,
+      onSelectInstitution: handleSelectInstitution
     });
   }
   if (state.mode === 'ideas') {

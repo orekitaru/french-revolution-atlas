@@ -34,6 +34,7 @@ const institutions = readJson('institutions.json');
 const ideas = readJson('ideas.json');
 const relationships = readJson('relationships.json');
 const journeys = readJson('journeys.json');
+const acts = readJson('acts.json');
 
 const sourceIds = new Set(sources.map((s) => s.id));
 const locationIds = new Set(locations.map((l) => l.id));
@@ -64,6 +65,7 @@ checkUniqueIds(institutions, 'institutions');
 checkUniqueIds(ideas, 'ideas');
 checkUniqueIds(relationships, 'relationships');
 checkUniqueIds(journeys, 'journeys');
+checkUniqueIds(acts, 'acts');
 
 function checkDate(date, ctx) {
   if (!date || typeof date !== 'object') {

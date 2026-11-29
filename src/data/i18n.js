@@ -150,7 +150,21 @@ export const UI_STRINGS = {
     noSearchMatches: 'No matching records (1789–1792)',
     readingPause: 'Reading pause:',
     remainingSec: 's remaining (scrolls auto-pause)',
-    movingAlongRoute: 'Moving along route…'
+    movingAlongRoute: 'Moving along route…',
+    actChapterKicker: 'Documentary Chapter',
+    centralQuestion: 'Central Historical Question',
+    coreContradiction: 'Core Tension & Contradiction',
+    shiftingGeography: 'Shifting Revolutionary Geography',
+    transitionToNext: 'How This Led to the Next Act',
+    viewActChapter: 'Act Chapter →',
+    precedingEvents: 'Preceded By (Causes & Triggers)',
+    consequenceEvents: 'Led To (Consequences)',
+    institutionsInvolved: 'Institutions Transformed',
+    ideasInDebate: 'Political Ideas at Stake',
+    institutionFolio: 'Revolutionary Institution',
+    headquartersLabel: 'Headquarters',
+    activePeriodLabel: 'Active Period',
+    relatedEventsLabel: 'Linked Historical Events'
   },
   fr: {
     atlasKicker: 'Atlas Historique · Paris, Versailles & France (1789–1792)',
@@ -290,7 +304,21 @@ export const UI_STRINGS = {
     noSearchMatches: 'Aucun résultat correspondant (1789–1792)',
     readingPause: 'Pause lecture :',
     remainingSec: 's restantes (pause au défilement)',
-    movingAlongRoute: 'Déplacement sur l’itinéraire…'
+    movingAlongRoute: 'Déplacement sur l’itinéraire…',
+    actChapterKicker: 'Chapitre documentaire',
+    centralQuestion: 'Question historique centrale',
+    coreContradiction: 'Tension et contradiction',
+    shiftingGeography: 'Géographie en mutation',
+    transitionToNext: 'Vers l’acte suivant',
+    viewActChapter: 'Chapitre de l’acte →',
+    precedingEvents: 'Précédé par (causes)',
+    consequenceEvents: 'A mené à (conséquences)',
+    institutionsInvolved: 'Institutions impliquées',
+    ideasInDebate: 'Idées politiques en jeu',
+    institutionFolio: 'Institution révolutionnaire',
+    headquartersLabel: 'Siège',
+    activePeriodLabel: 'Période d’activité',
+    relatedEventsLabel: 'Événements liés'
   },
   ar: {
     atlasKicker: 'الأطلس التاريخي · باريس، فرساي وفرنسا (1789–1792)',
@@ -430,7 +458,21 @@ export const UI_STRINGS = {
     noSearchMatches: 'لا توجد سجلات مطابقة (1789–1792)',
     readingPause: 'وقفة قراءة:',
     remainingSec: 'ث متبقية (يتوقف عند التمرير)',
-    movingAlongRoute: 'جارٍ التحرك على المسار…'
+    movingAlongRoute: 'جارٍ التحرك على المسار…',
+    actChapterKicker: 'فصل وثائقي',
+    centralQuestion: 'السؤال التاريخي المحوري',
+    coreContradiction: 'التوتر والتناقض الجوهري',
+    shiftingGeography: 'تحوّل الجغرافيا الثورية',
+    transitionToNext: 'كيف قاد هذا إلى الفصل التالي',
+    viewActChapter: 'فصل المرحلة ←',
+    precedingEvents: 'سبقه (الأسباب والممهدات)',
+    consequenceEvents: 'أدى إلى (النتائج)',
+    institutionsInvolved: 'المؤسسات المتأثرة',
+    ideasInDebate: 'الأفكار السياسية المطروحة',
+    institutionFolio: 'مؤسسة ثورية',
+    headquartersLabel: 'المقر',
+    activePeriodLabel: 'فترة النشاط',
+    relatedEventsLabel: 'الأحداث المرتبطة'
   }
 };
 
@@ -519,6 +561,7 @@ export function getLocalizedAtlasData(base) {
   const CITY_CONTEXT_1789 = dict.cityContext
     ? { ...base.CITY_CONTEXT_1789, ...dict.cityContext }
     : base.CITY_CONTEXT_1789;
+  const ACTS = (base.ACTS || []).map((a) => localizeObj('acts', a));
 
   const result = {
     MOMENTS_1789,
@@ -528,10 +571,13 @@ export function getLocalizedAtlasData(base) {
     IDEAS,
     JOURNEYS,
     CITY_CONTEXT_1789,
+    ACTS,
     locById: new Map(LOCATIONS.map((l) => [l.id, l])),
     figById: new Map(FIGURES.map((f) => [f.id, f])),
     eventById: new Map(MOMENTS_1789.map((e) => [e.id, e])),
-    journeyById: new Map(JOURNEYS.map((j) => [j.id, j]))
+    journeyById: new Map(JOURNEYS.map((j) => [j.id, j])),
+    instById: new Map(INSTITUTIONS.map((i) => [i.id, i])),
+    ideaById: new Map(IDEAS.map((i) => [i.id, i]))
   };
   localizedCache.set(currentLang, result);
   return result;

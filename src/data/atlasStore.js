@@ -7,6 +7,7 @@ import ideas from './model/ideas.json';
 import relationships from './model/relationships.json';
 import journeys from './model/journeys.json';
 import cityContext from './model/cityContext.json';
+import acts from './model/acts.json';
 
 export const EVIDENCE_LEVELS = {
   documented: {
@@ -170,6 +171,10 @@ export const JOURNEYS = journeys.map((j) => ({
 }));
 
 export const CITY_CONTEXT_1789 = cityContext;
+export const ACTS = acts.map((act) => ({
+  ...act,
+  sources: hydrateSources(act.sourceIds || [])
+}));
 
 export const atlasStore = {
   sources,
@@ -181,6 +186,7 @@ export const atlasStore = {
   relationships,
   journeys,
   cityContext,
+  acts: ACTS,
 
   getSource: (id) => sourceById.get(id) || null,
   getLocation: (id) => locationById.get(id) || null,

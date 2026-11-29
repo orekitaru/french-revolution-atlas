@@ -15,7 +15,8 @@ export function renderCityView({
   locations,
   institutions,
   onThemeChange,
-  onSelectLocation
+  onSelectLocation,
+  onSelectInstitution
 }) {
   container.innerHTML = `
     <p class="dossier-kicker">${t('urbanSnapshot')}</p>
@@ -33,17 +34,8 @@ export function renderCityView({
         )
         .join('')}
     </div>
-    <details class="archival-details">
-      <summary>${t('revolutionaryInstitutions')} (${institutions.length})</summary>
-      <ul class="perspectives-list">
-        ${institutions
-          .map(
-            (inst) =>
-              `<li><strong>${inst.name} (${inst.activeRange?.display || ''})</strong>${inst.description}</li>`
-          )
-          .join('')}
-      </ul>
-    </details>
+    <p class="section-label" style="margin-top:0.9rem;">${t('revolutionaryInstitutions')} (${institutions.length})</p>
+    <div class="pill-list" id="city-institutions"></div>
     <p class="section-label" id="city-theme-heading" style="margin-top:0.9rem;"></p>
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">
       ${CITY_THEMES
@@ -86,6 +78,18 @@ export function renderCityView({
       if (onThemeChange) onThemeChange(nextTheme);
     });
   });
+
+  const instList = container.querySelector('#city-institutions');
+  if (instList) {
+    institutions.forEach((inst) => {
+      instList.appendChild(
+        createEntityPill({
+          label: `${inst.name} (${inst.activeRange?.display || ''})`,
+          onClick: () => onSelectInstitution && onSelectInstitution(inst.id)
+        })
+      );
+    });
+  }
 
   updateFilteredLandmarks(cityTheme);
 }

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "act-1789",
+    "year": "1789",
+    "actLabel": "ACT I · 1789",
+    "title": "Collapse of the Ancien Régime",
+    "centralQuestion": "How did a royal fiscal crisis at Versailles become a popular and constitutional revolution centered in Paris?",
+    "context": "Facing state bankruptcy, Louis XVI convened the Estates-General for the first time since 1614. Within five months, parliamentary deadlock at Versailles, bread scarcity in Paris, and fear of royal troop encirclement fused elite constitutional reform with armed urban and rural insurrection.",
+    "contradiction": "The National Assembly proclaimed universal rights on August 26 while relying on Parisian crowds to protect it from the Crown—yet moderate deputies immediately feared the street power that had saved them.",
+    "geographySummary": "Power shifted physically from the royal court at Versailles (Menus-Plaisirs) into Paris (Palais-Royal, Invalides, Bastille, Hôtel de Ville), while the Great Fear carried the upheaval across rural France before dragging King and Assembly back to the Tuileries in October.",
+    "transitionToNext": "Having dismantled feudalism and relocated to Paris, the Assembly now faced the monumental task of building a unified constitutional state out of France's patchwork of provinces and church lands.",
+    "recommendedScale": "paris",
+    "axisLabel": "1789 Axis: Versailles ↔ Paris Insurrection",
+    "axisCoords": [
+      [2.1204, 48.8049],
+      [2.3275, 48.8635],
+      [2.3522, 48.8566],
+      [2.3691, 48.8531]
+    ],
+    "keyEventIds": ["may-05", "jun-20", "jul-14-bastille", "aug-04", "aug-26", "oct-06"],
+    "keyFigureIds": ["louis-xvi", "abbe-sieyes", "camille-desmoulins", "marquis-de-lafayette", "jean-sylvain-bailly"],
+    "institutionIds": ["estates-general", "national-constituent-assembly", "paris-commune", "national-guard"],
+    "ideaIds": ["popular-sovereignty", "press-freedom", "feudal-abolition", "womens-equality"],
+    "sourceIds": ["src-archives-parlementaires-v8", "src-declaration-rights-1789", "src-doyle-oxford"]
+  },
+  {
+    "id": "act-1790",
+    "year": "1790",
+    "actLabel": "ACT II · 1790",
+    "title": "Reorganizing France",
+    "centralQuestion": "Could rational administrative and religious reform unify France, or did it create deeper national divisions?",
+    "context": "With the King installed in the Tuileries, the Constituent Assembly abolished historic provinces, parlements, and noble titles, redrawing the kingdom into 83 départements and nationalizing Church property to back the assignat currency.",
+    "contradiction": "The same Assembly that celebrated national unity at the Fête de la Fédération on July 14, 1790 also demanded a clerical oath in November and backed violent military suppression at Nancy in August—alienating both devout Catholics and radical soldiers.",
+    "geographySummary": "Revolutionary politics expanded from Parisian clubs (Jacobins, Cordeliers) across all 83 départements—visible in provincial capitals like Lyon, Nantes, and Marseille, and in garrison mutinies such as Nancy.",
+    "transitionToNext": "The clerical oath split parishes across France and convinced Louis XVI that he could no longer rule in good conscience under the Assembly's decrees.",
+    "recommendedScale": "national",
+    "axisLabel": "1790 Axis: Paris ↔ 83 Départements & Garrisons",
+    "axisCoords": [
+      [2.3264, 48.8655],
+      [6.1844, 48.6921],
+      [4.8357, 45.764],
+      [-1.5536, 47.2184]
+    ],
+    "keyEventIds": ["1790-02-26-departements", "1790-07-12-clergy", "1790-07-14-federation", "1790-08-31-nancy", "1790-11-27-clergy-oath"],
+    "keyFigureIds": ["abbe-sieyes", "marquis-de-lafayette", "maximilien-robespierre", "jean-paul-marat"],
+    "institutionIds": ["national-constituent-assembly", "jacobin-club", "cordeliers-club"],
+    "ideaIds": ["constitutional-monarchy", "popular-sovereignty"],
+    "sourceIds": ["src-decret-departements-1790", "src-constitution-civile-1790", "src-decret-serment-1790", "src-doyle-oxford"]
+  },
+  {
+    "id": "act-1791",
+    "year": "1791",
+    "actLabel": "ACT III · 1791",
+    "title": "Constitutional Monarchy in Crisis",
+    "centralQuestion": "Could a constitutional monarchy survive once the King tried to flee the Revolution?",
+    "context": "On the night of June 20, 1791, Louis XVI and the royal family fled the Tuileries in disguise toward royalist troops on the eastern frontier, leaving behind a manifesto repudiating the Revolution. Halted at Varennes, the King was brought back to Paris under guard.",
+    "contradiction": "Moderate constitutionalists invented the legal fiction that the King had been 'abducted' and fired on republican petitioners at the Champ de Mars on July 17—enacting the 1791 Constitution for a monarch who had already rejected it.",
+    "geographySummary": "The eastern post-road from Paris to Varennes-en-Argonne exposed the vulnerability of France's borders, while in Paris the Jacobin Club split (creating the Feuillants) and Avignon voted to join France.",
+    "transitionToNext": "The newly elected Legislative Assembly took office in October 1791 amid mutual distrust between King, Feuillants, Brissotin war advocates, and radical Parisian sections.",
+    "recommendedScale": "national",
+    "axisLabel": "1791 Axis: Tuileries ↔ Varennes Frontier",
+    "axisCoords": [
+      [2.3275, 48.8635],
+      [4.0317, 49.2583],
+      [5.0358, 49.2281],
+      [2.2983, 48.8556]
+    ],
+    "keyEventIds": ["1791-06-20-varennes", "1791-07-17-champ-de-mars", "1791-09-03-constitution", "1791-09-14-avignon"],
+    "keyFigureIds": ["louis-xvi", "jean-baptiste-drouet", "marquis-de-lafayette", "jean-sylvain-bailly", "olympe-de-gouges"],
+    "institutionIds": ["feuillants-club", "cordeliers-club", "legislative-assembly"],
+    "ideaIds": ["constitutional-monarchy", "republicanism", "womens-equality"],
+    "sourceIds": ["src-varennes-1791", "src-petition-champ-de-mars-1791", "src-constitution-1791", "src-tackett-varennes"]
+  },
+  {
+    "id": "act-1792",
+    "year": "1792",
+    "actLabel": "ACT IV · 1792",
+    "title": "War & Birth of the Republic",
+    "centralQuestion": "How did foreign war transform a faltering constitutional monarchy into a democratic Republic?",
+    "context": "In April 1792, Brissotin deputies and Louis XVI alike backed war against Austria—for opposite reasons. Early military defeats and the threatening Brunswick Manifesto convinced Parisian sections and provincial fédérés that the court was betraying the nation.",
+    "contradiction": "The insurrection of August 10 overthrew the throne and ushered in universal male suffrage, yet wartime panic simultaneously produced the September Massacres in Paris's prisons just days before citizen-soldiers halted the Prussian advance at Valmy.",
+    "geographySummary": "Strategic pressure on the northeastern frontier (Verdun, Valmy) rebounded directly onto Paris (Tuileries, Hôtel de Ville, Abbaye Prison, Salle du Manège), uniting provincial fédérés from Marseille and Brest with Parisian sans-culottes.",
+    "transitionToNext": "On September 21–22, 1792, the newly elected National Convention abolished the monarchy and proclaimed Year I of the French Republic—opening a new era of revolutionary war and political struggle.",
+    "recommendedScale": "national",
+    "axisLabel": "1792 Axis: Paris ↔ Valmy & Northeastern Front",
+    "axisCoords": [
+      [2.3264, 48.8655],
+      [2.3275, 48.8635],
+      [4.7731, 49.08]
+    ],
+    "keyEventIds": ["1792-04-20-war", "1792-07-25-brunswick", "1792-08-10-insurrection", "1792-09-02-september", "1792-09-20-valmy", "1792-09-21-republic"],
+    "keyFigureIds": ["jacques-pierre-brissot", "georges-danton", "maximilien-robespierre", "louis-xvi"],
+    "institutionIds": ["legislative-assembly", "insurrectionary-commune", "national-convention"],
+    "ideaIds": ["revolutionary-war", "republicanism", "popular-sovereignty"],
+    "sourceIds": ["src-war-declaration-1792", "src-brunswick-1792", "src-aug10-1792", "src-valmy-1792", "src-republic-1792", "src-doyle-oxford"]
+  }
+]
