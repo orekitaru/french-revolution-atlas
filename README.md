@@ -26,6 +26,19 @@ An interactive historical atlas, digital archive, and documentary-style storytel
 
 ---
 
+## Sharing the Website with a Viewer
+
+Because `vite.config.js` uses `base: './'`, the built `dist/` folder is completely portable and runs on any static host without a backend:
+
+1. **Fastest (Instant Link, No Account Needed):**
+   - Run `npm.cmd run build` (already built in `dist/`).
+   - Drag and drop the `dist/` folder onto [Netlify Drop](https://app.netlify.com/drop) to get a shareable `https://...` link immediately.
+2. **GitHub Pages (Automatic via Included Workflow):**
+   - Push this repository to GitHub (`master` or `main`).
+   - In **Settings → Pages**, set **Source** to **GitHub Actions**. The included `.github/workflows/deploy.yml` validates the data, builds `dist/`, and publishes the live site automatically.
+
+---
+
 ## Project Structure
 
 - `index.html` — Page shell, semantic landmarks, and native `<dialog>` modals.
