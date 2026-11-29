@@ -92,17 +92,19 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
         {
           id: 'parchment-base',
           type: 'background',
-          paint: { 'background-color': '#ece3cf' }
+          paint: { 'background-color': '#e4cda3' }
         },
         {
           id: 'osm-engraved',
           type: 'raster',
           source: 'osm',
           paint: {
-            'raster-opacity': 0.52,
+            'raster-opacity': 0.5,
             'raster-saturation': -0.92,
-            'raster-contrast': 0.15,
-            'raster-brightness-min': 0.18
+            'raster-contrast': 0.22,
+            'raster-brightness-min': 0.14,
+            'raster-brightness-max': 0.9,
+            'raster-hue-rotate': 20
           }
         },
         {

@@ -1,30 +1,30 @@
 :root {
-  --parchment-bg: #f7f4ec;
-  --parchment-surface: #fdfbf6;
-  --parchment-card: #efeadf;
-  --parchment-border: rgba(17, 16, 14, 0.22);
-  --ink-primary: #11100e;
-  --ink-secondary: #3f3a34;
-  --ink-muted: #585148;
-  --carmine: #c8231a;
-  --carmine-soft: rgba(200, 35, 26, 0.09);
-  --prussian: #13294b;
-  --prussian-soft: rgba(19, 41, 75, 0.09);
-  --gold: #a67c2e;
+  --parchment-bg: #efe0bf;
+  --parchment-surface: rgba(247, 236, 211, 0.94);
+  --parchment-card: rgba(235, 218, 182, 0.85);
+  --parchment-border: rgba(92, 60, 28, 0.28);
+  --ink-primary: #22150c;
+  --ink-secondary: #432d1a;
+  --ink-muted: #654a30;
+  --carmine: #7c1f19;
+  --carmine-soft: rgba(124, 31, 25, 0.1);
+  --prussian: #263445;
+  --prussian-soft: rgba(38, 52, 69, 0.1);
+  --gold: #8c6223;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'IM Fell English', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IM Fell English SC', 'EB Garamond', Georgia, serif;
 
-  --shadow-atlas: 0 18px 48px rgba(17, 16, 14, 0.16);
-  --shadow-soft: 0 2px 8px rgba(17, 16, 14, 0.08);
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-pill: 2px;
+  --shadow-atlas: 0 18px 48px rgba(17, 16, 14, 0.22);
+  --shadow-soft: 0 2px 8px rgba(17, 16, 14, 0.12);
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-pill: 1px;
 }
 
 .atlas-shell[data-year="1792"] {
-  --parchment-bg: #f2eee6;
+  --parchment-bg: #ead9b6;
 }
 
 *,
@@ -38,11 +38,15 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--parchment-bg);
+  background: radial-gradient(circle at 50% 45%, #362417 0%, #140c07 100%);
   color: var(--ink-primary);
   font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.55;
+}
+
+body {
+  padding: 12px 18px;
 }
 
 .sr-only {
@@ -59,7 +63,10 @@ body {
 .atlas-shell {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  height: 100dvh;
+  height: 100%;
+  background: url('../assets/folded-sheet.jpg') center / 100% 100% no-repeat;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+  padding: 4px 10px;
   overflow: hidden;
 }
 
@@ -67,8 +74,8 @@ body {
 .atlas-header {
   display: flex;
   flex-direction: column;
-  background: var(--parchment-surface);
-  border-block-end: 2px solid var(--parchment-border);
+  background: transparent;
+  border-block-end: 1px solid var(--parchment-border);
   z-index: 10;
 }
 
@@ -78,8 +85,8 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.3rem 1.25rem;
-  border-block-end: 1px solid var(--parchment-border);
-  background: var(--parchment-bg);
+  border-block-end: 1px solid rgba(92, 60, 28, 0.18);
+  background: transparent;
 }
 
 .masthead-main {
@@ -341,8 +348,8 @@ body {
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 18px 22px;
-  background: url('../assets/folded-map-desk.jpg') center / cover no-repeat;
+  padding: 6px 14px;
+  background: transparent;
   transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
@@ -354,19 +361,27 @@ body {
 .atlas-map {
   width: 100%;
   height: 100%;
-  background: #e8dcc2;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  background: transparent;
+  box-shadow: none;
   z-index: 1;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .map-folds-overlay {
   position: absolute;
-  inset: 18px 22px;
+  inset: 0;
   pointer-events: none;
   z-index: 4;
   background: url('../assets/folded-overlay.png') center / 100% 100% no-repeat;
   mix-blend-mode: multiply;
-  opacity: 0.72;
+  opacity: 0.56;
 }
 
 .map-stage .maplibregl-ctrl-top-left {
@@ -1325,9 +1340,9 @@ body {
   grid-template-columns: 240px 1fr;
   align-items: center;
   gap: 1.25rem;
-  padding: 0.6rem 1.25rem;
-  background: var(--parchment-surface);
-  border-block-start: 2px solid var(--parchment-border);
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  border-block-start: 1px solid var(--parchment-border);
   z-index: 10;
 }
 
@@ -1951,9 +1966,13 @@ dialog::backdrop {
   .map-year-watermark {
     display: none;
   }
+  body {
+    padding: 0;
+  }
   .atlas-shell {
     height: auto;
     min-height: 100dvh;
+    padding: 0;
     overflow-y: auto;
   }
   .atlas-main {
