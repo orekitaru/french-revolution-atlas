@@ -244,22 +244,20 @@ body {
 
 .map-cinema-caption {
   position: absolute;
-  inset-block-end: 2.7rem;
+  inset-block-end: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 7;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.48rem 0.95rem;
-  background: rgba(250, 244, 230, 0.95);
+  gap: 0.85rem;
+  padding: 0.42rem 0.85rem;
+  background: rgba(246, 236, 214, 0.86);
   color: var(--ink-primary);
-  border: 1px solid rgba(122, 86, 46, 0.52);
-  outline: 1px solid rgba(122, 86, 46, 0.22);
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: 0 6px 20px rgba(42, 26, 12, 0.18);
-  max-width: min(640px, 90vw);
+  border: 1px solid rgba(92, 60, 28, 0.42);
+  border-radius: 1px;
+  box-shadow: 0 2px 10px rgba(42, 26, 12, 0.14);
+  max-width: min(620px, 88vw);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
@@ -281,7 +279,7 @@ body {
 
 .cinema-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -291,50 +289,49 @@ body {
 
 .cinema-caption-btn {
   appearance: none;
-  padding: 0.24rem 0.65rem;
-  background: #7c1f19;
-  border: 1px solid #591410;
-  border-radius: 2px;
-  color: #fbf5e8;
+  padding: 0.18rem 0.5rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid #7c1f19;
+  border-radius: 0;
+  color: #7c1f19;
   font-family: var(--font-serif);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 0.84rem;
+  font-style: italic;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .cinema-caption-btn:hover {
-  background: #962821;
+  color: #4e120e;
+  border-bottom-color: #4e120e;
 }
 
 .folio-toggle-btn {
   position: absolute;
-  inset-block-start: 40px;
-  inset-inline-end: 26px;
+  inset-block-start: 28px;
+  inset-inline-end: 32px;
   z-index: 7;
   appearance: none;
-  padding: 0.34rem 0.78rem;
-  background: rgba(250, 244, 230, 0.94);
-  border: 1px solid rgba(122, 86, 46, 0.55);
-  outline: 1px solid rgba(122, 86, 46, 0.2);
-  outline-offset: 2px;
-  border-radius: 2px;
+  padding: 0.3rem 0.68rem;
+  background: rgba(246, 236, 214, 0.82);
+  border: 1px solid rgba(92, 60, 28, 0.42);
+  border-radius: 1px;
   font-family: var(--font-serif);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ink-primary);
-  box-shadow: 0 3px 10px rgba(42, 26, 12, 0.14);
   cursor: pointer;
 }
 
 .atlas-main.is-folio-collapsed .folio-toggle-btn {
-  inset-inline-end: 26px;
+  inset-inline-end: 32px;
 }
 
 .folio-toggle-btn:hover {
-  background: #7c1f19;
+  background: rgba(124, 31, 25, 0.9);
   border-color: #591410;
   color: #fbf5e8;
 }
@@ -344,8 +341,8 @@ body {
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 20px 14px;
-  background: radial-gradient(circle at 50% 45%, #d6c8ad 0%, #b7a685 100%);
+  padding: 18px 22px;
+  background: url('../assets/folded-map-desk.jpg') center / cover no-repeat;
   transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
@@ -357,94 +354,49 @@ body {
 .atlas-map {
   width: 100%;
   height: 100%;
-  background: #ebe2ce;
+  background: #e8dcc2;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
   z-index: 1;
 }
 
-.map-parchment-tint {
+.map-folds-overlay {
   position: absolute;
-  inset: 20px 14px;
+  inset: 18px 22px;
   pointer-events: none;
   z-index: 4;
-  box-shadow:
-    inset 0 18px 28px -10px rgba(76, 48, 22, 0.38),
-    inset 0 -18px 28px -10px rgba(76, 48, 22, 0.38),
-    inset 26px 0 32px -12px rgba(76, 48, 22, 0.32),
-    inset -26px 0 32px -12px rgba(76, 48, 22, 0.32);
-  background: radial-gradient(ellipse at center, rgba(244, 232, 206, 0.02) 55%, rgba(168, 124, 72, 0.16) 100%);
-}
-
-.map-scroll-top,
-.map-scroll-bottom {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  pointer-events: none;
-  z-index: 6;
-}
-
-.map-scroll-top {
-  top: 0;
-  height: clamp(32px, 4.8vh, 44px);
-  background: url('../assets/parchment-top.png') center top / 100% 100% no-repeat;
-  filter: drop-shadow(0 5px 10px rgba(42, 26, 12, 0.34));
-}
-
-.map-scroll-bottom {
-  bottom: 0;
-  height: clamp(30px, 4.5vh, 42px);
-  background: url('../assets/parchment-bottom.png') center bottom / 100% 100% no-repeat;
-  filter: drop-shadow(0 -5px 10px rgba(42, 26, 12, 0.34));
-}
-
-.map-scroll-left,
-.map-scroll-right {
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  width: clamp(20px, 2.2vw, 30px);
-  pointer-events: none;
-  z-index: 5;
-}
-
-.map-scroll-left {
-  left: 6px;
-  background: url('../assets/parchment-left.png') left center / 100% 100% no-repeat;
-}
-
-.map-scroll-right {
-  right: 6px;
-  background: url('../assets/parchment-right.png') right center / 100% 100% no-repeat;
+  background: url('../assets/folded-overlay.png') center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
 }
 
 .map-stage .maplibregl-ctrl-top-left {
-  top: 22px;
-  left: 14px;
+  top: 26px;
+  left: 30px;
 }
 
 .map-stage .maplibregl-ctrl-group {
-  background: rgba(250, 244, 230, 0.92);
-  border: 1px solid rgba(122, 86, 46, 0.48);
-  border-radius: 2px;
-  box-shadow: 0 2px 8px rgba(42, 26, 12, 0.14);
+  background: rgba(246, 236, 214, 0.86);
+  border: 1px solid rgba(92, 60, 28, 0.42);
+  border-radius: 1px;
+  box-shadow: none;
 }
 
 .map-stage .maplibregl-ctrl-bottom-right {
-  bottom: 22px;
-  right: 16px;
+  bottom: 24px;
+  right: 30px;
 }
 
 .map-year-watermark {
   position: absolute;
-  inset-block-start: 2.5rem;
-  inset-inline-start: 4.2rem;
+  inset-block-start: 2rem;
+  inset-inline-start: 4.5rem;
   font-family: var(--font-display);
   font-size: clamp(4.5rem, 9.5vw, 8.2rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.02em;
-  color: #5c3e20;
-  opacity: 0.12;
+  color: #4f341a;
+  opacity: 0.13;
   pointer-events: none;
   user-select: none;
   z-index: 2;
@@ -461,19 +413,17 @@ body {
 
 .map-legend {
   position: absolute;
-  inset-block-end: 2.9rem;
-  inset-inline-start: 1.9rem;
+  inset-block-end: 28px;
+  inset-inline-start: 32px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  padding: 0.35rem 0.7rem;
-  background: rgba(252, 248, 239, 0.95);
-  border: 1px solid var(--parchment-border);
-  outline: 1px solid rgba(142, 105, 40, 0.22);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
+  gap: 0.65rem;
+  padding: 0.28rem 0.6rem;
+  background: rgba(246, 236, 214, 0.84);
+  border: 1px solid rgba(92, 60, 28, 0.38);
+  border-radius: 1px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
   color: var(--ink-secondary);
   z-index: 6;
 }
@@ -519,18 +469,16 @@ body {
 
 .atlas-neatline {
   position: absolute;
-  inset: 40px 24px;
+  inset: 24px 28px;
   pointer-events: none;
-  border: 1px solid rgba(142, 105, 40, 0.38);
-  outline: 1px solid rgba(142, 105, 40, 0.18);
-  outline-offset: 3px;
+  border: 1px solid rgba(92, 60, 28, 0.3);
   z-index: 3;
 }
 
 .compass-rose {
   position: absolute;
-  inset-block-end: 4rem;
-  inset-inline-end: 1.9rem;
+  inset-block-end: 3.6rem;
+  inset-inline-end: 2rem;
   pointer-events: none;
   z-index: 4;
   filter: drop-shadow(0 2px 6px rgba(34, 28, 22, 0.18));
@@ -1785,7 +1733,7 @@ dialog::backdrop {
   color: var(--ink-muted);
 }
 
-/* Unrolling Parchment Scroll Opening */
+/* Unfolding 8-Panel Parchment Map Opening */
 .landing-overlay {
   position: fixed;
   inset: 0;
@@ -1793,8 +1741,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1.25rem;
-  background: radial-gradient(circle at 50% 45%, #2b2119 0%, #120d09 100%);
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 45%, #362417 0%, #140c07 100%);
   overflow-y: auto;
 }
 
@@ -1803,99 +1751,105 @@ dialog::backdrop {
 }
 
 .scroll-stage {
-  max-width: 680px;
+  max-width: min(920px, 92vw);
   width: 100%;
-  padding: clamp(78px, 11vh, 114px) clamp(52px, 6.5vw, 88px) clamp(74px, 10.5vh, 108px);
-  background: url('../assets/parchment-scroll.png') center / 100% 100% no-repeat;
-  filter: drop-shadow(0 28px 64px rgba(0, 0, 0, 0.72));
+  min-height: clamp(460px, 64vh, 610px);
+  padding: clamp(42px, 6vh, 64px) clamp(44px, 5vw, 72px);
+  background: url('../assets/folded-sheet.jpg') center / 100% 100% no-repeat;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  transform-origin: top center;
-  animation: unrollScroll 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+  animation: unrollScroll 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes unrollScroll {
   from {
     opacity: 0;
-    transform: translateY(-22px) scaleY(0.84);
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scaleY(1);
+    transform: scale(1);
   }
 }
 
 .scroll-parchment {
   width: 100%;
-  padding: 0.4rem 0.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: center;
+  gap: 1.2rem;
 }
 
 .scroll-kicker {
   display: block;
   font-family: var(--font-serif);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: #7c1f19;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .scroll-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.05;
-  margin: 0 0 0.5rem;
+  line-height: 1.04;
+  margin: 0 0 0.45rem;
   color: #24170e;
 }
 
 .scroll-subtitle {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-style: italic;
-  color: #543d27;
-  margin: 0 auto 1.35rem;
-  padding-bottom: 0.85rem;
-  max-width: 440px;
-  border-bottom: 1px solid rgba(110, 74, 38, 0.28);
+  color: #4f3822;
+  margin: 0 auto 0.6rem;
+  max-width: 520px;
 }
 
 .scroll-chapters {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  max-width: 440px;
-  margin: 0 auto 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  width: 100%;
+  margin: 0.4rem auto;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(92, 60, 28, 0.25);
+  border-bottom: 1px solid rgba(92, 60, 28, 0.25);
 }
 
 .scroll-chapter-btn {
   width: 100%;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.62rem 0.6rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.6rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(110, 74, 38, 0.22);
   border-radius: 0;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
 .scroll-chapter-btn:hover {
-  transform: translateX(4px);
-  border-bottom-color: #7c1f19;
-  background: rgba(124, 31, 25, 0.06);
+  transform: translateY(-2px);
+  background: rgba(124, 31, 25, 0.07);
 }
 
 .scroll-chapter-btn .chapter-num {
   font-family: var(--font-serif);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-style: italic;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1905,15 +1859,17 @@ dialog::backdrop {
 
 .scroll-chapter-btn strong {
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   font-weight: 600;
+  line-height: 1.2;
   color: #24170e;
-  margin-inline-end: auto;
 }
 
 .scroll-chapter-btn > span:last-child {
   color: #7c1f19;
   font-family: var(--font-serif);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
 }
 
 .scroll-corner-actions {
@@ -1921,28 +1877,26 @@ dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  max-width: 440px;
-  margin: 0 auto;
-  padding-top: 0.9rem;
+  gap: 1rem;
+  width: 100%;
+  padding-top: 0.35rem;
 }
 
 .scroll-corner-actions .atlas-btn-primary {
-  background: #7c1f19;
-  border: 1px solid #4e120e;
-  outline: 1px solid rgba(124, 31, 25, 0.35);
-  outline-offset: 2px;
-  border-radius: 2px;
+  background: transparent;
+  border: 1.5px solid #7c1f19;
+  border-radius: 1px;
   font-family: var(--font-serif);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.98rem;
+  font-weight: 700;
   letter-spacing: 0.03em;
-  color: #fbf4e4;
-  padding: 0.48rem 1.05rem;
+  color: #7c1f19;
+  padding: 0.44rem 1.05rem;
 }
 
 .scroll-corner-actions .atlas-btn-primary:hover {
-  background: #962821;
+  background: #7c1f19;
+  color: #fbf4e4;
 }
 
 .scroll-corner-actions .atlas-btn-outline {
@@ -2012,7 +1966,12 @@ dialog::backdrop {
     width: 100%;
   }
   .scroll-stage {
-    padding: 64px 36px 60px;
+    min-height: auto;
+    padding: 28px 22px;
+  }
+  .scroll-chapters {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
   }
   .dossier-panel {
     position: static;
