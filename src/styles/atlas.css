@@ -244,10 +244,10 @@ body {
 
 .map-cinema-caption {
   position: absolute;
-  inset-block-end: 1.1rem;
+  inset-block-end: 2.9rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 7;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -307,9 +307,9 @@ body {
 
 .folio-toggle-btn {
   position: absolute;
-  inset-block-start: 14px;
-  inset-inline-end: calc(clamp(360px, 31vw, 430px) + 26px);
-  z-index: 6;
+  inset-block-start: 44px;
+  inset-inline-end: 26px;
+  z-index: 7;
   appearance: none;
   padding: 0.38rem 0.78rem;
   background: var(--prussian);
@@ -324,7 +324,7 @@ body {
 }
 
 .atlas-main.is-folio-collapsed .folio-toggle-btn {
-  inset-inline-end: 14px;
+  inset-inline-end: 26px;
 }
 
 .folio-toggle-btn:hover {
@@ -337,18 +337,88 @@ body {
   width: 100%;
   height: 100%;
   min-height: 0;
+  padding: 22px 14px;
+  background: radial-gradient(circle at 50% 45%, #2a2018 0%, #15100b 100%);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.atlas-main:not(.is-folio-collapsed) .map-stage {
+  width: calc(100% - clamp(360px, 31vw, 430px) - 20px);
 }
 
 .atlas-map {
   width: 100%;
   height: 100%;
   background: #ebe2ce;
+  z-index: 1;
+}
+
+.map-parchment-tint {
+  position: absolute;
+  inset: 22px 14px;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(ellipse at center, rgba(244, 232, 206, 0.04) 45%, rgba(168, 124, 72, 0.22) 86%, rgba(78, 42, 16, 0.48) 100%);
+}
+
+.map-scroll-top,
+.map-scroll-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.map-scroll-top {
+  top: 0;
+  height: clamp(38px, 6.2vh, 56px);
+  background: url('../assets/parchment-top.png') center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
+}
+
+.map-scroll-bottom {
+  bottom: 0;
+  height: clamp(36px, 5.8vh, 52px);
+  background: url('../assets/parchment-bottom.png') center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.42));
+}
+
+.map-scroll-left,
+.map-scroll-right {
+  position: absolute;
+  top: 30px;
+  bottom: 28px;
+  width: clamp(22px, 2.8vw, 38px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.map-scroll-left {
+  left: 0;
+  background: url('../assets/parchment-left.png') left center / 100% 100% no-repeat;
+}
+
+.map-scroll-right {
+  right: 0;
+  background: url('../assets/parchment-right.png') right center / 100% 100% no-repeat;
+}
+
+.map-stage .maplibregl-ctrl-top-left {
+  top: 24px;
+  left: 16px;
+}
+
+.map-stage .maplibregl-ctrl-bottom-right {
+  bottom: 24px;
+  right: 16px;
 }
 
 .map-year-watermark {
   position: absolute;
-  inset-block-start: 0.5rem;
-  inset-inline-start: 3.4rem;
+  inset-block-start: 2.8rem;
+  inset-inline-start: 4.2rem;
   font-family: var(--font-display);
   font-size: clamp(5rem, 11vw, 9.5rem);
   font-weight: 700;
@@ -372,8 +442,8 @@ body {
 
 .map-legend {
   position: absolute;
-  inset-block-end: 0.9rem;
-  inset-inline-start: 0.9rem;
+  inset-block-end: 2.9rem;
+  inset-inline-start: 1.9rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
@@ -386,7 +456,7 @@ body {
   font-family: var(--font-sans);
   font-size: 0.7rem;
   color: var(--ink-secondary);
-  z-index: 4;
+  z-index: 6;
 }
 
 .legend-item {
@@ -430,18 +500,18 @@ body {
 
 .atlas-neatline {
   position: absolute;
-  inset: 8px;
+  inset: 40px 24px;
   pointer-events: none;
-  border: 1px solid rgba(142, 105, 40, 0.42);
-  outline: 1px solid rgba(142, 105, 40, 0.2);
+  border: 1px solid rgba(142, 105, 40, 0.38);
+  outline: 1px solid rgba(142, 105, 40, 0.18);
   outline-offset: 3px;
   z-index: 3;
 }
 
 .compass-rose {
   position: absolute;
-  inset-block-end: 2.3rem;
-  inset-inline-end: 0.9rem;
+  inset-block-end: 4rem;
+  inset-inline-end: 1.9rem;
   pointer-events: none;
   z-index: 4;
   filter: drop-shadow(0 2px 6px rgba(34, 28, 22, 0.18));
@@ -1704,8 +1774,8 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
-  background: radial-gradient(circle at 50% 35%, #1d3556 0%, #0d1a2c 100%);
+  padding: 1.5rem 1.25rem;
+  background: radial-gradient(circle at 50% 45%, #2b2119 0%, #120d09 100%);
   overflow-y: auto;
 }
 
@@ -1714,8 +1784,11 @@ dialog::backdrop {
 }
 
 .scroll-stage {
-  max-width: 720px;
+  max-width: 680px;
   width: 100%;
+  padding: clamp(78px, 11vh, 114px) clamp(52px, 6.5vw, 88px) clamp(74px, 10.5vh, 108px);
+  background: url('../assets/parchment-scroll.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 28px 64px rgba(0, 0, 0, 0.72));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1734,43 +1807,9 @@ dialog::backdrop {
   }
 }
 
-.scroll-roller {
-  width: calc(100% + 28px);
-  height: 22px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #c9a563 0%, #8e6928 48%, #4d3712 100%);
-  border: 1px solid #3c2a0d;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-  position: relative;
-  z-index: 2;
-}
-
-.scroll-roller::before,
-.scroll-roller::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  width: 18px;
-  height: 26px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #dfbe7e, #7b591e);
-  border: 1px solid #3c2a0d;
-}
-
-.scroll-roller::before {
-  left: -8px;
-}
-
-.scroll-roller::after {
-  right: -8px;
-}
-
 .scroll-parchment {
   width: 100%;
-  padding: 2.2rem 2.5rem;
-  background: linear-gradient(180deg, #efe7d4 0%, #f7f3e8 14%, #f7f3e8 86%, #ebe1c9 100%);
-  border-inline: 2px solid #9f8150;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  padding: 0.4rem 0.5rem;
   text-align: center;
 }
 
@@ -1815,8 +1854,8 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.65rem 1rem;
-  background: var(--parchment-surface);
-  border: 1px solid var(--parchment-border);
+  background: rgba(255, 249, 236, 0.74);
+  border: 1px solid rgba(116, 82, 42, 0.38);
   border-left: 3px solid var(--prussian);
   border-radius: var(--radius-sm);
   text-align: left;
@@ -1898,6 +1937,12 @@ dialog::backdrop {
     grid-template-columns: 1fr;
     grid-template-rows: clamp(280px, 44dvh, 380px) auto;
     overflow: visible;
+  }
+  .atlas-main:not(.is-folio-collapsed) .map-stage {
+    width: 100%;
+  }
+  .scroll-stage {
+    padding: 64px 36px 60px;
   }
   .dossier-panel {
     position: static;

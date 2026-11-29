@@ -24,6 +24,7 @@ try {
   await page.waitForSelector('#landing-enter-explore', { state: 'visible' });
   await page.click('#landing-enter-explore');
   await page.waitForSelector('#landing-overlay', { state: 'hidden' });
+  await page.waitForSelector('.atlas-marker');
 
   // 1. Desktop overflow & year pills
   for (const year of ['1789', '1790', '1791', '1792', 'all']) {
