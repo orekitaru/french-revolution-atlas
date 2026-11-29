@@ -1,5 +1,6 @@
 import { Map as MapLibreMap, NavigationControl, ScaleControl, Marker, Popup, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { escapeHtml } from '../ui/components.js';
 import {
   PARIS_QUARTIERS_1789,
   TOLLGATES_BURNED_1789,
@@ -356,6 +357,10 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
     };
     syncZoomClass();
     map.on('zoomend', syncZoomClass);
+    window.addEventListener('resize', () => map.resize(), { passive: true });
+    map.on('error', () => {
+      // Keep non-fatal tile/network cancellations quiet without crashing map state
+    });
 
     // Clickable historical popups for Quartiers, Burned Tollgates, and Royal Troop Camps
     const infoPopup = new Popup({ closeButton: true, closeOnClick: true, maxWidth: '280px' });
@@ -376,9 +381,9 @@ export function createAtlasMap({ containerId, locations, onSelectLocation, onUse
           .setHTML(`
             <div class="atlas-popup">
               ${badgeHtml}
-              <h3>${name}</h3>
-              <p>${description || ''}</p>
-              ${certainty ? `<span class="atlas-popup-note">${certainty}</span>` : ''}
+              <h3>${escapeHtml(name)}</h3>
+              <p>${escapeHtml(description || '')}</p>
+              ${certainty ? `<span class="atlas-popup-note">${escapeHtml(certainty)}</span>` : ''}
             </div>
           `)
           .addTo(map);

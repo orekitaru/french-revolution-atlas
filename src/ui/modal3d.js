@@ -32,12 +32,19 @@ export function createModal3DController({
     if (infoEl) {
       infoEl.innerHTML = '<p class="dossier-subtitle">Loading 3D fortress model…</p>';
     }
-    const { mountBastille3D } = await import('../components/bastille3d.js');
-    if (!dialogEl.open) return;
-    viewer = mountBastille3D(stageEl, renderHotspotInfo);
-    autoRotate = true;
-    toggleRotateBtn.setAttribute('aria-pressed', 'true');
-    viewer.setAutoRotate(true);
+    try {
+      const { mountBastille3D } = await import('../components/bastille3d.js');
+      if (!dialogEl.open) return;
+      viewer = mountBastille3D(stageEl, renderHotspotInfo);
+      autoRotate = true;
+      toggleRotateBtn.setAttribute('aria-pressed', 'true');
+      viewer.setAutoRotate(true);
+    } catch {
+      if (infoEl) {
+        infoEl.innerHTML =
+          '<p class="dossier-subtitle">3D WebGL view could not be initialized in this browser.</p>';
+      }
+    }
   }
 
   dialogEl.addEventListener('close', () => {

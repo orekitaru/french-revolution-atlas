@@ -52,3 +52,15 @@
 - [x] **Mission 7 — Performance & Accessibility:** Lazy-loaded Three.js (`modal3d.js`), split vendor chunks (`vite.config.js`), added tile preconnects (`index.html`), and added `prefers-reduced-motion` support (`atlasMap.js`, `atlas.css`).
 - [x] **Mission 8 — Automated Testing:** Added `scripts/test-atlas.mjs` (`npm test`) covering `playbackEngine.js` and 1789–1792 historical invariants.
 - [x] **Mission 9 — Final Review & Report:** Fixed 1790 chronological sorting in `atlasStore.js`, verified all Mission 2-8 features in live browser (0 console/page errors), and pushed to GitHub.
+
+---
+
+## Addendum — Live Atlas Review & Priority Corrections
+- [x] **Priority 1 (Historical Splits & Quotes):**
+  - Removed `maximilien-robespierre` from `may-05` `figureIds`.
+  - Split `jul-12` into `jul-12-palais-royal` and `jul-12-tuileries`.
+  - Split `jul-14` into `jul-14-invalides`, `jul-14-bastille`, and `jul-14-hotel-de-ville` (separating Invalides raid, Bastille capitulation with exact `98 killed / 73 wounded` Roll figures, and Place de Grève killings of de Launay and Flesselles).
+  - Removed unrelated port cities (`marseille`, `bordeaux`, `nantes`) from `jul-20-great-fear`.
+  - Audited `journeys.json` (`spark-of-july` & `march-to-versailles`): removed unverified synthetic quotes, fixed `Nearly 100` -> `98 killed / 73 wounded`, qualified `~5:00 PM` -> `late afternoon`, and removed unsupported physical-presence entries (`georges-danton` on Hôtel de Ville Stop 5, `marat`/`theroigne` at Les Halles).
+- [x] **Priority 2 (1789–1792 UI Scope):** Updated `<title>`, `#tab-city` (`Sites & Institutions`), map `aria-label`, legend (`Atlas site`), and `#landing-overlay` copy to reflect the full 1789–1792 scope.
+- [x] **Priority 4 (Technical Safety & Mobile):** Added `escapeHtml()` in `components.js` (used in `atlasMap.js` popups), DOM-safe `textContent` nodes in `searchBar.js`, `try/catch` WebGL fallback in `modal3d.js`, `resize` & `error` handlers in `atlasMap.js`, and responsive `clamp(280px, 44dvh, 380px)` mobile map height in `atlas.css`.

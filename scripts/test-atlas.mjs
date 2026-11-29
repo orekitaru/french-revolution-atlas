@@ -67,4 +67,14 @@ test('1789-1792 historical dataset covers all required periods and institutional
   assert.ok(aug26);
   assert.ok(!aug26.sourceIds.includes('src-marat-ami-peuple'));
   assert.ok(sources.some((s) => s.id === 'src-gouges-declaration-1791'));
+
+  const may05 = events.find((e) => e.id === 'may-05');
+  assert.ok(may05 && !may05.figureIds.includes('maximilien-robespierre'));
+  assert.ok(events.some((e) => e.id === 'jul-12-palais-royal'));
+  assert.ok(events.some((e) => e.id === 'jul-12-tuileries'));
+  assert.ok(events.some((e) => e.id === 'jul-14-invalides'));
+  assert.ok(events.some((e) => e.id === 'jul-14-bastille'));
+  assert.ok(events.some((e) => e.id === 'jul-14-hotel-de-ville'));
+  const greatFear = events.find((e) => e.id === 'jul-20-great-fear');
+  assert.ok(greatFear && !greatFear.locationIds.includes('bordeaux'));
 });

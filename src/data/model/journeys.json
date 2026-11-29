@@ -7,9 +7,9 @@
     "stops": [
       {
         "step": 1,
-        "eventId": "jul-12",
+        "eventId": "jul-12-palais-royal",
         "locationId": "palais-royal",
-        "figureIds": ["camille-desmoulins", "jacques-necker", "georges-danton", "theroigne-de-mericourt"],
+        "figureIds": ["camille-desmoulins"],
         "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
         "headline": "“To arms!” outside Café de Foy",
         "scene": "Sweltering Sunday heat. Under the stone arcades of the Palais-Royal, crowds pack the garden as word arrives that Louis XVI has dismissed Finance Minister Jacques Necker.",
@@ -30,9 +30,9 @@
       },
       {
         "step": 2,
-        "eventId": "jul-12",
+        "eventId": "jul-12-tuileries",
         "locationId": "tuileries",
-        "figureIds": ["camille-desmoulins", "louis-xvi"],
+        "figureIds": [],
         "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, Evening" },
         "headline": "Cavalry charge in the Tuileries",
         "scene": "Dusk over the Tuileries terrace. Demonstrators carrying busts of Necker clash with stone-throwing youths and royal dragoons.",
@@ -52,71 +52,68 @@
       },
       {
         "step": 3,
-        "eventId": "jul-14",
+        "eventId": "jul-14-invalides",
         "locationId": "invalides",
-        "figureIds": ["stanislas-maillard", "jacques-de-flesselles"],
+        "figureIds": [],
         "date": { "precision": "approximate", "start": "1789-07-14", "display": "July 14, Morning" },
-        "headline": "Seizing ~30,000 muskets at the Invalides",
-        "scene": "7:00 AM on the Left Bank. Thousands of artisans, clerks, and defected soldiers surge across the Seine toward the royal arsenal.",
-        "narrative": "Governor Sombreuil tries to stall, but the crowd climbs the railings and empties the underground cellars—carrying off an estimated 28,000–32,000 muskets and several cannons. Yet they find almost no gunpowder.",
-        "whyItMattered": "Muskets without powder were useless. Rumors immediately spread that royal officials had moved 250 barrels of gunpowder inside the Bastille fortress on the opposite side of Paris.",
+        "headline": "Seizing muskets at the Invalides",
+        "scene": "Morning on the Left Bank. Thousands of artisans, clerks, and defected soldiers surge across the Seine toward the royal arsenal.",
+        "narrative": "Governor Sombreuil tries to stall, but the crowd climbs the railings and empties the underground cellars—carrying off an estimated 28,000–32,000 muskets and several cannons, yet finding little gunpowder.",
+        "whyItMattered": "Muskets without powder were useless. Rumors immediately spread that royal officials had moved gunpowder inside the Bastille fortress on the opposite side of Paris.",
         "competingViews": "Royal regiments camped nearby on the Champ de Mars stood idle because their officers feared mutiny if they ordered them to fire on Parisians.",
         "deepContext": "Meanwhile, at Hôtel de Ville, Provost de Flesselles stalled delegates demanding powder, deepening suspicions of treachery.",
         "readingTimeSec": 24,
         "certainty": "estimate",
-        "uncertaintyNote": "The morning raid is documented; musket counts (~30,000) are estimates from post-raid inventories.",
+        "uncertaintyNote": "The morning raid is documented; musket counts (~28,000–32,000) are estimates from post-raid inventories.",
         "route": {
           "waypoints": [[2.3275, 48.8635], [2.3295, 48.8598], [2.321, 48.8595], [2.3127, 48.8566]],
           "certainty": "unknown",
           "note": "Exact street routes across the Seine varied across multiple crowd columns (unrecorded)."
         },
-        "quote": "“We have arms, but we need powder—to the Bastille!”",
         "sourceIds": ["src-sombreuil-report", "src-proces-verbal-electeurs"]
       },
       {
         "step": 4,
-        "eventId": "jul-14",
+        "eventId": "jul-14-bastille",
         "locationId": "bastille",
-        "figureIds": ["marquis-de-launay", "stanislas-maillard", "camille-desmoulins", "theroigne-de-mericourt"],
+        "figureIds": ["marquis-de-launay", "stanislas-maillard"],
         "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, Afternoon" },
         "headline": "Fall of the Bastille",
-        "scene": "Smoke and gunfire echo through the Faubourg Saint-Antoine. Nearly 100 attackers lie dead or wounded in the outer courtyard.",
-        "narrative": "Defected Gardes-Françaises haul five cannons into the forecourt and aim directly at the main drawbridge. Out of food and facing mutiny inside his own garrison, Governor de Launay surrenders around 5:00 PM; Stanislas Maillard crosses a narrow plank over the moat to take his terms.",
+        "scene": "Smoke and gunfire echo through the Faubourg Saint-Antoine; 98 attackers are killed or mortally wounded and 73 wounded in the siege.",
+        "narrative": "Defected Gardes-Françaises haul cannons into the forecourt and aim at the main drawbridge. Facing mutiny inside his garrison, Governor de Launay surrenders in the late afternoon; Stanislas Maillard crosses a narrow plank over the moat to take his terms.",
         "whyItMattered": "Militarily modest, the Bastille’s fall broke royal authority in the capital and forced Louis XVI to recall Necker and withdraw his troops.",
         "competingViews": "De Launay threatened to ignite the powder magazine rather than surrender, but his own invalid soldiers stopped him—hoping surrender would spare their lives.",
-        "deepContext": "Though only 7 prisoners were inside, the fortress had come to symbolize arbitrary royal power. Demolition began the very next morning.",
+        "deepContext": "Though only 7 prisoners were inside, the fortress had come to symbolize arbitrary royal power. Later memoirists attributed the famous exchange ('Is it a revolt?' — 'No, Sire, it is a revolution') to the Duc de La Rochefoucauld-Liancourt, though it is unverified in contemporary minutes.",
         "readingTimeSec": 28,
         "certainty": "disputed",
-        "uncertaintyNote": "The surrender is documented; who fired first and the famous La Rochefoucauld-Liancourt quote (“No, Sire, it is a revolution”) are attributed/disputed.",
+        "uncertaintyNote": "The surrender and casualty roll (98 killed, 73 wounded) are documented; who fired first remains disputed.",
         "route": {
           "waypoints": [[2.3127, 48.8566], [2.3245, 48.8592], [2.3414, 48.857], [2.3522, 48.8566], [2.361, 48.8552], [2.3691, 48.8532]],
           "certainty": "estimate",
           "note": "Estimated eastbound movement along the Seine and Rue Saint-Antoine."
         },
-        "quote": "“Is it a revolt?” — “No, Sire, it is a revolution.” (Attributed exchange, Duc de La Rochefoucauld-Liancourt)",
         "sourceIds": ["src-proces-verbal-electeurs", "src-vainqueurs-bastille"]
       },
       {
         "step": 5,
-        "eventId": "jul-14",
+        "eventId": "jul-14-hotel-de-ville",
         "locationId": "hotel-de-ville",
-        "figureIds": ["jacques-de-flesselles", "jean-sylvain-bailly", "marquis-de-lafayette", "louis-xvi", "georges-danton"],
+        "figureIds": ["marquis-de-launay", "jacques-de-flesselles", "jean-sylvain-bailly", "marquis-de-lafayette", "louis-xvi"],
         "date": { "precision": "range", "start": "1789-07-14", "end": "1789-07-17", "display": "July 14–17, 1789" },
-        "headline": "A new municipal power at Hôtel de Ville",
-        "scene": "Place de Grève is packed shoulder to shoulder. Both Governor de Launay and Provost de Flesselles are killed amid the fury of the crowd.",
-        "narrative": "Within 24 hours, Paris’s electors form an autonomous Commune, elect astronomer Jean-Sylvain Bailly as Mayor, and name Lafayette commander of the National Guard. On July 17, Louis XVI travels from Versailles to accept the tricolor cockade on the city hall balcony.",
+        "headline": "Killings at Place de Grève & the new Commune",
+        "scene": "Place de Grève is packed shoulder to shoulder. On July 14, both Governor de Launay and Provost de Flesselles are killed amid the fury of the crowd.",
+        "narrative": "The next day (July 15), Paris’s electors form an autonomous Commune, elect astronomer Jean-Sylvain Bailly as Mayor, and name Lafayette commander of the National Guard. On July 17, Louis XVI travels from Versailles to accept the tricolor cockade at Hôtel de Ville.",
         "whyItMattered": "Executive power had physically shifted from the royal court at Versailles to Paris’s streets and municipal hall.",
         "competingViews": "Bailly and Lafayette sought to restore legal order immediately; radical districts like Danton’s Cordeliers insisted that armed citizens remain vigilant.",
         "deepContext": "Many conservative nobles—including the King’s brother, the Comte d’Artois—fled France that same week, becoming the first émigrés.",
         "readingTimeSec": 26,
         "certainty": "documented",
-        "uncertaintyNote": "Commune formation, Bailly/Lafayette appointments, and Louis XVI’s July 17 visit are documented.",
+        "uncertaintyNote": "The July 14 killings, July 15 appointments, and Louis XVI’s July 17 visit are documented.",
         "route": {
           "waypoints": [[2.3691, 48.8532], [2.3615, 48.8554], [2.3522, 48.8566]],
           "certainty": "documented",
           "note": "Documented march via Rue Saint-Antoine to Place de Grève."
         },
-        "quote": "“The King has come to place himself in the midst of his people.”",
         "sourceIds": ["src-bailly-memoires", "src-actes-commune"]
       }
     ]
@@ -131,7 +128,7 @@
         "step": 1,
         "eventId": "oct-05",
         "locationId": "les-halles",
-        "figureIds": ["stanislas-maillard", "jean-paul-marat", "theroigne-de-mericourt"],
+        "figureIds": ["stanislas-maillard"],
         "date": { "precision": "day", "start": "1789-10-05", "display": "October 5, Morning" },
         "headline": "Bread crisis erupts in the markets",
         "scene": "Cold dawn rain over Les Halles. Women waiting in hours-long bakery lines hear rumors that royalist officers at Versailles trampled the tricolor cockade.",
@@ -147,7 +144,6 @@
           "certainty": "documented",
           "note": "Documented gathering from Les Halles & Faubourg Saint-Antoine."
         },
-        "quote": "“When we have bread, we will listen to your speeches!”",
         "sourceIds": ["src-chatelet-oct1789"]
       },
       {
@@ -170,14 +166,13 @@
           "certainty": "documented",
           "note": "Documented departure from Place de Grève westward along the Seine."
         },
-        "quote": "“To Versailles! Let us fetch the baker, the baker’s wife, and the baker’s little boy!”",
         "sourceIds": ["src-moniteur-1789", "src-chatelet-oct1789"]
       },
       {
         "step": 3,
         "eventId": "oct-05",
         "locationId": "versailles",
-        "figureIds": ["louis-xvi", "marquis-de-lafayette", "stanislas-maillard", "maximilien-robespierre", "theroigne-de-mericourt"],
+        "figureIds": ["louis-xvi", "marquis-de-lafayette", "stanislas-maillard", "maximilien-robespierre"],
         "date": { "precision": "range", "start": "1789-10-05", "end": "1789-10-06", "display": "October 5–6" },
         "headline": "Siege of the Château de Versailles",
         "scene": "Mud-splattered and soaked, thousands camp outside the gilded gates of Versailles overnight.",
@@ -193,7 +188,6 @@
           "certainty": "estimate",
           "note": "Estimated march corridor via Sèvres road (20 km) to Versailles."
         },
-        "quote": "“My friends, I will go to Paris with my wife and my children.”",
         "sourceIds": ["src-archives-parlementaires-v8"]
       },
       {
@@ -216,7 +210,6 @@
           "certainty": "documented",
           "note": "Documented return convoy to the Tuileries."
         },
-        "quote": "“Everything is settled; the King is now in Paris.”",
         "sourceIds": ["src-actes-commune"]
       }
     ]
@@ -251,7 +244,7 @@
       },
       {
         "step": 2,
-        "eventId": "jul-14",
+        "eventId": "jul-14-bastille",
         "locationId": "bastille",
         "figureIds": ["stanislas-maillard", "marquis-de-launay"],
         "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789" },

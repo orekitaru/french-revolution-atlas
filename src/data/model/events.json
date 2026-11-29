@@ -5,7 +5,7 @@
     "title": "Opening of the Estates-General",
     "locationLabel": "Hôtel des Menus-Plaisirs, Versailles",
     "locationIds": ["menus-plaisirs", "versailles"],
-    "figureIds": ["louis-xvi", "jacques-necker", "abbe-sieyes", "maximilien-robespierre"],
+    "figureIds": ["louis-xvi", "jacques-necker", "abbe-sieyes"],
     "associatedFigureIds": [],
     "institutionIds": ["estates-general"],
     "ideaIds": ["popular-sovereignty", "abolition-of-privilege"],
@@ -53,73 +53,128 @@
     "sourceIds": ["src-proces-verbal-an", "src-bailly-memoires"]
   },
   {
-    "id": "jul-12",
-    "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, 1789" },
-    "title": "Palais-Royal Call to Arms & Tuileries Clash",
-    "locationLabel": "Palais-Royal & Tuileries",
-    "locationIds": ["palais-royal", "tuileries", "place-louis-xv"],
+    "id": "jul-12-palais-royal",
+    "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, 1789 (Afternoon)" },
+    "title": "Desmoulins's Palais-Royal Call to Arms",
+    "locationLabel": "Palais-Royal",
+    "locationIds": ["palais-royal"],
     "figureIds": ["camille-desmoulins"],
     "associatedFigureIds": ["jacques-necker", "georges-danton", "theroigne-de-mericourt"],
     "institutionIds": ["cordeliers-district"],
     "ideaIds": ["press-freedom"],
-    "summary": "Following Necker's dismissal, Camille Desmoulins rallies crowds at Café de Foy before royal cavalry charge demonstrators in the Tuileries Garden.",
+    "summary": "Following Jacques Necker's dismissal, Camille Desmoulins mounts a café table outside Café de Foy to warn of foreign troops and urge Parisians to take up arms.",
     "certainty": "corroborated",
     "claims": [
       {
         "id": "claim-jul12-speech",
-        "statement": "Camille Desmoulins addressed the crowd outside Café de Foy around mid-afternoon on July 12, urging Parisians to take up arms and adopt green cockades.",
-        "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, ~3:30 PM" },
+        "statement": "Camille Desmoulins addressed the crowd outside Café de Foy in the afternoon of July 12, urging Parisians to arm themselves and adopt green leaves as rallying cockades.",
+        "date": { "precision": "approximate", "start": "1789-07-12", "display": "July 12, afternoon (~3:30 PM)" },
         "certainty": "corroborated",
         "uncertaintyNote": "Corroborated by witnesses and Desmoulins's letters; exact minute (~3:30 PM) is approximate.",
-        "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-chatelet-jul1789"]
-      },
-      {
-        "id": "claim-jul12-tuileries",
-        "statement": "Prince de Lambesc led Royal-Allemand cavalry into the Tuileries Garden that evening to disperse protesters carrying busts of Necker and Orléans.",
-        "date": { "precision": "day", "start": "1789-07-12", "display": "12 July 1789 (evening)" },
-        "certainty": "corroborated",
-        "sourceIds": ["src-chatelet-jul1789"]
+        "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-hardy-loisirs"]
       }
     ],
-    "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-chatelet-jul1789"]
+    "sourceIds": ["src-desmoulins-correspondance", "src-desmoulins-france-libre", "src-hardy-loisirs"]
   },
   {
-    "id": "jul-14",
-    "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789" },
-    "title": "Storming of the Bastille",
-    "locationLabel": "Invalides → Bastille → Hôtel de Ville",
-    "locationIds": ["invalides", "bastille", "hotel-de-ville"],
-    "figureIds": ["stanislas-maillard", "marquis-de-launay", "jacques-de-flesselles"],
-    "associatedFigureIds": ["marquis-de-lafayette", "jean-sylvain-bailly", "louis-xvi"],
-    "institutionIds": ["paris-commune", "national-guard"],
-    "ideaIds": ["popular-sovereignty", "constitutional-monarchy"],
-    "summary": "Armed crowds seize ~30,000 muskets at the Invalides, besiege the Bastille fortress for gunpowder, and topple royal authority in Paris.",
-    "certainty": "documented",
+    "id": "jul-12-tuileries",
+    "date": { "precision": "day", "start": "1789-07-12", "display": "July 12, 1789 (Evening)" },
+    "title": "Cavalry Confrontation in the Tuileries",
+    "locationLabel": "Tuileries & Place Louis XV",
+    "locationIds": ["tuileries", "place-louis-xv"],
+    "figureIds": [],
+    "associatedFigureIds": ["camille-desmoulins", "louis-xvi"],
+    "institutionIds": [],
+    "ideaIds": ["press-freedom"],
+    "summary": "Demonstrators carrying busts of Necker and Orléans clash at Place Louis XV and in the Tuileries Garden with Prince de Lambesc's Royal-Allemand cavalry, sparking citywide alarm.",
+    "certainty": "corroborated",
+    "claims": [
+      {
+        "id": "claim-jul12-tuileries",
+        "statement": "Prince de Lambesc led Royal-Allemand cavalry into the Tuileries Garden on the evening of July 12 to disperse protesters; casualties and crowd numbers remain estimates.",
+        "date": { "precision": "day", "start": "1789-07-12", "display": "12 July 1789 (evening)" },
+        "certainty": "corroborated",
+        "sourceIds": ["src-chatelet-jul1789", "src-revolutions-paris-1"]
+      }
+    ],
+    "sourceIds": ["src-chatelet-jul1789", "src-revolutions-paris-1"]
+  },
+  {
+    "id": "jul-14-invalides",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789 (Morning)" },
+    "title": "Seizure of Arms at the Hôtel des Invalides",
+    "locationLabel": "Hôtel des Invalides",
+    "locationIds": ["invalides"],
+    "figureIds": [],
+    "associatedFigureIds": ["louis-xvi"],
+    "institutionIds": [],
+    "ideaIds": ["popular-sovereignty"],
+    "summary": "Parisian insurgents raid the Hôtel des Invalides on the morning of July 14, seizing an estimated 28,000–32,000 muskets and cannons while royal troops on the Champ de Mars stand down.",
+    "certainty": "estimate",
     "claims": [
       {
         "id": "claim-jul14-invalides",
-        "statement": "Parisians raided the Hôtel des Invalides on the morning of July 14, seizing roughly 28,000–32,000 muskets and cannons.",
+        "statement": "Parisians raided the Hôtel des Invalides on the morning of July 14, seizing roughly 28,000–32,000 muskets and cannons, but found little gunpowder.",
         "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789 (morning)" },
         "certainty": "estimate",
-        "uncertaintyNote": "Raid is documented; exact musket count is an estimate from post-raid inventories.",
-        "sourceIds": ["src-sombreuil-report", "src-vainqueurs-bastille"]
-      },
+        "uncertaintyNote": "The raid is documented in Governor Sombreuil's testimony; exact musket counts are post-raid estimates.",
+        "sourceIds": ["src-sombreuil-report"]
+      }
+    ],
+    "sourceIds": ["src-sombreuil-report"]
+  },
+  {
+    "id": "jul-14-bastille",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789 (Afternoon)" },
+    "title": "Siege and Capitulation of the Bastille",
+    "locationLabel": "The Bastille",
+    "locationIds": ["bastille"],
+    "figureIds": ["stanislas-maillard", "marquis-de-launay"],
+    "associatedFigureIds": ["louis-xvi"],
+    "institutionIds": ["paris-commune"],
+    "ideaIds": ["popular-sovereignty", "constitutional-monarchy"],
+    "summary": "Armed crowds and defected Gardes-Françaises besiege the Bastille fortress for gunpowder; Governor de Launay surrenders in the late afternoon after 98 attackers are killed or mortally wounded and 73 wounded.",
+    "certainty": "documented",
+    "claims": [
       {
         "id": "claim-jul14-bastille",
-        "statement": "Governor de Launay surrendered the Bastille in the afternoon; 98 attackers were killed or mortally wounded and 73 wounded, while de Launay and Flesselles were killed by the crowd.",
-        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789" },
+        "statement": "Governor de Launay surrendered the Bastille in the late afternoon of July 14; 98 attackers were killed or mortally wounded and 73 wounded.",
+        "date": { "precision": "day", "start": "1789-07-14", "display": "14 July 1789 (afternoon)" },
         "certainty": "documented",
         "sourceIds": ["src-vainqueurs-bastille", "src-proces-verbal-electeurs", "src-louis-xvi-journal"]
       }
     ],
-    "sourceIds": ["src-vainqueurs-bastille", "src-proces-verbal-electeurs", "src-louis-xvi-journal", "src-sombreuil-report"]
+    "sourceIds": ["src-vainqueurs-bastille", "src-proces-verbal-electeurs", "src-louis-xvi-journal"]
+  },
+  {
+    "id": "jul-14-hotel-de-ville",
+    "date": { "precision": "day", "start": "1789-07-14", "display": "July 14, 1789 (Late Afternoon)" },
+    "title": "Killings of de Launay and Flesselles at Hôtel de Ville",
+    "locationLabel": "Hôtel de Ville (Place de Grève)",
+    "locationIds": ["hotel-de-ville"],
+    "figureIds": ["marquis-de-launay", "jacques-de-flesselles"],
+    "associatedFigureIds": ["jean-sylvain-bailly", "marquis-de-lafayette"],
+    "institutionIds": ["paris-commune", "national-guard"],
+    "ideaIds": ["popular-sovereignty", "constitutional-monarchy"],
+    "summary": "Escorted to Hôtel de Ville after the surrender, Governor de Launay and Provost of Merchants Jacques de Flesselles are killed by the crowd; the next day electors name Bailly Mayor and Lafayette National Guard commander.",
+    "certainty": "documented",
+    "claims": [
+      {
+        "id": "claim-jul14-killings",
+        "statement": "Marquis de Launay and Jacques de Flesselles were killed near Place de Grève on July 14, 1789; Bailly and Lafayette were appointed on July 15.",
+        "date": { "precision": "range", "start": "1789-07-14", "end": "1789-07-15", "display": "14–15 July 1789" },
+        "certainty": "documented",
+        "sourceIds": ["src-proces-verbal-electeurs", "src-actes-commune"]
+      }
+    ],
+    "sourceIds": ["src-proces-verbal-electeurs", "src-actes-commune"]
   },
   {
     "id": "jul-20-great-fear",
     "date": { "precision": "range", "start": "1789-07-20", "end": "1789-08-06", "display": "July 20 – Aug 6, 1789" },
     "title": "The Great Fear (La Grande Peur)",
-    "locationLabel": "Rural France (Normandy, Burgundy, Dauphiné)",
-    "locationIds": ["lyon", "marseille", "bordeaux", "nantes"],
+    "locationLabel": "Rural Regions (Normandy, Franche-Comté, Burgundy, Dauphiné)",
+    "locationIds": ["lyon"],
     "figureIds": [],
     "associatedFigureIds": ["abbe-sieyes", "marquis-de-lafayette"],
     "institutionIds": ["national-constituent-assembly"],

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The French Revolution — Historical Atlas (Paris, 1789)</title>
+  <title>The French Revolution — Historical Atlas (1789–1792)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
@@ -23,7 +23,7 @@
           Explore
         </button>
         <button type="button" role="tab" id="tab-city" class="mode-tab" aria-selected="false" data-mode="city">
-          Paris 1789
+          Sites &amp; Institutions
         </button>
         <button type="button" role="tab" id="tab-ideas" class="mode-tab" aria-selected="false" data-mode="ideas">
           Ideas
@@ -54,7 +54,7 @@
 
     <main class="atlas-main">
       <div class="map-stage">
-        <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris and Versailles in 1789"></div>
+        <div id="map" class="atlas-map" role="region" aria-label="Interactive historical map of Paris, Versailles, and France (1789–1792)"></div>
         <div class="atlas-neatline" aria-hidden="true"></div>
         <div class="compass-rose" aria-hidden="true" title="North">
           <svg viewBox="0 0 48 48" width="38" height="38">
@@ -67,7 +67,7 @@
 
         <div class="map-legend" aria-label="Map legend">
           <span class="legend-item"><span class="swatch swatch-active"></span> Active landmark</span>
-          <span class="legend-item"><span class="swatch swatch-context"></span> 1789 site</span>
+          <span class="legend-item"><span class="swatch swatch-context"></span> Atlas site</span>
           <span class="legend-item"><span class="swatch swatch-route-solid"></span> Documented route</span>
           <span class="legend-item"><span class="swatch swatch-route"></span> Estimated route</span>
         </div>
@@ -110,30 +110,30 @@
   <!-- Editorial Landing / Introduction Overlay -->
   <section id="landing-overlay" class="landing-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-title">
     <div class="landing-card">
-      <span class="dossier-kicker">Interactive Historical Atlas · May–October 1789</span>
+      <span class="dossier-kicker">Interactive Historical Atlas · 1789–1792</span>
       <h2 id="landing-title" class="landing-title">The French Revolution</h2>
       <p class="landing-lead">
-        Explore how ideas, bread shortages, street crowds, and royal power collided across
-        <strong>Paris and Versailles in 1789</strong>—backed by primary sources and explicit historical certainty.
+        Explore how constitutional debates, bread crises, popular uprisings, and war reshaped
+        <strong>Paris, Versailles, and France from 1789 to 1792</strong>—backed by primary sources and explicit historical certainty.
       </p>
       <div class="landing-guide">
         <div class="landing-guide-item">
           <strong>Explore &amp; Timeline</strong>
-          <span>Scrub from May 5 to October 6, click landmarks, and inspect big archival portraits.</span>
+          <span>Filter across 1789–1792, switch between Paris and France views, and inspect sourced dossiers.</span>
         </div>
         <div class="landing-guide-item">
-          <strong>Paris 1789 &amp; Ideas</strong>
-          <span>Filter the city by press, markets, and institutions, or trace 1789 political ideas.</span>
+          <strong>Sites, Institutions &amp; Ideas</strong>
+          <span>Filter locations by theme, examine revolutionary bodies, or trace political ideas (1789–1792).</span>
         </div>
         <div class="landing-guide-item">
           <strong>Journey Documentary</strong>
-          <span>Follow documented &amp; estimated routes at your own pace—or press Play with reading-time pauses.</span>
+          <span>Follow the July 1789 uprising, the Women’s March, or the 1789–1792 arc from Versailles to the Republic.</span>
         </div>
       </div>
       <div class="landing-actions">
         <button type="button" id="landing-enter-explore" class="atlas-btn atlas-btn-primary">Enter the Atlas</button>
-        <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-outline">Start July 12–14 Journey</button>
-        <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-outline">Explore Paris 1789</button>
+        <button type="button" id="landing-enter-journey" class="atlas-btn atlas-btn-outline">Start Documentary Journey</button>
+        <button type="button" id="landing-enter-city" class="atlas-btn atlas-btn-outline">Sites &amp; Institutions</button>
       </div>
     </div>
   </section>

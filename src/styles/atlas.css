@@ -1432,7 +1432,7 @@ dialog::backdrop {
   }
   .atlas-main {
     grid-template-columns: 1fr;
-    grid-template-rows: 300px auto;
+    grid-template-rows: clamp(280px, 44dvh, 380px) auto;
   }
   .dossier-panel {
     border-inline-start: 0;

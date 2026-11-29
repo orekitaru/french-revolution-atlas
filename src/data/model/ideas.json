@@ -5,7 +5,7 @@
     "summary": "The principle that ultimate political legitimacy resides in the nation rather than the monarch—though revolutionaries divided sharply between Sieyès's 'active' taxpaying suffrage and Robespierre's universal male suffrage.",
     "proponentIds": ["abbe-sieyes", "maximilien-robespierre", "camille-desmoulins", "stanislas-maillard"],
     "opponentIds": ["louis-xvi"],
-    "eventIds": ["may-05", "jun-20", "jul-14", "aug-26", "oct-05", "1790-11-27-clergy-oath", "1791-07-17-champ-de-mars", "1792-08-10-insurrection"],
+    "eventIds": ["may-05", "jun-20", "jul-14-bastille", "aug-26", "oct-05", "1790-11-27-clergy-oath", "1791-07-17-champ-de-mars", "1792-08-10-insurrection"],
     "sourceIds": ["src-sieyes-tiers-etat", "src-declaration-rights-1789", "src-robespierre-oeuvres", "src-aug10-1792"]
   },
   {
@@ -14,7 +14,7 @@
     "summary": "The collapse of royal censorship in 1789, turning Parisian cafés, arcades, and print shops into engines of political mobilization.",
     "proponentIds": ["camille-desmoulins", "jean-paul-marat", "maximilien-robespierre", "georges-danton", "jacques-pierre-brissot"],
     "opponentIds": [],
-    "eventIds": ["jul-12", "aug-26"],
+    "eventIds": ["jul-12-palais-royal", "aug-26"],
     "sourceIds": ["src-desmoulins-france-libre", "src-marat-ami-peuple", "src-young-travels"]
   },
   {
@@ -41,7 +41,7 @@
     "summary": "The effort from 1789 to 1791 to bind the French Crown to a written constitution while restraining street insurrection.",
     "proponentIds": ["marquis-de-lafayette", "jean-sylvain-bailly", "jacques-necker"],
     "opponentIds": ["jean-paul-marat"],
-    "eventIds": ["jun-20", "jul-14", "aug-26", "oct-05", "oct-06", "1790-07-14-federation", "1791-06-20-varennes", "1791-09-03-constitution"],
+    "eventIds": ["jun-20", "jul-14-bastille", "aug-26", "oct-05", "oct-06", "1790-07-14-federation", "1791-06-20-varennes", "1791-09-03-constitution"],
     "sourceIds": ["src-lafayette-memoires", "src-bailly-memoires", "src-constitution-1791"]
   },
   {
