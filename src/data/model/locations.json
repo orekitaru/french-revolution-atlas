@@ -400,7 +400,8 @@
         "statement": "A military mutiny in Nancy was forcibly suppressed by General Bouillé on August 31, 1790.",
         "date": { "precision": "day", "start": "1790-08-31", "display": "31 August 1790" },
         "certainty": "documented",
-        "sourceIds": ["src-moniteur-1789", "src-doyle-oxford"]
+        "uncertaintyNote": "The August 31, 1790 suppression and subsequent courts-martial are documented; exact total casualties in the street fighting vary in contemporary reports.",
+        "sourceIds": ["src-decret-nancy-1790", "src-moniteur-1789", "src-doyle-oxford"]
       }
     ]
   },
@@ -441,7 +442,7 @@
     "category": "Provincial & Fédéré Hub",
     "theme": "power",
     "atmosphere": "A bustling Mediterranean port whose Jacobin club and municipal leaders dispatched armed citizen volunteers northward in the summer of 1792.",
-    "significance": "Stronghold of provincial radicalism; its 500 fédérés marched to Paris in July 1792 singing the Rhine army's war song—giving France 'La Marseillaise'—and fought at the Tuileries on August 10.",
+    "significance": "Stronghold of provincial radicalism; its roughly 500 fédérés marched to Paris in July 1792 singing the Rhine army's war song—giving France 'La Marseillaise'—and fought at the Tuileries on August 10.",
     "events1789": [
       "July–August 1792: Marseille fédérés march to Paris and play a decisive role in the August 10 insurrection."
     ],
@@ -478,7 +479,7 @@
         "statement": "Bordeaux and the Gironde department elected key spokesmen of the 1791–1792 Legislative Assembly.",
         "date": { "precision": "range", "start": "1791-10", "end": "1792-09", "display": "1791–1792" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford"]
+        "sourceIds": ["src-assemblee-legislative-1791", "src-moniteur-1789", "src-doyle-oxford"]
       }
     ]
   },
@@ -504,7 +505,8 @@
         "statement": "Western France around Loire-Inférieure experienced widespread clerical refusal of the 1790 Civil Constitution oath.",
         "date": { "precision": "range", "start": "1790-11", "end": "1791", "display": "Late 1790–1791" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford"]
+        "uncertaintyNote": "High refusal rates in Loire-Inférieure are documented; exact parish-level oath percentages vary slightly across departmental surveys.",
+        "sourceIds": ["src-decret-serment-1790", "src-moniteur-1789", "src-tackett-oath", "src-doyle-oxford"]
       }
     ]
   },
@@ -530,7 +532,8 @@
         "statement": "The National Constituent Assembly decreed the annexation of Avignon and Comtat Venaissin on September 14, 1791.",
         "date": { "precision": "day", "start": "1791-09-14", "display": "14 September 1791" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford"]
+        "uncertaintyNote": "The September 14, 1791 annexation decree is documented; the conduct and legitimacy of the preceding local votes in Avignon and the Comtat Venaissin were contested.",
+        "sourceIds": ["src-decret-avignon-1791", "src-moniteur-1789", "src-doyle-oxford"]
       }
     ]
   },
@@ -693,7 +696,7 @@
         "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
         "certainty": "estimate",
         "uncertaintyNote": "Locations and dates are documented; total fatalities (~1,100–1,400) are scholarly estimates.",
-        "sourceIds": ["src-caron-septembre", "src-doyle-oxford"]
+        "sourceIds": ["src-legislatif-sept1792", "src-moniteur-1789", "src-caron-septembre", "src-doyle-oxford"]
       }
     ]
   }

@@ -508,5 +508,55 @@
     "sourceCategory": "later_scholarship",
     "repository": "Maison du Livre français",
     "notes": "Foundational archival study of the September 2–6, 1792 prison massacres and casualty estimates."
+  },
+  {
+    "id": "src-decret-nancy-1790",
+    "title": "Décrets de l’Assemblée nationale sur l’insurrection de Nancy (16 août et 3 septembre 1790)",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "range", "start": "1790-08-16", "end": "1790-09-03", "display": "16 August – 3 September 1790" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Official Assembly decrees ordering the Nancy garrison to submit and commending Bouillé’s suppression of the mutiny."
+  },
+  {
+    "id": "src-decret-avignon-1791",
+    "title": "Décret portant réunion d’Avignon et du Comtat Venaissin à la France (14 septembre 1791)",
+    "authorOrRecord": "National Constituent Assembly",
+    "date": { "precision": "day", "start": "1791-09-14", "display": "14 September 1791" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires / Archives nationales",
+    "notes": "Official decree incorporating the former papal enclaves of Avignon and Comtat Venaissin into France."
+  },
+  {
+    "id": "src-assemblee-legislative-1791",
+    "title": "Procès-verbal de l’Assemblée nationale législative (1791–1792)",
+    "authorOrRecord": "Legislative Assembly",
+    "date": { "precision": "range", "start": "1791-10-01", "end": "1792-09-20", "display": "1 October 1791 – 20 September 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires / Archives nationales",
+    "notes": "Official minutes and deputy rolls of the Legislative Assembly, including debates led by the Gironde deputation."
+  },
+  {
+    "id": "src-legislatif-sept1792",
+    "title": "Procès-verbal de l’Assemblée législative (2–6 septembre 1792)",
+    "authorOrRecord": "Legislative Assembly",
+    "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
+    "type": "primary",
+    "sourceCategory": "official_record",
+    "repository": "Archives parlementaires",
+    "notes": "Official Legislative Assembly minutes recording emergency war mobilization and responses to the Paris prison massacres."
+  },
+  {
+    "id": "src-tackett-oath",
+    "title": "Religion, Revolution, and Regional Culture in Eighteenth-Century France: The Ecclesiastical Oath of 1791",
+    "authorOrRecord": "Timothy Tackett",
+    "date": { "precision": "year", "start": "1986", "display": "1986" },
+    "type": "secondary",
+    "sourceCategory": "later_scholarship",
+    "repository": "Princeton University Press",
+    "notes": "Archival quantitative study of regional clerical oath-taking and refusal across French departments in 1791."
   }
 ]

@@ -402,10 +402,11 @@
         "statement": "On August 31, 1790, General Bouillé's forces crushed the Nancy garrison mutiny in bloody street fighting, followed by harsh courts-martial.",
         "date": { "precision": "day", "start": "1790-08-31", "display": "31 August 1790" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford"]
+        "uncertaintyNote": "The August 31, 1790 suppression and subsequent courts-martial are documented; exact total casualties in the street fighting vary in contemporary reports.",
+        "sourceIds": ["src-decret-nancy-1790", "src-moniteur-1789", "src-doyle-oxford"]
       }
     ],
-    "sourceIds": ["src-doyle-oxford"]
+    "sourceIds": ["src-decret-nancy-1790", "src-moniteur-1789", "src-doyle-oxford"]
   },
   {
     "id": "1791-06-20-varennes",
@@ -495,10 +496,11 @@
         "statement": "On September 14, 1791, the National Constituent Assembly decreed the incorporation of Avignon and the Comtat Venaissin into France on grounds of popular consent.",
         "date": { "precision": "day", "start": "1791-09-14", "display": "14 September 1791" },
         "certainty": "documented",
-        "sourceIds": ["src-doyle-oxford"]
+        "uncertaintyNote": "The September 14, 1791 annexation decree is documented; the conduct and legitimacy of the preceding local votes in Avignon and the Comtat Venaissin were contested.",
+        "sourceIds": ["src-decret-avignon-1791", "src-moniteur-1789", "src-doyle-oxford"]
       }
     ],
-    "sourceIds": ["src-doyle-oxford"]
+    "sourceIds": ["src-decret-avignon-1791", "src-moniteur-1789", "src-doyle-oxford"]
   },
   {
     "id": "1792-04-20-war",
@@ -564,6 +566,7 @@
         "statement": "On August 10, 1792, armed Parisians and fédérés stormed the Tuileries, killing ~600 Swiss Guards; Louis XVI took refuge in the Assembly and was suspended.",
         "date": { "precision": "day", "start": "1792-08-10", "display": "10 August 1792" },
         "certainty": "documented",
+        "uncertaintyNote": "The storming of the Tuileries and the King's suspension are documented; exact casualty figures (commonly estimated around 600 Swiss Guards and 300–400 insurgents) vary across contemporary accounts.",
         "sourceIds": ["src-aug10-1792", "src-doyle-oxford", "src-lawday-danton"]
       }
     ],
@@ -588,10 +591,10 @@
         "date": { "precision": "range", "start": "1792-09-02", "end": "1792-09-06", "display": "2–6 September 1792" },
         "certainty": "estimate",
         "uncertaintyNote": "Locations and dates are documented; total fatalities and ministerial responsibility are estimates/disputed.",
-        "sourceIds": ["src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
+        "sourceIds": ["src-legislatif-sept1792", "src-moniteur-1789", "src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
       }
     ],
-    "sourceIds": ["src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
+    "sourceIds": ["src-legislatif-sept1792", "src-moniteur-1789", "src-caron-septembre", "src-doyle-oxford", "src-lawday-danton"]
   },
   {
     "id": "1792-09-20-valmy",
