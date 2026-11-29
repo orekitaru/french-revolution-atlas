@@ -1,4 +1,4 @@
-import { createEntityPill } from './components.js';
+import { createEntityPill, escapeHtml } from './components.js';
 import { t } from '../data/i18n.js';
 
 const CITY_THEMES = [
@@ -19,22 +19,22 @@ export function renderCityView({
   onSelectInstitution
 }) {
   container.innerHTML = `
-    <p class="dossier-kicker">${t('urbanSnapshot')}</p>
-    <h2 class="dossier-title">${cityContext.title}</h2>
-    <p class="dossier-body">${cityContext.summary}</p>
+    <p class="dossier-kicker">${escapeHtml(t('urbanSnapshot'))}</p>
+    <h2 class="dossier-title">${escapeHtml(cityContext.title)}</h2>
+    <p class="dossier-body">${escapeHtml(cityContext.summary)}</p>
     <div class="city-gazetteer">
       ${cityContext.pillars
         .map(
           (p, i) => `
           <div class="gazetteer-entry">
-            <h3>${['I', 'II', 'III', 'IV'][i] || i + 1}. ${p.label}</h3>
-            <p>${p.detail}</p>
+            <h3>${['I', 'II', 'III', 'IV'][i] || i + 1}. ${escapeHtml(p.label)}</h3>
+            <p>${escapeHtml(p.detail)}</p>
           </div>
         `
         )
         .join('')}
     </div>
-    <p class="section-label" style="margin-top:0.9rem;">${t('revolutionaryInstitutions')} (${institutions.length})</p>
+    <p class="section-label" style="margin-top:0.9rem;">${escapeHtml(t('revolutionaryInstitutions'))} (${institutions.length})</p>
     <div class="pill-list" id="city-institutions"></div>
     <p class="section-label" id="city-theme-heading" style="margin-top:0.9rem;"></p>
     <div class="city-filters" role="group" aria-label="Filter 1789 landmarks by theme">

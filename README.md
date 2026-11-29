@@ -8,11 +8,12 @@ Live site: **https://orekitaru.github.io/french-revolution-atlas/**
 
 ## Key Features
 
-- **1789–1792 Chronology & 4-Act Structure:** Covers 27 dated turning points across 1789 (*Collapse of the Ancien Régime*), 1790 (*Reorganizing France*), 1791 (*Constitutional Monarchy in Crisis*), and 1792 (*War & Birth of the Republic*), with year filters and an interactive timeline bar.
+- **1789–1792 Documentary Structure & Causal Chains:** Covers 4 connected Acts (*Collapse of the Ancien Régime*, *Reorganizing France*, *Constitutional Monarchy in Crisis*, *War & Birth of the Republic*) and 27 dated turning points with explicit **Preceded By / Led To** causal links, linked institutions, and political ideas.
 - **Folded Parchment Letter Interface:** Unfolding 8-panel manuscript opening and unified parchment-letter workspace with feathered map borders, fold-crease overlays, 18th-century Fell/Garamond/Amiri typography, escutcheon/wax-seal markers, and a slide-in dossier drawer.
-- **Trilingual Support (`EN` / `FR` / `عربي`):** Instant language switching across all UI controls, map labels, timeline ticks, and historical records, including full RTL layout and `Amiri` calligraphy for Arabic.
-- **Multi-Layer Cartography & 3D Reconstruction:** Warm-toned OSM engraving, toggleable IGN Cassini 1750s WMTS layer, 1789 Quartiers, Paris/France scale switching, and a lazy-loaded Three.js 3D model of the Bastille.
-- **Documentary Journeys & Evidence Standards:** Three guided multi-stop journeys with reading-time-aware playback and explicit five-tier certainty badges (`documented`, `corroborated`, `estimate`, `disputed`, `unknown`) backed by 56 registered primary and scholarly sources.
+- **Trilingual Support (`EN` / `FR` / `عربي`):** On-demand lazy-loaded French and Arabic translations across all UI controls, map labels, timeline ticks, historical records, and 3D Bastille hotspots, including full RTL layout.
+- **Multi-Layer Cartography & 3D Reconstruction:** Warm-toned OSM engraving, toggleable IGN Cassini 1750s WMTS layer, 1789 Quartiers, Act-driven geographic axes, Paris/France scale switching, and a lazy-loaded Three.js 3D model of the Bastille.
+- **Shareable Deep Links & Security:** Supports direct URL hash links (`#act=1791`, `#event=jul-14-bastille`, `#figure=louis-xvi`, `#institution=jacobin-club`, `#journey=versailles-to-republic`), strict CSP, HTML escaping, and URL sanitization.
+- **Evidence Standards:** Five-tier certainty badges (`documented`, `corroborated`, `estimate`, `disputed`, `unknown`) backed by 56 registered primary and scholarly sources.
 
 ---
 
@@ -54,7 +55,7 @@ Because `vite.config.js` uses `base: './'`, the built `dist/` folder is portable
 - `index.html` — Page shell, folded-letter opening overlay, masthead, timeline, and native `<dialog>` modals.
 - `src/main.js` — Application coordinator connecting the map, timeline, search, language switcher, and views.
 - `src/styles/atlas.css` — Archival folded-letter styling, feathered map mask, 18th-century typography, and RTL rules.
-- `src/data/model/` — Canonical historical dataset in JSON (`sources.json`, `locations.json`, `figures.json`, `events.json`, `institutions.json`, `ideas.json`, `relationships.json`, `journeys.json`, `cityContext.json`).
+- `src/data/model/` — Canonical historical dataset in JSON (`acts.json`, `sources.json`, `locations.json`, `figures.json`, `events.json`, `institutions.json`, `ideas.json`, `relationships.json`, `journeys.json`, `cityContext.json`).
 - `src/data/locales/` — Full **French** (`fr.json`) and **Arabic** (`ar.json`) translations of the historical dataset.
 - `src/data/i18n.js` — Trilingual UI strings, RTL switcher, and `getLocalizedAtlasData()` projection.
 - `src/data/atlasStore.js` — Query layer connecting the JSON models.

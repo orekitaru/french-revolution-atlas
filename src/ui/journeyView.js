@@ -2,6 +2,7 @@ import {
   renderEvidenceBadge,
   renderSourcesList,
   renderArchivalPlate,
+  bindImageFallbacks,
   createEntityPill,
   createPortraitGrid
 } from './components.js';
@@ -166,4 +167,5 @@ export function renderJourneyView({
 
   container.querySelector('#journey-prev').addEventListener('click', onPrevStop);
   container.querySelector('#journey-next').addEventListener('click', onNextStop);
+  bindImageFallbacks(container);
 }

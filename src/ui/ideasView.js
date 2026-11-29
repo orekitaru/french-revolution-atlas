@@ -1,4 +1,4 @@
-import { renderSourcesList, createEntityPill, createPortraitGrid } from './components.js';
+import { renderSourcesList, createEntityPill, createPortraitGrid, escapeHtml } from './components.js';
 import { t } from '../data/i18n.js';
 
 export function renderIdeasView({
@@ -20,20 +20,20 @@ export function renderIdeasView({
   const sources = hydrateSources(idea.sourceIds || []);
 
   container.innerHTML = `
-    <p class="dossier-kicker">${t('politicalThought')}</p>
-    <h2 class="dossier-title">${t('ideasMovements')}</h2>
-    <p class="dossier-subtitle">${t('ideasIntro')}</p>
+    <p class="dossier-kicker">${escapeHtml(t('politicalThought'))}</p>
+    <h2 class="dossier-title">${escapeHtml(t('ideasMovements'))}</h2>
+    <p class="dossier-subtitle">${escapeHtml(t('ideasIntro'))}</p>
     <div class="city-filters" role="group" aria-label="Revolutionary Ideas">
       ${ideas
         .map(
           (item) =>
-            `<button type="button" class="filter-pill" data-idea="${item.id}" aria-pressed="${item.id === idea.id}">${item.name}</button>`
+            `<button type="button" class="filter-pill" data-idea="${escapeHtml(item.id)}" aria-pressed="${item.id === idea.id}">${escapeHtml(item.name)}</button>`
         )
         .join('')}
     </div>
     <hr class="divider">
-    <h3 class="dossier-title">${idea.name}</h3>
-    <p class="dossier-body">${idea.summary}</p>
+    <h3 class="dossier-title">${escapeHtml(idea.name)}</h3>
+    <p class="dossier-body">${escapeHtml(idea.summary)}</p>
     ${
       idea.opponentIds && idea.opponentIds.length > 0
         ? `<div class="ledger-grid">

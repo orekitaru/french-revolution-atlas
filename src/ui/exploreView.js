@@ -2,6 +2,7 @@ import {
   renderEvidenceBadge,
   renderSourcesList,
   renderArchivalPlate,
+  bindImageFallbacks,
   createEntityPill,
   createPortraitGrid,
   escapeHtml
@@ -63,6 +64,7 @@ export function renderExploreView({
         </details>
       `;
       container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    bindImageFallbacks(container);
 
       const evSlot = container.querySelector('#act-events-slot');
       (act.keyEventIds || []).forEach((eid) => {
@@ -139,6 +141,7 @@ export function renderExploreView({
       </details>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    bindImageFallbacks(container);
     const hqSlot = container.querySelector('#inst-hq-slot');
     if (hqSlot && hq) {
       hqSlot.appendChild(
@@ -206,6 +209,7 @@ export function renderExploreView({
       </details>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    bindImageFallbacks(container);
     const locList = container.querySelector('#fig-locations');
     fig.keyLocationIds.forEach((id) => {
       const loc = locById.get(id);
@@ -256,6 +260,7 @@ export function renderExploreView({
       <div id="loc-figures-slot"></div>
     `;
     container.querySelector('#back-to-moment').addEventListener('click', onClearSelection);
+    bindImageFallbacks(container);
     const open3dBtn = container.querySelector('#open-3d-btn');
     if (open3dBtn && loc.media3D) {
       open3dBtn.addEventListener('click', () => onOpen3D(loc.media3D));

@@ -1,48 +1,51 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { t } from '../data/i18n.js';
 
-const HOTSPOTS = [
-  {
-    id: 'forecourt',
-    num: 1,
-    title: 'Outer Forecourt & Drawbridge',
-    detail: 'At 3:00 PM on July 14, insurgents cut the chains of the outer drawbridge and surged into the Cour du Gouvernement under heavy musket fire from the towers.',
-    pos: [-11.5, 1.4, 0],
-    cam: [-21, 10, 14]
-  },
-  {
-    id: 'main-gate',
-    num: 2,
-    title: 'Grand Pont-Levis (Main Gate)',
-    detail: 'Defected Gardes-Françaises hauled cannons up to this gate around 4:30 PM, forcing Governor de Launay to capitulate.',
-    pos: [-8.2, 2.6, 0],
-    cam: [-18, 9, 9]
-  },
-  {
-    id: 'tour-liberte',
-    num: 3,
-    title: 'Tour de la Liberté',
-    detail: 'One of the 8 cylindrical towers rising ~24 meters. Only 7 prisoners remained in the Bastille on July 14; the Marquis de Sade had been transferred from this tower ten days earlier.',
-    pos: [-7.8, 6.8, 4.4],
-    cam: [-15, 13, 15]
-  },
-  {
-    id: 'courtyard',
-    num: 4,
-    title: 'Inner Courtyard & Powder Magazine',
-    detail: 'Crowds marched from the Invalides seeking the 250 barrels of gunpowder stored inside. De Launay threatened to ignite the magazine before his garrison stopped him.',
-    pos: [-3.0, 1.2, 0],
-    cam: [6, 15, 16]
-  },
-  {
-    id: 'battlements',
-    num: 5,
-    title: 'Battlements & Cannons',
-    detail: 'Twelve-foot-thick limestone walls and mounted cannons dominated the surrounding Faubourg Saint-Antoine workshops. Demolition began stone by stone on July 15, 1789.',
-    pos: [2.6, 7.2, -4.4],
-    cam: [14, 15, -18]
-  }
-];
+function getHotspots() {
+  return [
+    {
+      id: 'forecourt',
+      num: 1,
+      title: t('bastilleHs1Title'),
+      detail: t('bastilleHs1Detail'),
+      pos: [-11.5, 1.4, 0],
+      cam: [-21, 10, 14]
+    },
+    {
+      id: 'main-gate',
+      num: 2,
+      title: t('bastilleHs2Title'),
+      detail: t('bastilleHs2Detail'),
+      pos: [-8.2, 2.6, 0],
+      cam: [-18, 9, 9]
+    },
+    {
+      id: 'tour-liberte',
+      num: 3,
+      title: t('bastilleHs3Title'),
+      detail: t('bastilleHs3Detail'),
+      pos: [-7.8, 6.8, 4.4],
+      cam: [-15, 13, 15]
+    },
+    {
+      id: 'courtyard',
+      num: 4,
+      title: t('bastilleHs4Title'),
+      detail: t('bastilleHs4Detail'),
+      pos: [-3.0, 1.2, 0],
+      cam: [6, 15, 16]
+    },
+    {
+      id: 'battlements',
+      num: 5,
+      title: t('bastilleHs5Title'),
+      detail: t('bastilleHs5Detail'),
+      pos: [2.6, 7.2, -4.4],
+      cam: [14, 15, -18]
+    }
+  ];
+}
 
 function createStoneTexture() {
   const c = document.createElement('canvas');
@@ -95,6 +98,7 @@ function createSlateTexture() {
  * neighboring Faubourg Saint-Antoine houses, and clickable 3D hotspots.
  */
 export function mountBastille3D(container, onSelectHotspot) {
+  const HOTSPOTS = getHotspots();
   container.innerHTML = '';
 
   const width = container.clientWidth || 720;

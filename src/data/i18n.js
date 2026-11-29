@@ -164,7 +164,17 @@ export const UI_STRINGS = {
     institutionFolio: 'Revolutionary Institution',
     headquartersLabel: 'Headquarters',
     activePeriodLabel: 'Active Period',
-    relatedEventsLabel: 'Linked Historical Events'
+    relatedEventsLabel: 'Linked Historical Events',
+    bastilleHs1Title: 'Outer Forecourt & Drawbridge',
+    bastilleHs1Detail: 'At 3:00 PM on July 14, insurgents cut the chains of the outer drawbridge and surged into the Cour du Gouvernement under heavy musket fire from the towers.',
+    bastilleHs2Title: 'Grand Pont-Levis (Main Gate)',
+    bastilleHs2Detail: 'Defected Gardes-Françaises hauled cannons up to this gate around 4:30 PM, forcing Governor de Launay to capitulate.',
+    bastilleHs3Title: 'Tour de la Liberté',
+    bastilleHs3Detail: 'One of the 8 cylindrical towers rising ~24 meters. Only 7 prisoners remained in the Bastille on July 14; the Marquis de Sade had been transferred from this tower ten days earlier.',
+    bastilleHs4Title: 'Inner Courtyard & Powder Magazine',
+    bastilleHs4Detail: 'Crowds marched from the Invalides seeking the 250 barrels of gunpowder stored inside. De Launay threatened to ignite the magazine before his garrison stopped him.',
+    bastilleHs5Title: 'Battlements & Cannons',
+    bastilleHs5Detail: 'Twelve-foot-thick limestone walls and mounted cannons dominated the surrounding Faubourg Saint-Antoine workshops. Demolition began stone by stone on July 15, 1789.'
   },
   fr: {
     atlasKicker: 'Atlas Historique · Paris, Versailles & France (1789–1792)',
@@ -318,7 +328,17 @@ export const UI_STRINGS = {
     institutionFolio: 'Institution révolutionnaire',
     headquartersLabel: 'Siège',
     activePeriodLabel: 'Période d’activité',
-    relatedEventsLabel: 'Événements liés'
+    relatedEventsLabel: 'Événements liés',
+    bastilleHs1Title: 'Avant-cour et pont-levis avancé',
+    bastilleHs1Detail: 'Vers 15 h le 14 juillet, les assaillants coupent les chaînes du premier pont-levis et pénètrent dans la cour du Gouvernement sous les tirs des tours.',
+    bastilleHs2Title: 'Grand Pont-Levis (porte principale)',
+    bastilleHs2Detail: 'Des Gardes-Françaises ralliés amènent des canons devant cette porte vers 16 h 30, contraignant le gouverneur de Launay à capituler.',
+    bastilleHs3Title: 'Tour de la Liberté',
+    bastilleHs3Detail: 'L’une des huit tours cylindriques hautes d’environ 24 mètres. Seuls 7 prisonniers restaient à la Bastille le 14 juillet ; le marquis de Sade en avait été transféré dix jours plus tôt.',
+    bastilleHs4Title: 'Cour intérieure et poudrière',
+    bastilleHs4Detail: 'La foule venue des Invalides cherchait les 250 barils de poudre entreposés. De Launay menaça d’y mettre le feu avant d’en être empêché par sa garnison.',
+    bastilleHs5Title: 'Remparts et canons',
+    bastilleHs5Detail: 'Des murs de calcaire de près de 4 mètres d’épaisseur et des canons dominaient le faubourg Saint-Antoine. La démolition pierre par pierre commença dès le 15 juillet 1789.'
   },
   ar: {
     atlasKicker: 'الأطلس التاريخي · باريس، فرساي وفرنسا (1789–1792)',
@@ -472,7 +492,17 @@ export const UI_STRINGS = {
     institutionFolio: 'مؤسسة ثورية',
     headquartersLabel: 'المقر',
     activePeriodLabel: 'فترة النشاط',
-    relatedEventsLabel: 'الأحداث المرتبطة'
+    relatedEventsLabel: 'الأحداث المرتبطة',
+    bastilleHs1Title: 'الساحة الأمامية والجسر المتحرك الخارجي',
+    bastilleHs1Detail: 'في الساعة الثالثة عصراً يوم 14 يوليو، قطع المهاجمون سلاسل الجسر الخارجي واندفعوا إلى ساحة الحاكم تحت نيران البنادق الكثيفة من الأبراج.',
+    bastilleHs2Title: 'البوابة الرئيسية (الجسر الكبير)',
+    bastilleHs2Detail: 'نصب جنود الحرس الفرنسي المنشقون المدافع أمام هذه البوابة قرابة الساعة الرابعة والنصف عصراً، مما أجبر الحاكم دو لوناي على الاستسلام.',
+    bastilleHs3Title: 'برج الحرية',
+    bastilleHs3Detail: 'أحد الأبراج الأسطوانية الثمانية التي يبلغ ارتفاعها نحو 24 متراً. لم يبقَ في الباستيل يوم 14 يوليو سوى 7 سجناء؛ وكان الماركيز دو ساد قد نُقل من هذا البرج قبل ذلك بعشرة أيام.',
+    bastilleHs4Title: 'الفناء الداخلي ومخزن البارود',
+    bastilleHs4Detail: 'تقدّمت الحشود من ليزانفاليد بحثاً عن 250 برميلاً من البارود المخزّن في الداخل. وهدد دو لوناي بتفجير المخزن قبل أن تمنعه حاميته.',
+    bastilleHs5Title: 'الأسوار والمدافع',
+    bastilleHs5Detail: 'كانت الجدران الحجرية السميكة والمدافع المنصوبة تهيمن على حي فوبور سان أنطوان. وبدأ هدم القلعة حجراً حجراً في 15 يوليو 1789.'
   }
 };
 

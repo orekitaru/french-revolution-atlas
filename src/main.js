@@ -470,6 +470,88 @@ document.querySelectorAll('.lang-pill').forEach((btn) => {
   });
 });
 
+function syncUrlHash() {
+  if (landingOverlay && !landingOverlay.hidden) return;
+  try {
+    let hash = '';
+    if (state.mode === 'journey') {
+      hash = `#journey=${encodeURIComponent(state.journeyId)}`;
+    } else if (state.mode === 'ideas' && state.selectedIdeaId) {
+      hash = `#idea=${encodeURIComponent(state.selectedIdeaId)}`;
+    } else if (state.selectedActYear) {
+      hash = `#act=${encodeURIComponent(state.selectedActYear)}`;
+    } else if (state.selectedInstitutionId) {
+      hash = `#institution=${encodeURIComponent(state.selectedInstitutionId)}`;
+    } else if (state.selectedFigureId) {
+      hash = `#figure=${encodeURIComponent(state.selectedFigureId)}`;
+    } else if (state.selectedLocationId) {
+      hash = `#location=${encodeURIComponent(state.selectedLocationId)}`;
+    } else if (MOMENTS_1789[state.momentIndex]) {
+      hash = `#event=${encodeURIComponent(MOMENTS_1789[state.momentIndex].id)}`;
+    }
+    if (hash && window.location.hash !== hash) {
+      window.history.replaceState(null, '', hash);
+    }
+  } catch {
+    // ignore history errors
+  }
+}
+
+function applyInitialHashRoute() {
+  const raw = window.location.hash.replace(/^#/, '');
+  if (!raw) return false;
+  const params = new URLSearchParams(raw);
+  const act = params.get('act');
+  const ev = params.get('event');
+  const fig = params.get('figure');
+  const loc = params.get('location');
+  const inst = params.get('institution');
+  const idea = params.get('idea');
+  const journey = params.get('journey');
+
+  if (act && ACTS.some((a) => a.year === act)) {
+    dismissLanding();
+    handleSelectAct(act);
+    return true;
+  }
+  if (ev && eventById.has(ev)) {
+    dismissLanding();
+    handleSelectEventById(ev);
+    return true;
+  }
+  if (fig && figById.has(fig)) {
+    dismissLanding();
+    handlePortraitSelect(fig);
+    return true;
+  }
+  if (loc && locById.has(loc)) {
+    dismissLanding();
+    handleLocationSelect(locById.get(loc));
+    return true;
+  }
+  if (inst && atlasStore.getInstitution(inst)) {
+    dismissLanding();
+    handleSelectInstitution(inst);
+    return true;
+  }
+  if (idea && atlasStore.getIdea(idea)) {
+    dismissLanding();
+    state.selectedIdeaId = idea;
+    setFolioOpen(true);
+    setMode('ideas');
+    return true;
+  }
+  if (journey && journeyById.has(journey)) {
+    dismissLanding();
+    state.journeyId = journey;
+    state.journeyStopIndex = 0;
+    setFolioOpen(true);
+    setMode('journey');
+    return true;
+  }
+  return false;
+}
+
 applyLanguage(getLang()).then(() => {
   const data = getLocalizedAtlasData(BASE_STORE);
   timeline.setMoments(data.MOMENTS_1789);
@@ -477,7 +559,9 @@ applyLanguage(getLang()).then(() => {
     const isOpen = !atlasMainEl?.classList.contains('is-folio-collapsed');
     toggleFolioBtn.textContent = isOpen ? t('hideFolio') : t('openDossier');
   }
-  render();
+  if (!applyInitialHashRoute()) {
+    render();
+  }
 });
 
 function handlePortraitSelect(figId) {
@@ -726,6 +810,7 @@ function render() {
     updateProgressBar(playback.getLegProgress());
   }
   if (dossierPanelEl) dossierPanelEl.scrollTop = 0;
+  syncUrlHash();
 }
 
 render();
